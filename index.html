@@ -38,7 +38,7 @@ footer{background:#101a2a;color:#d3ddeb;padding:35px 7%;line-height:2}
 footer a{color:#55d6a0;text-decoration:none}
 .notice{background:#fff8e7;border-left:4px solid #e6ad39;padding:16px;border-radius:8px;color:#59451b;line-height:1.6}
 
-/* Регистрация */
+/* Окно регистрации */
 #uzin-registration{
  position:fixed;inset:0;z-index:99999;
  background:rgba(5,15,30,.82);display:none;
@@ -60,9 +60,14 @@ footer a{color:#55d6a0;text-decoration:none}
  float:right;border:0;background:#eef1f5;border-radius:50%;
  width:38px;height:38px;font-size:23px;cursor:pointer;
 }
+#uzin-registration .ur-button{
+ width:100%;padding:16px;border:0;border-radius:12px;
+ background:#43c99a;color:#102033;font-size:17px;
+ font-weight:700;margin-top:20px;cursor:pointer;
+}
 #uzin-registration .ur-plan{
  border:2px solid #dce2e9;border-radius:14px;
- padding:14px;margin:12px 0;cursor:pointer;
+ padding:15px;margin:12px 0;cursor:pointer;
 }
 #uzin-registration .ur-plan:has(input:checked){
  border-color:#43c99a;background:#effcf6;
@@ -71,18 +76,29 @@ footer a{color:#55d6a0;text-decoration:none}
  display:flex;align-items:center;gap:10px;margin:0;cursor:pointer;
 }
 #uzin-registration .ur-plan input{width:auto}
-#uzin-registration .ur-price{margin-left:auto;font-weight:700;white-space:nowrap}
+#uzin-registration .ur-price{
+ margin-left:auto;font-weight:700;white-space:nowrap;
+}
 #uzin-registration .ur-old{
  color:#9299a5;text-decoration:line-through;margin-right:6px;
-}
-#uzin-registration .ur-button{
- width:100%;padding:16px;border:0;border-radius:12px;
- background:#43c99a;color:#102033;font-size:17px;
- font-weight:700;margin-top:20px;cursor:pointer;
 }
 #uzin-registration .ur-message{font-weight:600;margin-top:10px}
 #uzin-registration .ur-success{color:#168454}
 #uzin-registration .ur-error{color:#c0392b}
+#uzin-registration .ur-step{display:none}
+#uzin-registration .ur-step.active{display:block}
+#uzin-registration .ur-step-number{
+ color:#168454;font-size:13px;font-weight:700;
+ letter-spacing:1px;margin-bottom:12px;
+}
+#uzin-registration .ur-back{
+ background:transparent;border:0;color:#526176;
+ font-size:15px;padding:12px 0;cursor:pointer;
+}
+#uzin-registration .ur-summary{
+ background:#effcf6;border-radius:12px;padding:15px;
+ line-height:1.7;margin-top:15px;
+}
 
 @media(max-width:600px){
  header{padding:17px 5%}
@@ -108,6 +124,7 @@ footer a{color:#55d6a0;text-decoration:none}
 </header>
 
 <main>
+
  <div class="hero">
   <div class="eyebrow">FITNESS · REHABILITATION</div>
   <h1>Двигайся лучше.<br><span style="color:#55d6a0">Живи сильнее.</span></h1>
@@ -162,7 +179,7 @@ footer a{color:#55d6a0;text-decoration:none}
  <section class="start" id="start">
   <div class="eyebrow">ПРИСОЕДИНЯЙСЯ</div>
   <h2>UZINmove начинается здесь</h2>
-  <p class="muted">Станьте частью платформы для клиентов, специалистов и организаций.</p>
+  <p class="muted">Создайте свою анкету клиента и станьте частью нашей платформы.</p>
   <a class="button" href="#register" id="start-registration">Начать регистрацию</a>
   <br>
   <a class="button secondary" style="background:#101a2a;color:white" href="mailto:info@uzinmove.com">Связаться с нами</a>
@@ -186,6 +203,7 @@ footer a{color:#55d6a0;text-decoration:none}
    </div>
   </div>
  </section>
+
 </main>
 
 <footer>
@@ -195,85 +213,109 @@ footer a{color:#55d6a0;text-decoration:none}
  <small>Информация на этой странице носит ознакомительный характер. Юридические документы и реквизиты оператора будут добавлены после их утверждения.</small>
 </footer>
 
-<!-- Окно регистрации -->
+<!-- Регистрация клиента -->
 <div id="uzin-registration" role="dialog" aria-modal="true" aria-labelledby="ur-title">
  <div class="ur-box">
+
   <button type="button" class="ur-close" id="ur-close" aria-label="Закрыть">×</button>
-  <h2 id="ur-title">Регистрация в UZINmove</h2>
-  <p>Заполните анкету и выберите подходящий тариф.</p>
 
-  <form id="ur-form">
-   <label>Ваше имя *</label>
-   <input name="name" required placeholder="Введите имя">
+  <!-- ЭТАП 1: АНКЕТА -->
+  <div class="ur-step active" id="ur-step-one">
+   <div class="ur-step-number">ШАГ 1 ИЗ 2</div>
+   <h2 id="ur-title">Регистрация клиента</h2>
+   <p>Заполните основную информацию о себе.</p>
 
-   <label>Номер телефона *</label>
-   <input name="phone" type="tel" required placeholder="+998">
+   <form id="ur-client-form">
+    <label>Ваше имя *</label>
+    <input name="name" required placeholder="Введите имя">
 
-   <label>Электронная почта</label>
-   <input name="email" type="email" placeholder="example@mail.com">
+    <label>Номер телефона *</label>
+    <input name="phone" type="tel" required placeholder="+998">
 
-   <label>Кто вы? *</label>
-   <select name="role" required>
-    <option value="">Выберите вариант</option>
-    <option>Клиент</option>
-    <option>Тренер</option>
-    <option>Реабилитолог</option>
-    <option>Представитель организации</option>
-   </select>
+    <label>Электронная почта</label>
+    <input name="email" type="email" placeholder="example@mail.com">
 
-   <label>Откуда вы узнали о нас? *</label>
-   <select name="source" required>
-    <option value="">Выберите источник</option>
-    <option>Instagram</option>
-    <option>Telegram</option>
-    <option>TikTok</option>
-    <option>YouTube</option>
-    <option>Google / поиск</option>
-    <option>От друзей или знакомых</option>
-    <option>Реклама</option>
-    <option>Другое</option>
-   </select>
+    <label>Откуда вы узнали о нас? *</label>
+    <select name="source" required>
+     <option value="">Выберите источник</option>
+     <option>Instagram</option>
+     <option>Telegram</option>
+     <option>TikTok</option>
+     <option>YouTube</option>
+     <option>Google / поиск</option>
+     <option>От друзей или знакомых</option>
+     <option>Реклама</option>
+     <option>Другое</option>
+    </select>
 
-   <label>Есть ли у вас промокод?</label>
-   <input id="ur-promo" name="promo" placeholder="Введите промокод">
-   <div id="ur-promo-message" class="ur-message"></div>
+    <button class="ur-button" type="submit">Отправить анкету</button>
+   </form>
+  </div>
 
-   <label>Выберите тариф *</label>
+  <!-- ЭТАП 2: ТАРИФЫ И ПРОМОКОД -->
+  <div class="ur-step" id="ur-step-two">
+   <div class="ur-step-number">ШАГ 2 ИЗ 2</div>
+   <h2>Выберите тариф</h2>
+   <p>Анкета заполнена. Теперь выберите подходящий тариф.</p>
+
+   <label>Ваш тариф *</label>
+
    <div id="ur-plans">
     <div class="ur-plan">
      <label>
-      <input type="radio" name="plan" value="0" required>
+      <input type="radio" name="plan" value="0">
       <span>Лохмач</span>
       <span class="ur-price" data-price="1000">1 000 UZS</span>
      </label>
     </div>
+
     <div class="ur-plan">
      <label>
-      <input type="radio" name="plan" value="1" required>
+      <input type="radio" name="plan" value="1">
       <span>Гонзалята</span>
       <span class="ur-price" data-price="2000">2 000 UZS</span>
      </label>
     </div>
+
     <div class="ur-plan">
      <label>
-      <input type="radio" name="plan" value="2" required>
+      <input type="radio" name="plan" value="2">
       <span>Прошаренные</span>
       <span class="ur-price" data-price="3000">3 000 UZS</span>
      </label>
     </div>
    </div>
 
-   <p id="ur-total">Выберите тариф для расчёта стоимости.</p>
-   <button class="ur-button" type="submit">Отправить анкету</button>
-   <div id="ur-result" class="ur-message" role="status"></div>
-  </form>
+   <label>Промокод</label>
+   <input id="ur-promo" placeholder="Введите промокод">
+
+   <div id="ur-promo-message" class="ur-message"></div>
+
+   <div id="ur-total" class="ur-summary">
+    Выберите тариф для расчёта стоимости.
+   </div>
+
+   <button type="button" class="ur-button" id="ur-finish">
+    Завершить регистрацию
+   </button>
+
+   <button type="button" class="ur-back" id="ur-back">
+    ← Вернуться к анкете
+   </button>
+
+   <div id="ur-result" class="ur-message"></div>
+  </div>
+
  </div>
 </div>
 
 <script>
 (function(){
+
  const modal=document.getElementById('uzin-registration');
- const form=document.getElementById('ur-form');
+ const stepOne=document.getElementById('ur-step-one');
+ const stepTwo=document.getElementById('ur-step-two');
+ const clientForm=document.getElementById('ur-client-form');
  const promo=document.getElementById('ur-promo');
  const promoMessage=document.getElementById('ur-promo-message');
  const total=document.getElementById('ur-total');
@@ -284,6 +326,8 @@ footer a{color:#55d6a0;text-decoration:none}
   {name:'Гонзалята',price:2000},
   {name:'Прошаренные',price:3000}
  ];
+
+ let clientData=null;
 
  function money(value){
   return value.toLocaleString('ru-RU');
@@ -299,9 +343,21 @@ footer a{color:#55d6a0;text-decoration:none}
   document.body.style.overflow='';
  }
 
- // Открытие анкеты по кнопкам и ссылкам регистрации
+ function showStepOne(){
+  stepOne.classList.add('active');
+  stepTwo.classList.remove('active');
+ }
+
+ function showStepTwo(){
+  stepOne.classList.remove('active');
+  stepTwo.classList.add('active');
+  updatePrices();
+ }
+
+ // Открытие регистрации
  document.addEventListener('click',function(event){
   const link=event.target.closest('a[href="#start"],a[href="#register"],#start-registration');
+
   if(link){
    event.preventDefault();
    openRegistration();
@@ -320,16 +376,32 @@ footer a{color:#55d6a0;text-decoration:none}
   }
  });
 
+ // После отправки анкеты показываем тарифы и промокод
+ clientForm.addEventListener('submit',function(event){
+  event.preventDefault();
+
+  if(!clientForm.reportValidity()) return;
+
+  clientData=Object.fromEntries(new FormData(clientForm).entries());
+
+  result.textContent='';
+  showStepTwo();
+ });
+
+ // Проверка промокода
  function promoValid(){
   return promo.value.trim().toUpperCase()==='PASHA';
  }
 
+ // Пересчёт общей стоимости
  function updateTotal(){
-  const selected=form.querySelector('input[name="plan"]:checked');
+  const selected=document.querySelector('input[name="plan"]:checked');
+
   if(!selected){
    total.textContent='Выберите тариф для расчёта стоимости.';
    return;
   }
+
   const plan=plans[Number(selected.value)];
   const amount=promoValid()?Math.round(plan.price*.9):plan.price;
 
@@ -340,44 +412,79 @@ footer a{color:#55d6a0;text-decoration:none}
 
  function updatePrices(){
   const valid=promoValid();
+
   promoMessage.textContent=promo.value.trim()
    ? (valid?'✓ Промокод PASHA применён: скидка 10%':'Промокод не найден')
    : '';
+
   promoMessage.className='ur-message '+(valid?'ur-success':'ur-error');
 
-  modal.querySelectorAll('.ur-price').forEach(function(el){
+  document.querySelectorAll('.ur-price').forEach(function(el){
    const original=Number(el.dataset.price);
    const discounted=Math.round(original*.9);
+
    el.innerHTML=valid
     ? '<span class="ur-old">'+money(original)+'</span> '+money(discounted)+' UZS'
     : money(original)+' UZS';
   });
+
   updateTotal();
  }
 
  promo.addEventListener('input',updatePrices);
 
- form.querySelectorAll('input[name="plan"]').forEach(function(input){
+ document.querySelectorAll('input[name="plan"]').forEach(function(input){
   input.addEventListener('change',updateTotal);
  });
 
- form.addEventListener('submit',function(event){
-  event.preventDefault();
+ // Возврат к анкете
+ document.getElementById('ur-back').addEventListener('click',function(){
+  showStepOne();
+ });
 
-  if(!form.reportValidity()) return;
+ // Завершение демонстрационной регистрации
+ document.getElementById('ur-finish').addEventListener('click',function(){
 
-  const data=new FormData(form);
-  const plan=plans[Number(data.get('plan'))];
-  const amount=promoValid()?Math.round(plan.price*.9):plan.price;
+  const selected=document.querySelector('input[name="plan"]:checked');
+
+  if(!selected){
+   result.className='ur-message ur-error';
+   result.textContent='Пожалуйста, выберите тариф.';
+   return;
+  }
+
+  const plan=plans[Number(selected.value)];
+  const discount=promoValid();
+  const amount=discount?Math.round(plan.price*.9):plan.price;
 
   result.className='ur-message ur-success';
-  result.textContent='Анкета заполнена! Тариф: '+plan.name+'. Стоимость: '+money(amount)+' UZS. Это тестовая заявка — данные пока не отправляются и не сохраняются.';
+  result.innerHTML=
+   '<div class="ur-summary">'+
+   '<strong>Анкета заполнена!</strong><br>'+
+   'Клиент: '+escapeText(clientData.name)+'<br>'+
+   'Тариф: '+plan.name+'<br>'+
+   'Стоимость: '+money(amount)+' UZS<br>'+
+   (discount?'Промокод PASHA: скидка 10%<br>':'')+
+   '<br>Это демонстрационная регистрация. Данные пока не отправляются на сервер и не сохраняются.'+
+   '</div>';
 
-  form.querySelector('.ur-button').textContent='Анкета заполнена';
+  document.getElementById('ur-finish').textContent='Готово';
  });
+
+ function escapeText(value){
+  return String(value).replace(/[&<>"']/g,function(char){
+   return {
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+   }[char];
+  });
+ }
+
 })();
 </script>
 
 </body>
 </html>
-

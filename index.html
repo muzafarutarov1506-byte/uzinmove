@@ -1,38 +1,231 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101a2a">
   <title>UZINmove — Fitness & Rehabilitation</title>
-  <link rel="stylesheet" href="style.css">
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f5f7fb;
+      color: #172033;
+    }
+    header {
+      background: #101a2a;
+      color: white;
+      padding: 18px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    .logo { font-size: 25px; font-weight: 800; }
+    .logo span { color: #55d6a0; }
+    nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    nav a { color: white; text-decoration: none; font-size: 14px; }
+    .hero {
+      background: linear-gradient(135deg,#101a2a,#203c5d);
+      color: white;
+      padding: 85px 7%;
+    }
+    .hero h1 { font-size: clamp(38px,7vw,64px); max-width: 750px; margin: 15px 0; }
+    .hero p { color: #d3ddeb; font-size: 18px; max-width: 650px; line-height: 1.7; }
+    .eyebrow { color: #55d6a0; font-weight: 700; letter-spacing: 2px; }
+    .button {
+      display: inline-block;
+      background: #55d6a0;
+      color: #102033;
+      padding: 15px 23px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      border: 0;
+      cursor: pointer;
+      margin: 8px 8px 0 0;
+    }
+    .button.secondary { background: transparent; color: white; border: 1px solid #8294aa; }
+    section { padding: 65px 7%; }
+    h2 { font-size: 32px; margin-top: 0; }
+    .muted { color: #64748b; line-height: 1.7; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+      gap: 20px;
+      margin-top: 28px;
+    }
+    .card {
+      background: white;
+      padding: 26px;
+      border-radius: 17px;
+      box-shadow: 0 5px 25px #15233a0d;
+    }
+    .card h3 { margin-top: 0; font-size: 21px; }
+    .symbol { font-size: 35px; margin-bottom: 15px; }
+    .dark { background: #101a2a; color: white; }
+    .dark .muted { color: #c4cfdd; }
+    .dark .card { color: #172033; }
+    .start { text-align: center; background: #e8f7f1; }
+    .start p { max-width: 650px; margin: 15px auto; }
+    footer {
+      background: #101a2a;
+      color: #d3ddeb;
+      padding: 35px 7%;
+      line-height: 2;
+    }
+    footer a { color: #55d6a0; text-decoration: none; }
+    .notice {
+      background: #fff8e7;
+      border-left: 4px solid #e6ad39;
+      padding: 16px;
+      border-radius: 8px;
+      color: #59451b;
+      line-height: 1.6;
+    }
+    @media(max-width:600px) {
+      header { padding: 17px 5%; }
+      nav { gap: 12px; }
+      nav a { font-size: 13px; }
+      .hero { padding: 65px 6%; }
+      section { padding: 48px 6%; }
+    }
+  </style>
 </head>
 <body>
-  <header class="nav">
-    <a class="logo" href="#">UZIN<span>move</span></a>
-    <nav><a href="#services">Направления</a><a href="#experts">Специалисты</a><a href="#about">О платформе</a></nav>
-    <a class="btn small" href="#start">Начать</a>
-  </header>
-  <main>
-    <section class="hero">
-      <div class="eyebrow">FITNESS · REHABILITATION · WELLNESS</div>
-      <h1>Двигайся лучше.<br><span>Живи сильнее.</span></h1>
-      <p>Единая платформа для фитнеса, восстановления и работы со специалистами — онлайн и офлайн.</p>
-      <div class="actions"><a class="btn" href="#services">Выбрать направление</a><a class="btn ghost" href="#experts">Найти специалиста</a></div>
-      <div class="stats"><div><b>2</b><small>направления</small></div><div><b>1</b><small>единая платформа</small></div><div><b>∞</b><small>возможностей</small></div></div>
-    </section>
-    <section id="services" class="section">
-      <div class="eyebrow">НАПРАВЛЕНИЯ</div><h2>Твой путь начинается здесь</h2>
-      <div class="cards">
-        <article class="card fitness"><div class="symbol">↗</div><h3>Фитнес</h3><p>Персональные тренировки, программы, развитие силы и выносливости.</p><a href="#start">Подробнее →</a></article>
-        <article class="card rehab"><div class="symbol">✳</div><h3>Реабилитация</h3><p>План восстановления и сопровождение квалифицированных специалистов.</p><a href="#start">Подробнее →</a></article>
+
+<header>
+  <div class="logo">UZIN<span>move</span></div>
+  <nav>
+    <a href="#directions">Направления</a>
+    <a href="#platform">Платформа</a>
+    <a href="#specialists">Специалисты</a>
+    <a href="#start">Начать</a>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="eyebrow">FITNESS · REHABILITATION</div>
+    <h1>Двигайся лучше.<br><span style="color:#55d6a0">Живи сильнее.</span></h1>
+    <p>
+      UZINmove — единая цифровая платформа для фитнеса,
+      восстановления и профессиональной работы специалистов.
+    </p>
+    <a class="button" href="#start">Начать работу</a>
+    <a class="button secondary" href="#directions">Узнать больше</a>
+  </div>
+
+  <section id="directions">
+    <div class="eyebrow">НАПРАВЛЕНИЯ</div>
+    <h2>Два направления. Одна платформа.</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="symbol">🏋️</div>
+        <h3>Fitness</h3>
+        <p class="muted">Тренировки, программы, персональные тренеры,
+        расписание и контроль спортивного прогресса.</p>
       </div>
-    </section>
-    <section id="experts" class="section experts"><div><div class="eyebrow">ЭКОСИСТЕМА СПЕЦИАЛИСТОВ</div><h2>Нужный специалист — в одном месте</h2><p>Тренеры, реабилитологи и организации смогут вести программы, расписание и прогресс клиентов.</p></div><div class="expert-list"><div>🏋️ <span><b>Фитнес-тренеры</b><small>Программы и персональное сопровождение</small></span></div><div>🩺 <span><b>Реабилитологи</b><small>Планы восстановления и динамика</small></span></div><div>🏢 <span><b>Организации</b><small>Командная работа и клиентская база</small></span></div></div></section>
-    <section id="about" class="section banner"><div class="eyebrow">UZINMOVE</div><h2>Технологии для движения вперёд</h2><p>Это первая демонстрационная версия. Регистрация, платежи и реальные данные будут подключены на следующих этапах.</p></section>
-    <section id="start" class="section start"><h2>Скоро здесь начнётся твой путь</h2><p>UZINmove объединяет фитнес и реабилитацию в одной цифровой среде.</p><a class="btn" href="#services">Изучить платформу</a></section>
-  </main>
-  <footer>© 2026 UZINmove · Fitness & Rehabilitation</footer>
-  <script src="script.js"></script>
+      <div class="card">
+        <div class="symbol">🩺</div>
+        <h3>Rehabilitation</h3>
+        <p class="muted">Программы восстановления, сопровождение
+        специалистов и отслеживание динамики.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark" id="platform">
+    <div class="eyebrow">ЭКОСИСТЕМА UZINMOVE</div>
+    <h2>Всё необходимое в одном месте</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Для клиентов</h3>
+        <p class="muted">Личный кабинет, программы, расписание,
+        сообщения и история прогресса.</p>
+      </div>
+      <div class="card">
+        <h3>Для специалистов</h3>
+        <p class="muted">Профиль, клиенты, планы занятий,
+        расписание и профессиональная деятельность.</p>
+      </div>
+      <div class="card">
+        <h3>Для организаций</h3>
+        <p class="muted">Сотрудники, клиентская база,
+        филиалы, управление доступом и аналитика.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="specialists">
+    <div class="eyebrow">ПРОФЕССИОНАЛЬНАЯ СРЕДА</div>
+    <h2>Специалисты и организации</h2>
+    <p class="muted">
+      Независимые тренеры, реабилитологи, фитнес-центры
+      и реабилитационные организации смогут работать
+      в общей цифровой экосистеме с разграничением доступа
+      к клиентским данным.
+    </p>
+    <div class="notice">
+      Доступ к персональным и реабилитационным данным
+      должен предоставляться с учётом законных оснований,
+      согласий и установленных разрешений. Платформа
+      не заменяет медицинскую диагностику и решения врача.
+    </div>
+  </section>
+
+  <section class="start" id="start">
+    <div class="eyebrow">ПРИСОЕДИНЯЙСЯ</div>
+    <h2>UZINmove начинается здесь</h2>
+    <p class="muted">
+      Мы создаём платформу для клиентов, специалистов
+      и организаций. Регистрация и личные кабинеты
+      появятся на следующем этапе разработки.
+    </p>
+    <a class="button" href="mailto:info@uzinmove.com">Связаться с нами</a>
+  </section>
+
+  <section id="legal">
+    <h2>Правовая информация</h2>
+    <p class="muted">
+      Проект разрабатывается с учётом законодательства
+      Республики Узбекистан, включая требования к
+      персональным данным, электронной коммерции,
+      физической культуре и спорту, а также деятельности
+      организаций.
+    </p>
+    <div class="cards">
+      <div class="card">
+        <h3>Персональные данные</h3>
+        <p class="muted">Правила обработки и защиты информации
+        пользователей будут опубликованы до запуска соответствующих функций.</p>
+      </div>
+      <div class="card">
+        <h3>Пользовательское соглашение</h3>
+        <p class="muted">Условия использования платформы,
+        права и обязанности сторон.</p>
+      </div>
+      <div class="card">
+        <h3>Согласия пользователей</h3>
+        <p class="muted">Отдельные согласия на обработку данных
+        и предоставление доступа к ним.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="logo">UZIN<span>move</span></div>
+  Fitness & Rehabilitation Platform<br>
+  Республика Узбекистан · 2026<br>
+  <small>Информация на этой странице носит ознакомительный характер.
+  Юридические документы и реквизиты оператора будут добавлены
+  после их утверждения.</small>
+</footer>
+
 </body>
 </html>

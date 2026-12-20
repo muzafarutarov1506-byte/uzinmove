@@ -1,4 +1,6 @@
 
+import { createHash } from "node:crypto";
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({
@@ -10,15 +12,16 @@ export default async function handler(req, res) {
   const TOKEN = process.env.TELEGRAM_BOT_TOKEN;
   const ADMIN_ID = process.env.TELEGRAM_ADMIN_ID;
   const WEBHOOK_SECRET = process.env.TELEGRAM_WEBHOOK_SECRET;
+  const SUPABASE_URL = process.env.SUPABASE_URL;
+  const SUPABASE_KEY = process.env.SUPABASE_SECRET_KEY;
 
-  if (!TOKEN || !ADMIN_ID) {
+  if (!TOKEN || !ADMIN_ID || !SUPABASE_URL || !SUPABASE_KEY) {
     return res.status(500).json({
       success: false,
-      message: "Telegram configuration missing"
+      message: "Server configuration missing"
     });
   }
 
-  // Дополнительная защита webhook
   if (
     WEBHOOK_SECRET &&
     req.headers["x-telegram-bot-api-secret-token"] !== WEBHOOK_SECRET
@@ -42,6 +45,7 @@ export default async function handler(req, res) {
     }
 
     const chatId = message.chat.id;
+    const chatType = message.chat.type;
     const from = message.from || {};
 
     const firstName = from.first_name || "Клиент";
@@ -50,11 +54,9 @@ export default async function handler(req, res) {
       : "не указан";
 
     const telegramId = from.id || chatId;
-
     const text = message.text || message.caption || "";
 
     const photos = message.photo || [];
-
     const document = message.document || null;
 
     const isPhoto = photos.length > 0;
@@ -92,14 +94,164 @@ export default async function handler(req, res) {
       return result;
     }
 
-    // Сообщение с чеком пересылается администратору
+    async function supabaseRequest(path, options = {}) {
+      const response = await fetch(
+        `${SUPABASE_URL}/rest/v1/${path}`,
+        {
+          ...options,
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_KEY,
+            "Authorization": `Bearer ${SUPABASE_KEY}`,
+            ...(options.headers || {})
+          }
+        }
+      );
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error("Supabase error:", errorText);
+        throw new Error("Database operation failed");
+      }
+
+      const responseText = await response.text();
+
+      return responseText ? JSON.parse(responseText) : [];
+    }
+
+    // 1. Обработка персональной ссылки привязки
+    if (text.startsWith("/start")) {
+      const parts = text.trim().split(/\s+/);
+      const linkToken = parts[1];
+
+      if (!linkToken) {
+        await telegramRequest("sendMessage", {
+          chat_id: chatId,
+          text:
+            "Здравствуйте, " + firstName + "!\n\n" +
+            "Это официальный бот UZINmove.\n\n" +
+            "Чтобы привязать аккаунт, вернитесь на сайт " +
+            "и нажмите кнопку перехода в Telegram."
+        });
+
+        return res.status(200).json({ success: true });
+      }
+
+      if (chatType !== "private") {
+        await telegramRequest("sendMessage", {
+          chat_id: chatId,
+          text: "Привязка аккаунта доступна только в личном чате с ботом."
+        });
+
+        return res.status(200).json({ success: true });
+      }
+
+      // Проверяем формат токена
+      if (!/^[A-Za-z0-9_-]{43}$/.test(linkToken)) {
+        await telegramRequest("sendMessage", {
+          chat_id: chatId,
+          text: "Ссылка недействительна. Получите новую ссылку на сайте UZINmove."
+        });
+
+        return res.status(200).json({ success: true });
+      }
+
+      const tokenHash = createHash("sha256")
+        .update(linkToken)
+        .digest("hex");
+
+      // Одновременно проверяем токен и погашаем его.
+      // Повторно использовать токен будет невозможно.
+      const filters = new URLSearchParams({
+        select: "id,full_name,plan_code,final_price",
+        telegram_link_token_hash: `eq.${tokenHash}`,
+        telegram_link_expires_at: `gt.${new Date().toISOString()}`
+      });
+
+      const linkedClients = await supabaseRequest(
+        `clients?${filters.toString()}`,
+        {
+          method: "PATCH",
+          headers: {
+            "Prefer": "return=representation"
+          },
+          body: JSON.stringify({
+            telegram_id: telegramId,
+            telegram_link_token_hash: null,
+            telegram_link_expires_at: null,
+            telegram_linked_at: new Date().toISOString()
+          })
+        }
+      );
+
+      if (!linkedClients.length) {
+        await telegramRequest("sendMessage", {
+          chat_id: chatId,
+          text:
+            "Не удалось привязать аккаунт.\n\n" +
+            "Возможно, ссылка уже использована или срок её действия истёк.\n\n" +
+            "Вернитесь на сайт UZINmove и получите новую ссылку."
+        });
+
+        return res.status(200).json({ success: true });
+      }
+
+      const client = linkedClients[0];
+
+      await telegramRequest("sendMessage", {
+        chat_id: chatId,
+        text:
+          "✅ Аккаунт UZINmove успешно привязан!\n\n" +
+          "Клиент: " + client.full_name + "\n" +
+          "Тариф: " + client.plan_code + "\n" +
+          "Стоимость: " + client.final_price + " UZS\n\n" +
+          "Теперь вы можете отправлять сюда чек об оплате.\n\n" +
+          "После проверки администратор сообщит вам результат."
+      });
+
+      await telegramRequest("sendMessage", {
+        chat_id: ADMIN_ID,
+        text:
+          "🔗 <b>Новый аккаунт привязан</b>\n\n" +
+          "Клиент: " + client.full_name + "\n" +
+          "Client ID: " + client.id + "\n" +
+          "Telegram ID: " + telegramId + "\n" +
+          "Username: " + username,
+        parse_mode: "HTML"
+      });
+
+      return res.status(200).json({ success: true });
+    }
+
+    // 2. Ищем привязанного клиента
+    const clientFilters = new URLSearchParams({
+      select: "id,full_name,plan_code,final_price,registration_status",
+      telegram_id: `eq.${telegramId}`,
+      limit: "1"
+    });
+
+    const clients = await supabaseRequest(
+      `clients?${clientFilters.toString()}`
+    );
+
+    const client = clients[0] || null;
+
+    // 3. Принимаем чек
     if (hasReceipt) {
       const details =
         "💳 <b>Новый чек UZINmove</b>\n\n" +
-        "👤 Имя: " + firstName + "\n" +
+        "👤 Имя в Telegram: " + firstName + "\n" +
         "🆔 Telegram ID: " + telegramId + "\n" +
         "📱 Username: " + username + "\n" +
         "📄 Тип: " + (isPhoto ? "Фото" : "PDF / документ") + "\n\n" +
+        (
+          client
+            ? "👤 Клиент сайта: " + client.full_name + "\n" +
+              "🆔 Client ID: " + client.id + "\n" +
+              "📦 Тариф: " + client.plan_code + "\n" +
+              "💰 Сумма: " + client.final_price + " UZS\n\n"
+            : "⚠️ Аккаунт сайта не привязан!\n\n"
+        ) +
         "⚠️ Оплата ожидает проверки.";
 
       await telegramRequest("sendMessage", {
@@ -118,22 +270,29 @@ export default async function handler(req, res) {
         chat_id: chatId,
         text:
           "✅ Ваш чек получен!\n\n" +
-          "Он отправлен главному администратору UZINmove. " +
-          "После проверки вы получите уведомление."
+          (
+            client
+              ? "Чек связан с вашим аккаунтом UZINmove.\n\n"
+              : "Внимание: ваш Telegram пока не связан с аккаунтом сайта.\n\n"
+          ) +
+          "Чек отправлен администратору. После проверки вы получите уведомление."
       });
+
     } else {
-      // Приветствие и инструкции клиенту
+      // 4. Обычные сообщения
       await telegramRequest("sendMessage", {
         chat_id: chatId,
         text:
           "Здравствуйте, " + firstName + "!\n\n" +
           "Это платёжный бот UZINmove.\n\n" +
-          "Отправьте сюда фотографию или PDF чека " +
-          "после оплаты.\n\n" +
-          "Ваш чек будет передан администратору."
+          (
+            client
+              ? "Ваш аккаунт привязан.\n\n"
+              : "Ваш аккаунт сайта пока не привязан.\n\n"
+          ) +
+          "Отправьте фотографию или PDF чека после оплаты."
       });
 
-      // Уведомление администратора о новом обращении
       if (String(chatId) !== String(ADMIN_ID)) {
         await telegramRequest("sendMessage", {
           chat_id: ADMIN_ID,
@@ -141,8 +300,10 @@ export default async function handler(req, res) {
             "📩 Новое сообщение боту UZINmove\n\n" +
             "Имя: " + firstName + "\n" +
             "Telegram ID: " + telegramId + "\n" +
-            "Username: " + username + "\n\n" +
-            "Сообщение: " + (text || "Без текста")
+            "Username: " + username + "\n" +
+            "Клиент сайта: " +
+            (client ? client.full_name : "Не привязан") +
+            "\n\nСообщение: " + (text || "Без текста")
         });
       }
     }

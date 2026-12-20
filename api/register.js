@@ -1,3 +1,5 @@
+}
+import { randomBytes, createHash } from "node:crypto";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -17,7 +19,6 @@ export default async function handler(req, res) {
       promo
     } = req.body || {};
 
-    // Проверяем обязательные поля
     if (
       typeof name !== "string" ||
       !name.trim() ||
@@ -32,32 +33,13 @@ export default async function handler(req, res) {
       });
     }
 
-    // Проверяем тариф
     const plans = {
-      "0": {
-        code: "lohmach",
-        price: 1000
-      },
-      "1": {
-        code: "gonzalyata",
-        price: 2000
-      },
-      "2": {
-        code: "prosharennye",
-        price: 3000
-      },
-      lohmach: {
-        code: "lohmach",
-        price: 1000
-      },
-      gonzalyata: {
-        code: "gonzalyata",
-        price: 2000
-      },
-      prosharennye: {
-        code: "prosharennye",
-        price: 3000
-      }
+      "0": { code: "lohmach", price: 1000 },
+      "1": { code: "gonzalyata", price: 2000 },
+      "2": { code: "prosharennye", price: 3000 },
+      lohmach: { code: "lohmach", price: 1000 },
+      gonzalyata: { code: "gonzalyata", price: 2000 },
+      prosharennye: { code: "prosharennye", price: 3000 }
     };
 
     const selectedPlan = plans[String(plan)];
@@ -69,7 +51,6 @@ export default async function handler(req, res) {
       });
     }
 
-    // Проверяем промокод на сервере
     const validPromo =
       typeof promo === "string" &&
       promo.trim().toUpperCase() === "PASHA";
@@ -87,6 +68,19 @@ export default async function handler(req, res) {
     if (!supabaseUrl || !supabaseKey) {
       throw new Error("Server configuration error");
     }
+
+    // Создаём одноразовый токен для Telegram
+    const token = randomBytes(32).toString("base64url");
+
+    // В базе сохраняем только хеш токена
+    const tokenHash = createHash("sha256")
+      .update(token)
+      .digest("hex");
+
+    // Ссылка действительна 30 минут
+    const tokenExpiresAt = new Date(
+      Date.now() + 30 * 60 * 1000
+    ).toISOString();
 
     const response = await fetch(
       `${supabaseUrl}/rest/v1/clients?select=id,created_at`,
@@ -110,7 +104,9 @@ export default async function handler(req, res) {
           promo_code: validPromo ? "PASHA" : null,
           discount_amount: discount,
           final_price: finalPrice,
-          registration_status: "pending"
+          registration_status: "pending",
+          telegram_link_token_hash: tokenHash,
+          telegram_link_expires_at: tokenExpiresAt
         })
       }
     );
@@ -126,12 +122,23 @@ export default async function handler(req, res) {
     }
 
     const saved = await response.json();
+    const clientId = saved[0]?.id;
+
+    if (!clientId) {
+      throw new Error("Client ID was not returned");
+    }
+
+    const botUsername = "UZINmovePaymentsBot";
+
+    const telegramLink =
+      `https://t.me/${botUsername}?start=${token}`;
 
     return res.status(201).json({
       success: true,
       message: "Регистрация успешно сохранена",
-      clientId: saved[0]?.id,
-      price: finalPrice
+      clientId,
+      price: finalPrice,
+      telegramLink
     });
 
   } catch (error) {
@@ -143,3 +150,4 @@ export default async function handler(req, res) {
     });
   }
 }
+

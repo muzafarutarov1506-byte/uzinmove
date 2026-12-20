@@ -193,13 +193,21 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
     document.body.style.overflow = '';
   }
 
-  document.addEventListener('click', event => {
-    const link = event.target.closest('a[href="#start"]');
-    if (link) {
-      event.preventDefault();
+  
+  document.addEventListener('click', function(event) {
+  const link = event.target.closest('a.button[href="#start"]');
+
+  if (link) {
+    event.preventDefault();
+    event.stopPropagation();
+
+    if (typeof openRegistration === 'function') {
       openRegistration();
+    } else {
+      console.error('UZINmove: функция openRegistration не найдена');
     }
-  });
+  }
+}, true);
 
   modal.querySelector('.ur-close').addEventListener('click', closeRegistration);
 

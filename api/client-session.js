@@ -28,7 +28,7 @@ export default async function handler(req, res) {
 
     const tokenHash = createHash("sha256").update(token).digest("hex");
     const query = new URLSearchParams({
-      select: "id,full_name,email,phone,plan_code,registration_status",
+      select: "id,full_name,email,phone,plan_code,registration_status,telegram_id",
       client_session_token_hash: `eq.${tokenHash}`,
       client_session_expires_at: `gt.${new Date().toISOString()}`,
       limit: "1"
@@ -54,7 +54,7 @@ export default async function handler(req, res) {
         success: true,
         authorized: false,
         status: client.registration_status,
-        telegramLinked: true
+        telegramLinked: Boolean(client.telegram_id)
       });
     }
 

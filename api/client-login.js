@@ -60,6 +60,9 @@ export default async function handler(req, res) {
     if (!client || !client.password_hash || !verifyPassword(password, client.password_hash)) {
       return res.status(401).json({ success: false, message: "Неверный номер телефона или пароль" });
     }
+    if (client.registration_status === "cancelled") {
+      return res.status(403).json({ success: false, message: "Ваша заявка на регистрацию отклонена. Свяжитесь с поддержкой UZINmove." });
+    }
 
     const token = randomBytes(32).toString("base64url");
     const tokenHash = createHash("sha256").update(token).digest("hex");

@@ -39,11 +39,98 @@ export default async function handler(req, res) {
         : req.body || {};
 
     const message = update.message;
+    const callback = update.callback_query;
 
-    if (!message || !message.chat) {
+    async function telegramRequest(method, data) {
+      const response = await fetch(`https://api.telegram.org/bot${TOKEN}/${method}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      const result = await response.json();
+      if (!response.ok || !result.ok) throw new Error(result.description || "Telegram API error");
+      return result;
+    }
+
+    async function supabaseRequest(path, options = {}) {
+      const response = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+        ...options,
+        headers: {
+          "Content-Type": "application/json",
+          apikey: SUPABASE_KEY,
+          Authorization: `Bearer ${SUPABASE_KEY}`,
+          ...(options.headers || {})
+        }
+      });
+      if (!response.ok) {
+        console.error("Supabase error:", await response.text());
+        throw new Error("Database operation failed");
+      }
+      const responseText = await response.text();
+      return responseText ? JSON.parse(responseText) : [];
+    }
+
+    if (callback) {
+      const callbackId = callback.id;
+      const callbackChatId = callback.message?.chat?.id;
+      const callbackUserId = callback.from?.id;
+      const match = String(callback.data || "").match(/^(approve|reject):([0-9a-f-]{36})$/i);
+      if (String(callbackUserId) !== String(ADMIN_ID) ||
+          String(callbackChatId) !== String(ADMIN_ID) || !match) {
+        await telegramRequest("answerCallbackQuery", {
+          callback_query_id: callbackId, text: "Нет доступа к этому действию.", show_alert: true
+        });
+        return res.status(200).json({ success: true });
+      }
+
+      const action = match[1].toLowerCase();
+      const clientId = match[2];
+      const nextStatus = action === "approve" ? "active" : "rejected";
+      const filters = new URLSearchParams({
+        id: `eq.${clientId}`,
+        registration_status: "eq.pending",
+        select: "id,full_name,telegram_id"
+      });
+      const changed = await supabaseRequest(`clients?${filters.toString()}`, {
+        method: "PATCH",
+        headers: { Prefer: "return=representation" },
+        body: JSON.stringify({ registration_status: nextStatus })
+      });
+
+      if (!changed.length) {
+        await telegramRequest("answerCallbackQuery", {
+          callback_query_id: callbackId,
+          text: "Заявка уже обработана или не найдена.",
+          show_alert: true
+        });
+        return res.status(200).json({ success: true });
+      }
+
+      const approvedClient = changed[0];
+      const decisionText = action === "approve" ? "✅ Заявка ПРИНЯТА" : "❌ Заявка ОТКЛОНЕНА";
+      await telegramRequest("answerCallbackQuery", {
+        callback_query_id: callbackId,
+        text: action === "approve" ? "Клиент одобрен" : "Заявка отклонена"
+      });
+      await telegramRequest("editMessageText", {
+        chat_id: callbackChatId,
+        message_id: callback.message.message_id,
+        text: decisionText + "\\n\\nКлиент: " + approvedClient.full_name + "\\nClient ID: " + approvedClient.id,
+        reply_markup: { inline_keyboard: [] }
+      });
+
+      if (approvedClient.telegram_id) {
+        await telegramRequest("sendMessage", {
+          chat_id: approvedClient.telegram_id,
+          text: action === "approve"
+            ? "🎉 Ваша регистрация в UZINmove подтверждена! Теперь вы можете войти в личный кабинет по номеру телефона и паролю."
+            : "К сожалению, ваша заявка на регистрацию в UZINmove отклонена. Если считаете это ошибкой, свяжитесь с поддержкой."
+        });
+      }
       return res.status(200).json({ success: true });
     }
 
+    if (!message || !message.chat) return res.status(200).json({ success: true });
     const chatId = message.chat.id;
     const chatType = message.chat.type;
     const from = message.from || {};
@@ -70,54 +157,6 @@ export default async function handler(req, res) {
       );
 
     const hasReceipt = isPhoto || isDocument;
-
-    async function telegramRequest(method, data) {
-      const response = await fetch(
-        `https://api.telegram.org/bot${TOKEN}/${method}`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify(data)
-        }
-      );
-
-      const result = await response.json();
-
-      if (!response.ok || !result.ok) {
-        throw new Error(
-          result.description || "Telegram API error"
-        );
-      }
-
-      return result;
-    }
-
-    async function supabaseRequest(path, options = {}) {
-      const response = await fetch(
-        `${SUPABASE_URL}/rest/v1/${path}`,
-        {
-          ...options,
-          headers: {
-            "Content-Type": "application/json",
-            "apikey": SUPABASE_KEY,
-            "Authorization": `Bearer ${SUPABASE_KEY}`,
-            ...(options.headers || {})
-          }
-        }
-      );
-
-      if (!response.ok) {
-        const errorText = await response.text();
-        console.error("Supabase error:", errorText);
-        throw new Error("Database operation failed");
-      }
-
-      const responseText = await response.text();
-
-      return responseText ? JSON.parse(responseText) : [];
-    }
 
     // 1. Обработка персональной ссылки привязки
     if (text.startsWith("/start")) {
@@ -212,12 +251,18 @@ export default async function handler(req, res) {
       await telegramRequest("sendMessage", {
         chat_id: ADMIN_ID,
         text:
-          "🔗 <b>Новый аккаунт привязан</b>\n\n" +
-          "Клиент: " + client.full_name + "\n" +
-          "Client ID: " + client.id + "\n" +
-          "Telegram ID: " + telegramId + "\n" +
-          "Username: " + username,
-        parse_mode: "HTML"
+          "📝 <b>Новая заявка на регистрацию UZINmove</b>\\n\\n" +
+          "Клиент: " + String(client.full_name || "").replace(/[&<>"]/g, "") + "\\n" +
+          "Client ID: " + client.id + "\\n" +
+          "Telegram ID: " + telegramId + "\\n" +
+          "Username: " + username + "\\n\\nВыберите действие:",
+        parse_mode: "HTML",
+        reply_markup: {
+          inline_keyboard: [[
+            { text: "✅ Принять", callback_data: "approve:" + client.id },
+            { text: "❌ Отклонить", callback_data: "reject:" + client.id }
+          ]]
+        }
       });
 
       return res.status(200).json({ success: true });

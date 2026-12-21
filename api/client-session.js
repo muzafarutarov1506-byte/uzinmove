@@ -34,7 +34,7 @@ export default async function handler(req, res) {
       limit: "1"
     });
 
-    const response = await fetch(`${supabaseUrl.replace(/\\/+$/, "")}/rest/v1/clients?${query}`, {
+    const response = await fetch(`${supabaseUrl.replace(/\/+$/, "")}/rest/v1/clients?${query}`, {
       headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}` }
     });
     if (!response.ok) {

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -6,417 +5,165 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101a2a">
   <title>UZINmove — Панель управления</title>
-
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      background: #101a2a;
-      color: #fff;
-      font-family: Arial, sans-serif;
-    }
-
-    header {
-      padding: 22px 28px;
-      background: #1b2a40;
-      border-bottom: 1px solid #344963;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .logo {
-      color: #32c7a0;
-      font-weight: 800;
-      font-size: 25px;
-    }
-
-    .subtitle {
-      color: #aebdd0;
-      font-size: 13px;
-      margin-top: 5px;
-    }
-
-    main {
-      max-width: 1500px;
-      margin: auto;
-      padding: 28px;
-    }
-
-    h1 {
-      font-size: 27px;
-      margin: 0 0 8px;
-    }
-
-    .description {
-      color: #aebdd0;
-      margin-bottom: 25px;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 25px;
-    }
-
-    .stat {
-      background: #1b2a40;
-      border: 1px solid #344963;
-      border-radius: 14px;
-      padding: 20px;
-    }
-
-    .stat-label {
-      color: #aebdd0;
-      font-size: 14px;
-    }
-
-    .stat-number {
-      font-size: 30px;
-      font-weight: 700;
-      margin-top: 12px;
-    }
-
-    .toolbar {
-      display: flex;
-      gap: 12px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-    }
-
-    input {
-      flex: 1;
-      min-width: 220px;
-      padding: 14px;
-      border-radius: 9px;
-      border: 1px solid #52647d;
-      background: #1b2a40;
-      color: white;
-      font-size: 15px;
-    }
-
-    button {
-      border: 0;
-      border-radius: 9px;
-      padding: 13px 18px;
-      background: #32c7a0;
-      color: #102033;
-      font-weight: bold;
-      cursor: pointer;
-      font-size: 14px;
-    }
-
-    button:disabled {
-      opacity: .6;
-      cursor: wait;
-    }
-
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      background: #1b2a40;
-      border: 1px solid #344963;
-      border-radius: 14px;
-    }
-
-    table {
-      width: 100%;
-      min-width: 1050px;
-      border-collapse: collapse;
-    }
-
-    th, td {
-      padding: 15px;
-      border-bottom: 1px solid #344963;
-      text-align: left;
-      font-size: 13px;
-      vertical-align: middle;
-    }
-
-    th {
-      color: #32c7a0;
-      font-weight: 700;
-      background: #22344c;
-    }
-
-    td {
-      color: #e2eaf3;
-    }
-
-    .status {
-      display: inline-block;
-      padding: 6px 9px;
-      border-radius: 20px;
-      background: #344963;
-      color: #fff;
-      white-space: nowrap;
-    }
-
-    .status.pending {
-      background: #66501e;
-      color: #ffe09a;
-    }
-
-    .status.approved {
-      background: #174c3e;
-      color: #9cf0d1;
-    }
-
-    .status.rejected {
-      background: #642e38;
-      color: #ffc0c8;
-    }
-
-    #message {
-      padding: 18px;
-      color: #aebdd0;
-      text-align: center;
-    }
-
-    .role {
-      color: #32c7a0;
-      font-size: 13px;
-      margin-top: 5px;
-    }
-
-    @media (max-width: 700px) {
-      header {
-        padding: 18px;
-      }
-
-      main {
-        padding: 18px;
-      }
-
-      .stats {
-        grid-template-columns: 1fr;
-      }
-
-      h1 {
-        font-size: 23px;
-      }
-    }
+    *{box-sizing:border-box}
+    body{margin:0;background:#101a2a;color:#fff;font-family:Arial,sans-serif}
+    header{padding:22px 28px;background:#1b2a40;border-bottom:1px solid #344963;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+    .logo{color:#32c7a0;font-weight:800;font-size:25px}
+    .subtitle{color:#aebdd0;font-size:13px;margin-top:5px}
+    main{max-width:1500px;margin:auto;padding:28px}
+    h1{font-size:27px;margin:0 0 8px}
+    .description{color:#aebdd0;margin-bottom:25px}
+    .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:25px}
+    .stat{background:#1b2a40;border:1px solid #344963;border-radius:14px;padding:20px}
+    .stat-label{color:#aebdd0;font-size:14px}
+    .stat-number{font-size:30px;font-weight:700;margin-top:12px}
+    .toolbar{display:flex;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+    input{flex:1;min-width:220px;padding:14px;border-radius:9px;border:1px solid #52647d;background:#1b2a40;color:white;font-size:15px}
+    button{border:0;border-radius:9px;padding:11px 14px;background:#32c7a0;color:#102033;font-weight:bold;cursor:pointer;font-size:13px}
+    button:disabled{opacity:.6;cursor:wait}
+    .secondary{background:#344963;color:#fff}
+    .danger{background:#642e38;color:#ffc0c8}
+    .table-wrap{width:100%;overflow-x:auto;background:#1b2a40;border:1px solid #344963;border-radius:14px}
+    table{width:100%;min-width:1120px;border-collapse:collapse}
+    th,td{padding:14px;border-bottom:1px solid #344963;text-align:left;font-size:13px;vertical-align:middle}
+    th{color:#32c7a0;font-weight:700;background:#22344c}
+    td{color:#e2eaf3}
+    .status{display:inline-block;padding:6px 9px;border-radius:20px;background:#344963;color:#fff;white-space:nowrap}
+    .status.pending{background:#66501e;color:#ffe09a}
+    .status.approved{background:#174c3e;color:#9cf0d1}
+    .status.rejected{background:#642e38;color:#ffc0c8}
+    .actions{display:flex;gap:7px;flex-wrap:wrap}
+    #message{padding:18px;color:#aebdd0;text-align:center}
+    .role{color:#32c7a0;font-size:13px;margin-top:5px}
+    .toolbar-note{width:100%;color:#aebdd0;font-size:12px}
+    @media(max-width:700px){header{padding:18px}main{padding:18px}.stats{grid-template-columns:1fr}h1{font-size:23px}}
   </style>
 </head>
-
 <body>
-
 <header>
-  <div>
-    <div class="logo">UZINmove</div>
-    <div class="subtitle">Administration System</div>
-  </div>
-
-  <div>
-    <div id="adminName">Проверка доступа...</div>
-    <div id="adminRole" class="role"></div>
-  </div>
+  <div><div class="logo">UZINmove</div><div class="subtitle">Administration System</div></div>
+  <div><div id="adminName">Проверка доступа...</div><div id="adminRole" class="role"></div></div>
 </header>
-
 <main>
-
   <h1>Управление клиентами</h1>
-
-  <p class="description">
-    Регистрации, тарифы и статусы клиентов UZINmove.
-  </p>
-
+  <p class="description">Регистрации, тарифы и статусы клиентов UZINmove.</p>
   <section class="stats">
-
-    <div class="stat">
-      <div class="stat-label">Всего клиентов</div>
-      <div class="stat-number" id="totalCount">—</div>
-    </div>
-
-    <div class="stat">
-      <div class="stat-label">Ожидают подтверждения</div>
-      <div class="stat-number" id="pendingCount">—</div>
-    </div>
-
-    <div class="stat">
-      <div class="stat-label">Telegram подключён</div>
-      <div class="stat-number" id="telegramCount">—</div>
-    </div>
-
+    <div class="stat"><div class="stat-label">Всего клиентов</div><div class="stat-number" id="totalCount">—</div></div>
+    <div class="stat"><div class="stat-label">Ожидают подтверждения</div><div class="stat-number" id="pendingCount">—</div></div>
+    <div class="stat"><div class="stat-label">Telegram подключён</div><div class="stat-number" id="telegramCount">—</div></div>
   </section>
-
   <div class="toolbar">
-    <input
-      id="search"
-      type="search"
-      placeholder="Поиск по имени, телефону, email или тарифу..."
-    >
-
-    <button id="refreshButton" type="button">
-      Обновить
-    </button>
+    <input id="search" type="search" placeholder="Поиск по имени, телефону, email или тарифу..." aria-label="Поиск клиентов">
+    <button id="refreshButton" type="button">Обновить</button>
+    <div class="toolbar-note">Подтверждение и отклонение доступны только главному администратору. Статус оплаты меняется отдельно после проверки платежа.</div>
   </div>
-
   <div class="table-wrap">
-
     <table>
-      <thead>
-        <tr>
-          <th>Клиент</th>
-          <th>Телефон</th>
-          <th>Email</th>
-          <th>Тариф</th>
-          <th>Стоимость</th>
-          <th>Статус</th>
-          <th>Telegram</th>
-          <th>Дата регистрации</th>
-        </tr>
-      </thead>
-
+      <thead><tr>
+        <th>Клиент</th><th>Телефон</th><th>Email</th><th>Тариф</th>
+        <th>Стоимость</th><th>Статус</th><th>Telegram</th><th>Дата регистрации</th><th>Действия</th>
+      </tr></thead>
       <tbody id="clientsBody"></tbody>
     </table>
-
-    <div id="message">Загружаем данные...</div>
-
+    <div id="message" role="status" aria-live="polite">Загружаем данные...</div>
   </div>
-
 </main>
-
 <script>
   const clientsBody = document.getElementById("clientsBody");
   const message = document.getElementById("message");
   const search = document.getElementById("search");
   const refreshButton = document.getElementById("refreshButton");
-
   let clients = [];
+  let currentRole = "";
 
-  const planNames = {
-    lohmach: "Лохмач",
-    gonzalyata: "Гонзалята",
-    prosharennye: "Прошаренные"
-  };
-
-  const statusNames = {
-    pending: "Ожидает подтверждения",
-    approved: "Подтверждён",
-    rejected: "Отклонён",
-    paid: "Оплачен"
-  };
-
+  const planNames = {lohmach:"Лохмач",gonzalyata:"Гонзалята",prosharennye:"Прошаренные"};
+  const statusNames = {pending:"Ожидает подтверждения",approved:"Подтверждён",rejected:"Отклонён",paid:"Оплачен"};
   const moneyFormat = new Intl.NumberFormat("ru-RU");
 
   function formatMoney(value) {
-    if (value === null || value === undefined || value === "") {
-      return "—";
-    }
-
+    if (value === null || value === undefined || value === "") return "—";
     const number = Number(value);
-
-    if (!Number.isFinite(number)) {
-      return "—";
-    }
-
-    return moneyFormat.format(number) + " UZS";
+    return Number.isFinite(number) ? moneyFormat.format(number) + " UZS" : "—";
   }
 
   function formatDate(value) {
     if (!value) return "—";
-
     const date = new Date(value);
-
-    if (Number.isNaN(date.getTime())) return "—";
-
-    return date.toLocaleString("ru-RU");
+    return Number.isNaN(date.getTime()) ? "—" : date.toLocaleString("ru-RU");
   }
 
   function createCell(value) {
     const cell = document.createElement("td");
-    cell.textContent = value === null || value === undefined
-      ? "—"
-      : String(value);
+    cell.textContent = value === null || value === undefined ? "—" : String(value);
     return cell;
   }
 
   function renderClients() {
     clientsBody.replaceChildren();
-
     const query = search.value.trim().toLowerCase();
+    const filtered = clients.filter(client => [
+      client.full_name,client.phone,client.email,client.plan_code,
+      client.registration_status,client.referral_source
+    ].some(value => String(value || "").toLowerCase().includes(query)));
 
-    const filtered = clients.filter(client => {
-      const values = [
-        client.full_name,
-        client.phone,
-        client.email,
-        client.plan_code,
-        client.registration_status,
-        client.referral_source
-      ];
-
-      return values.some(value =>
-        String(value || "").toLowerCase().includes(query)
-      );
-    });
-
-    if (filtered.length === 0) {
+    if (!filtered.length) {
       message.hidden = false;
-      message.textContent = clients.length
-        ? "По вашему запросу ничего не найдено."
-        : "Пока клиентов нет.";
-
+      message.textContent = clients.length ? "По вашему запросу ничего не найдено." : "Пока клиентов нет.";
       return;
     }
-
     message.hidden = true;
 
     filtered.forEach(client => {
       const row = document.createElement("tr");
-
       row.appendChild(createCell(client.full_name));
       row.appendChild(createCell(client.phone));
       row.appendChild(createCell(client.email));
-
-      row.appendChild(
-        createCell(planNames[client.plan_code] || client.plan_code)
-      );
-
+      row.appendChild(createCell(planNames[client.plan_code] || client.plan_code));
       row.appendChild(createCell(formatMoney(client.final_price)));
 
       const statusCell = document.createElement("td");
       const status = document.createElement("span");
-
       const statusCode = client.registration_status || "";
-
       status.className = "status";
-
-      if (statusCode === "pending") {
-        status.classList.add("pending");
-      } else if (statusCode === "approved" || statusCode === "paid") {
-        status.classList.add("approved");
-      } else if (statusCode === "rejected") {
-        status.classList.add("rejected");
-      }
-
+      if (statusCode === "pending") status.classList.add("pending");
+      else if (statusCode === "approved" || statusCode === "paid") status.classList.add("approved");
+      else if (statusCode === "rejected") status.classList.add("rejected");
       status.textContent = statusNames[statusCode] || statusCode || "—";
       statusCell.appendChild(status);
       row.appendChild(statusCell);
 
-      row.appendChild(
-        createCell(client.telegram_id ? "Подключён" : "Не подключён")
-      );
-
+      row.appendChild(createCell(client.telegram_id ? "Подключён" : "Не подключён"));
       row.appendChild(createCell(formatDate(client.created_at)));
 
+      const actions = document.createElement("td");
+      if (statusCode === "pending" && currentRole === "main_admin") {
+        const group = document.createElement("div");
+        group.className = "actions";
+        const approve = document.createElement("button");
+        approve.type = "button";
+        approve.textContent = "Подтвердить";
+        approve.dataset.clientId = client.id;
+        approve.dataset.status = "approved";
+        const reject = document.createElement("button");
+        reject.type = "button";
+        reject.className = "danger";
+        reject.textContent = "Отклонить";
+        reject.dataset.clientId = client.id;
+        reject.dataset.status = "rejected";
+        group.append(approve, reject);
+        actions.appendChild(group);
+      } else {
+        actions.textContent = statusCode === "pending" ? "Нет прав" : "—";
+      }
+      row.appendChild(actions);
       clientsBody.appendChild(row);
     });
   }
 
   async function readJson(response) {
-    try {
-      return await response.json();
-    } catch {
-      throw new Error("Сервер вернул некорректный ответ.");
-    }
+    try { return await response.json(); }
+    catch { throw new Error("Сервер вернул некорректный ответ."); }
   }
 
   async function loadClients() {
@@ -424,75 +171,89 @@
     refreshButton.textContent = "Загрузка...";
     message.hidden = false;
     message.textContent = "Загружаем данные...";
-
     try {
       const sessionResponse = await fetch("/api/admin-session", {
-        method: "GET",
-        credentials: "same-origin",
-        cache: "no-store"
+        method:"GET",credentials:"same-origin",cache:"no-store"
       });
-
       const session = await readJson(sessionResponse);
-
       if (!sessionResponse.ok || !session.success) {
         window.location.replace("/admin.html");
         return;
       }
-
-      document.getElementById("adminName").textContent =
-        session.admin.username;
-
+      currentRole = session.admin.role;
+      document.getElementById("adminName").textContent = session.admin.username;
       document.getElementById("adminRole").textContent =
-        session.admin.role === "main_admin"
-          ? "Главный администратор"
-          : "Сотрудник";
+        currentRole === "main_admin" ? "Главный администратор" : "Сотрудник";
 
       const clientsResponse = await fetch("/api/admin-clients", {
-        method: "GET",
-        credentials: "same-origin",
-        cache: "no-store"
+        method:"GET",credentials:"same-origin",cache:"no-store"
       });
-
       const result = await readJson(clientsResponse);
-
       if (!clientsResponse.ok || !result.success) {
-        throw new Error(
-          result.message || "Не удалось загрузить клиентов"
-        );
+        throw new Error(result.message || "Не удалось загрузить клиентов");
       }
-
-      clients = Array.isArray(result.clients)
-        ? result.clients
-        : [];
-
-      document.getElementById("totalCount").textContent =
-        result.totalClients ?? clients.length;
-
+      clients = Array.isArray(result.clients) ? result.clients : [];
+      document.getElementById("totalCount").textContent = result.totalClients ?? clients.length;
       document.getElementById("pendingCount").textContent =
-        clients.filter(client =>
-          client.registration_status === "pending"
-        ).length;
-
+        clients.filter(client => client.registration_status === "pending").length;
       document.getElementById("telegramCount").textContent =
         clients.filter(client => Boolean(client.telegram_id)).length;
-
       renderClients();
-
     } catch (error) {
       message.hidden = false;
-      message.textContent =
-        error.message || "Ошибка загрузки данных";
+      message.textContent = error.message || "Ошибка загрузки данных";
     } finally {
       refreshButton.disabled = false;
       refreshButton.textContent = "Обновить";
     }
   }
 
+  async function updateClientStatus(button) {
+    const clientId = button.dataset.clientId;
+    const status = button.dataset.status;
+    if (!clientId || !["approved","rejected"].includes(status)) return;
+
+    const client = clients.find(item => String(item.id) === String(clientId));
+    const actionText = status === "approved" ? "подтвердить" : "отклонить";
+    if (!client || !window.confirm("Вы действительно хотите " + actionText + " заявку клиента " + client.full_name + "?")) return;
+
+    const group = button.closest(".actions");
+    group.querySelectorAll("button").forEach(item => item.disabled = true);
+    message.hidden = false;
+    message.textContent = "Сохраняем решение...";
+    try {
+      const response = await fetch("/api/admin-update-client", {
+        method:"POST",
+        credentials:"same-origin",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({clientId,status})
+      });
+      const result = await readJson(response);
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Не удалось изменить статус");
+      }
+      const index = clients.findIndex(item => String(item.id) === String(clientId));
+      if (index !== -1) clients[index].registration_status = result.client.registration_status;
+      document.getElementById("pendingCount").textContent =
+        clients.filter(item => item.registration_status === "pending").length;
+      renderClients();
+      message.hidden = false;
+      message.textContent = "Статус заявки обновлён.";
+    } catch (error) {
+      message.hidden = false;
+      message.textContent = error.message || "Ошибка изменения статуса";
+      group.querySelectorAll("button").forEach(item => item.disabled = false);
+    }
+  }
+
+  clientsBody.addEventListener("click", event => {
+    const button = event.target.closest("button[data-client-id]");
+    if (button) updateClientStatus(button);
+  });
+
   search.addEventListener("input", renderClients);
   refreshButton.addEventListener("click", loadClients);
-
   loadClients();
 </script>
-
 </body>
 </html>

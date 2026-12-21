@@ -167,7 +167,6 @@ export default async function handler(req, res) {
       "created_at",
       "telegram_id",
       "telegram_linked_at",
-      "client_session_expires_at"
     ].join(",");
 
     const clientQuery = new URLSearchParams({

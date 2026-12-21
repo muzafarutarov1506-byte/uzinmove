@@ -1,1 +1,145 @@
 
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UZINmove — Создание администратора</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #101a2a;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    main {
+      width: 100%;
+      max-width: 420px;
+      padding: 28px;
+      background: #1b2a40;
+      border-radius: 18px;
+    }
+    h1 { font-size: 24px; }
+    p { color: #b8c6d9; line-height: 1.5; }
+    input, button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 12px;
+      border-radius: 9px;
+      font-size: 16px;
+    }
+    input {
+      border: 1px solid #52647d;
+      background: #101a2a;
+      color: white;
+    }
+    button {
+      border: 0;
+      background: #32c7a0;
+      color: #102033;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #message { margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Создание администратора</h1>
+    <p>Первоначальная настройка UZINmove.</p>
+
+    <form id="setupForm">
+      <input
+        id="secret"
+        type="password"
+        placeholder="Секрет настройки"
+        autocomplete="off"
+        required
+      >
+
+      <input
+        id="password"
+        type="password"
+        placeholder="Новый пароль (минимум 12 символов)"
+        minlength="12"
+        maxlength="200"
+        autocomplete="new-password"
+        required
+      >
+
+      <input
+        id="confirm"
+        type="password"
+        placeholder="Повторите пароль"
+        minlength="12"
+        maxlength="200"
+        autocomplete="new-password"
+        required
+      >
+
+      <button type="submit">Создать администратора</button>
+    </form>
+
+    <p id="message" role="status"></p>
+  </main>
+
+  <script>
+    const form = document.getElementById("setupForm");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const setupSecret =
+        document.getElementById("secret").value;
+
+      const password =
+        document.getElementById("password").value;
+
+      const confirm =
+        document.getElementById("confirm").value;
+
+      if (password !== confirm) {
+        message.textContent = "Пароли не совпадают";
+        return;
+      }
+
+      message.textContent = "Создаём администратора...";
+
+      try {
+        const response = await fetch("/api/admin-create", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            setupSecret,
+            password
+          })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          message.textContent =
+            result.message || "Не удалось создать администратора";
+          return;
+        }
+
+        form.reset();
+        message.textContent =
+          "Главный администратор успешно создан!";
+      } catch (error) {
+        message.textContent =
+          "Ошибка соединения с сервером";
+      }
+    });
+  </script>
+</body>
+</html>

@@ -13,10 +13,10 @@
 @media(max-width:480px){.statnum{font-size:24px}.card{padding:16px}.workhero{align-items:flex-start}.workpic{width:75px;height:82px}.topright .iconbtn{display:none}.banner .pill{font-size:9px}.week{gap:4px}.day{padding:8px 1px}}
 </style>
 </head>
-<body>
+<body style="visibility:hidden">
 <div class="app">
 <aside class="side">
-<div class="brand">UZIN<span>move</span><span class="demo-tag">DEMO</span></div>
+<div class="brand">UZIN<span>move</span></div>
 <div class="user"><div class="avatar">АК</div><div><b>Александр К.</b><small>Клиент · Premium</small></div></div>
 <div class="navlabel">МЕНЮ КЛИЕНТА</div>
 <nav class="nav">
@@ -28,7 +28,7 @@
 <button data-page="subscription"><i>◇</i>Подписка и оплата</button>
 <button data-page="profile"><i>⚙</i>Профиль</button>
 </nav>
-<div class="sidebottom">UZINmove · Fitness & Rehabilitation<br>Демонстрационный интерфейс. Данные примера.</div>
+<div class="sidebottom">UZINmove · Fitness & Rehabilitation<br>Личный кабинет клиента</div>
 </aside>
 <main class="main">
 <header class="top"><div><div class="eyebrow">ЛИЧНЫЙ КАБИНЕТ КЛИЕНТА</div><h1 id="pagetitle">Добро пожаловать, Александр</h1><div class="sub" id="pagesub">Твой путь к лучшей форме начинается здесь.</div></div><div class="topright"><span class="date">ПОНЕДЕЛЬНИК, 21 ДЕКАБРЯ</span><button class="iconbtn" aria-label="Уведомления">♧</button><div class="avatar">АК</div></div></header>
@@ -55,6 +55,7 @@
 <nav class="mobilebar"><button class="active" data-page="overview"><span>⌂</span>Обзор</button><button data-page="program"><span>▤</span>Программа</button><button data-page="progress"><span>◉</span>Прогресс</button><button data-page="coach"><span>♙</span>Специалист</button><button data-page="profile"><span>⚙</span>Профиль</button></nav>
 <div class="toast" id="toast"></div>
 <script>
+(async function(){try{const response=await fetch("/api/client-session",{credentials:"same-origin",cache:"no-store"});const session=await response.json();if(!response.ok||!session.authorized){window.location.replace("/");return;}const client=session.client||{};const fullName=client.full_name||"Клиент UZINmove";const firstName=fullName.split(/\\s+/)[0];const userName=document.querySelector(".user b");if(userName)userName.textContent=fullName;const userMeta=document.querySelector(".user small");if(userMeta)userMeta.textContent="Клиент · "+(client.plan_code||"UZINmove");const avatar=document.querySelector(".user .avatar");if(avatar)avatar.textContent=fullName.split(/\\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase();const profileNames=document.querySelectorAll("#profile .activityitem b");if(profileNames[0])profileNames[0].textContent=fullName;if(profileNames[1])profileNames[1].textContent=client.email||"Не указан";if(profileNames[2])profileNames[2].textContent=client.phone||"Не указан";const heading=document.getElementById("pagetitle");if(heading)heading.textContent="Добро пожаловать, "+firstName;document.body.style.visibility="visible";}catch(error){window.location.replace("/");}})();
 const titles={overview:['Добро пожаловать, Александр','Твой путь к лучшей форме начинается здесь.'],program:['Моя программа','Персональный план тренировок и активности.'],progress:['Мой прогресс','Отслеживай динамику и результаты.'],recovery:['Восстановление','Забота о теле — часть твоего результата.'],coach:['Мой специалист','Связь со специалистом и рекомендации.'],subscription:['Подписка и оплата','Управление доступом к возможностям UZINmove.'],profile:['Мой профиль','Личные данные и настройки аккаунта.']};
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('pagetitle').textContent=titles[id][0];document.getElementById('pagesub').textContent=titles[id][1];window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.goto)));

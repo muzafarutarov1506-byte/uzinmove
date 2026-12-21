@@ -61,7 +61,7 @@ export default async function handler(req, res) {
     return res.status(200).json({
       success: true,
       authorized: true,
-      client: { ...client, hasPassword: Boolean(client.password_hash) }
+      client: (() => { const { password_hash, ...safeClient } = client; return { ...safeClient, hasPassword: Boolean(password_hash) }; })()
     });
   } catch (error) {
     console.error("Client session error:", error);

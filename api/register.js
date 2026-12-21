@@ -30,7 +30,7 @@ export default async function handler(req, res) {
     }
 
     const passwordSalt = randomBytes(16).toString("hex");
-    const passwordHash = `scrypt${passwordSalt}${scryptSync(password, passwordSalt, 64).toString("hex")}`;
+    const passwordHash = "scrypt$" + passwordSalt + "$" + scryptSync(password, passwordSalt, 64).toString("hex");
 
     // Проверяем обязательные поля
     if (

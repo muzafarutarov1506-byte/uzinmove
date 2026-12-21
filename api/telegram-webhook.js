@@ -85,7 +85,7 @@ export default async function handler(req, res) {
 
       const action = match[1].toLowerCase();
       const clientId = match[2];
-      const nextStatus = action === "approve" ? "active" : "rejected";
+      const nextStatus = action === "approve" ? "active" : "cancelled";
       const filters = new URLSearchParams({
         id: `eq.${clientId}`,
         registration_status: "eq.pending",

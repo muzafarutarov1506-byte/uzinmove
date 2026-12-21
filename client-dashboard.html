@@ -128,7 +128,7 @@ async function accountAction(action){
   window.location.replace('/');
  }catch(error){alert(error.message);button.disabled=false;button.textContent=original}
 }
-document.getElementById('accountLogout').addEventListener('click',()=>accountAction('logout'));
+document.getElementById('accountLogout').addEventListener('click',()=>{const setup=document.getElementById('clientPasswordSetup');if(setup&&setup.style.display!=='none'){alert('Сначала создай пароль в разделе профиля, чтобы не потерять доступ к аккаунту.');return;}accountAction('logout');});
 document.getElementById('accountDelete').addEventListener('click',()=>{
  if(!confirm('ВНИМАНИЕ! Удалить аккаунт и регистрационные данные без возможности восстановления? Для повторного доступа потребуется новая регистрация.'))return;
  if(!confirm('Подтверди окончательное удаление аккаунта. Это действие нельзя отменить.'))return;

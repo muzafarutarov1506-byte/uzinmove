@@ -1,224 +1,106 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101a2a">
-<title>UZINmove — Fitness & Rehabilitation</title>
-
+<meta name="theme-color" content="#050b19">
+<meta name="description" content="UZINmove — единая платформа для фитнеса, реабилитации и здоровья.">
+<title>UZINmove — Двигайся. Восстанавливайся. Развивайся.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f5f7fb;color:#172033}
-header{background:#101a2a;color:white;padding:18px 6%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.logo{font-size:25px;font-weight:800}
-.logo span{color:#55d6a0}
-nav{display:flex;gap:18px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-size:14px}
-.hero{background:linear-gradient(135deg,#101a2a,#203c5d);color:white;padding:85px 7%}
-.hero h1{font-size:clamp(38px,7vw,64px);max-width:750px;margin:15px 0}
-.hero p{color:#d3ddeb;font-size:18px;max-width:650px;line-height:1.7}
-.eyebrow{color:#55d6a0;font-weight:700;letter-spacing:2px}
-.button{display:inline-block;background:#55d6a0;color:#102033;padding:15px 23px;border-radius:10px;text-decoration:none;font-weight:700;border:0;cursor:pointer;margin:8px 8px 0 0}
-.button.secondary{background:transparent;color:white;border:1px solid #8294aa}
-section{padding:65px 7%}
-h2{font-size:32px;margin-top:0}
-.muted{color:#64748b;line-height:1.7}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin-top:28px}
-.card{background:white;padding:26px;border-radius:17px;box-shadow:0 5px 25px #15233a0d}
-.card h3{margin-top:0;font-size:21px}
-.symbol{font-size:35px;margin-bottom:15px}
-.dark{background:#101a2a;color:white}
-.dark .muted{color:#c4cfdd}
-.dark .card{color:#172033}
-.start{text-align:center;background:#e8f7f1}
-.start p{max-width:650px;margin:15px auto}
-footer{background:#101a2a;color:#d3ddeb;padding:35px 7%;line-height:2}
-footer a{color:#55d6a0;text-decoration:none}
-.notice{background:#fff8e7;border-left:4px solid #e6ad39;padding:16px;border-radius:8px;color:#59451b;line-height:1.6}
-
-#uzin-registration{
- position:fixed;inset:0;z-index:99999;
- background:rgba(5,15,30,.82);display:none;
- overflow-y:auto;padding:16px;
-}
-#uzin-registration .ur-box{
- max-width:560px;margin:20px auto;padding:25px;
- background:white;color:#172033;border-radius:20px;
- box-shadow:0 15px 60px #0005;
-}
-#uzin-registration h2{font-size:26px;margin:0 45px 10px 0}
-#uzin-registration p{color:#667085;line-height:1.5}
-#uzin-registration label{display:block;font-weight:600;margin:16px 0 7px}
-#uzin-registration input,#uzin-registration select{
- width:100%;padding:14px;border:1px solid #ccd3df;
- border-radius:10px;font-size:16px;background:white;color:#172033;
-}
-#uzin-registration .ur-close{
- float:right;border:0;background:#eef1f5;border-radius:50%;
- width:38px;height:38px;font-size:23px;cursor:pointer;
-}
-#uzin-registration .ur-button{
- width:100%;padding:16px;border:0;border-radius:12px;
- background:#43c99a;color:#102033;font-size:17px;
- font-weight:700;margin-top:20px;cursor:pointer;
-}
-#uzin-registration .ur-button:disabled{
- opacity:.6;cursor:not-allowed;
-}
-#uzin-registration .ur-plan{
- border:2px solid #dce2e9;border-radius:14px;
- padding:15px;margin:12px 0;cursor:pointer;
-}
-#uzin-registration .ur-plan:has(input:checked){
- border-color:#43c99a;background:#effcf6;
-}
-#uzin-registration .ur-plan label{
- display:flex;align-items:center;gap:10px;margin:0;cursor:pointer;
-}
-#uzin-registration .ur-plan input{width:auto}
-#uzin-registration .ur-price{
- margin-left:auto;font-weight:700;white-space:nowrap;
-}
-#uzin-registration .ur-old{
- color:#9299a5;text-decoration:line-through;margin-right:6px;
-}
-#uzin-registration .ur-message{font-weight:600;margin-top:10px}
-#uzin-registration .ur-success{color:#168454}
-#uzin-registration .ur-error{color:#c0392b}
-#uzin-registration .ur-step{display:none}
-#uzin-registration .ur-step.active{display:block}
-#uzin-registration .ur-step-number{
- color:#168454;font-size:13px;font-weight:700;
- letter-spacing:1px;margin-bottom:12px;
-}
-#uzin-registration .ur-back{
- background:transparent;border:0;color:#526176;
- font-size:15px;padding:12px 0;cursor:pointer;
-}
-#uzin-registration .ur-summary{
- background:#effcf6;border-radius:12px;padding:15px;
- line-height:1.7;margin-top:15px;
-}
-#uzin-registration .ur-telegram{
- display:block;text-align:center;background:#229ED9;color:white;
- padding:15px;border-radius:10px;text-decoration:none;
- font-weight:700;margin-top:16px;
-}
-@media(max-width:600px){
- header{padding:17px 5%}
- nav{gap:12px}
- nav a{font-size:13px}
- .hero{padding:65px 6%}
- section{padding:48px 6%}
- #uzin-registration .ur-box{padding:20px}
-}
+:root{--bg:#050b19;--panel:#0b1730;--line:#1c3760;--text:#f5f8ff;--muted:#a9bad4;--cyan:#22d3ee;--blue:#318bff;--violet:#a855f7;--green:#52e6b2}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,Arial,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}
+.site-header{height:78px;position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 5.5%;background:#050b19eF;border-bottom:1px solid #1b3152;backdrop-filter:blur(18px)}
+.logo{display:flex;align-items:center;gap:10px;font-size:25px;font-weight:800;letter-spacing:-1.3px;white-space:nowrap}.logo-mark{width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#061021;font-size:21px;font-weight:900}.logo span{color:var(--cyan)}
+.nav-links{display:flex;gap:27px;align-items:center}.nav-links a{font-size:13px;color:#d2dced;font-weight:700;transition:.2s}.nav-links a:hover{color:var(--cyan)}
+.header-actions{display:flex;align-items:center;gap:12px}.lang{font-size:13px;color:#cbd7e8}.login{padding:10px 19px;border:1px solid #45638d;border-radius:28px;font-size:13px;font-weight:700}.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 22px;border-radius:30px;background:linear-gradient(100deg,#13c8ed,#477bff 58%,#a855f7);color:white;font-weight:800;font-size:14px;box-shadow:0 8px 30px #1689ff35;transition:transform .2s,filter .2s}.button:hover{transform:translateY(-2px);filter:brightness(1.1)}.button.outline{background:#09152a99;border:1px solid #8aa7ce;box-shadow:none}
+.hero{position:relative;min-height:610px;display:flex;align-items:center;padding:90px 6% 100px;overflow:hidden;background:linear-gradient(90deg,#050b19 0%,#071329ed 35%,#0713294d 72%,#050b1980),url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2200&q=85') center/cover}
+.hero:after{content:"";position:absolute;inset:auto -5% -170px;height:260px;background:radial-gradient(ellipse,#167bff55,transparent 68%);pointer-events:none}.hero-content{max-width:700px;position:relative;z-index:2}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:11px;letter-spacing:2.3px;font-weight:800;text-transform:uppercase}.eyebrow:before{content:"";width:25px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--violet))}
+.hero h1{font-size:clamp(48px,7vw,88px);line-height:1.02;letter-spacing:-4px;margin:22px 0 18px;font-weight:800}.gradient-text{background:linear-gradient(95deg,#27e3dc,#559cff 55%,#ba72ff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{font-size:18px;line-height:1.7;color:#d0dced;max-width:560px}.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.hero-note{display:flex;gap:22px;flex-wrap:wrap;margin-top:42px;color:#c3d0e3;font-size:12px}.hero-note span{display:flex;align-items:center;gap:8px}.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green)}
+.section{padding:86px 6%;position:relative}.section-head{max-width:720px;margin-bottom:32px}.section h2{font-size:clamp(32px,4vw,49px);line-height:1.12;letter-spacing:-2px;margin:14px 0}.section-intro{color:var(--muted);font-size:16px;max-width:650px}
+.direction-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.direction{position:relative;min-height:290px;overflow:hidden;border:1px solid #285078;border-radius:20px;background:#0a1930;isolation:isolate;transition:.25s}.direction:hover{transform:translateY(-5px);border-color:var(--cyan);box-shadow:0 15px 45px #147dff24}.direction:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#050b19 3%,#07152bd9 48%,#07152b22 100%);z-index:-1}.direction img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.76}.direction-content{position:absolute;left:22px;right:20px;bottom:22px}.direction-icon{font-size:27px;color:var(--cyan);margin-bottom:12px}.direction h3{font-size:22px;margin:0 0 7px}.direction p{font-size:13px;color:#d1dced;margin:0 0 15px}.arrow-link{font-size:12px;font-weight:800;color:var(--cyan)}
+.ecosystem{background:radial-gradient(ellipse at 80% 25%,#132e5a77,transparent 40%),#071226;border-top:1px solid #14294a;border-bottom:1px solid #14294a}.ecosystem-grid{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:16px}.feature-card{padding:26px;border:1px solid #1e3b65;border-radius:18px;background:linear-gradient(145deg,#10213b,#09162b);min-height:190px}.feature-card .icon{font-size:28px;color:var(--cyan)}.feature-card h3{font-size:19px;margin:13px 0 7px}.feature-card p{color:var(--muted);font-size:13px;margin:0}
+.showcase{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}.showcase-image{min-height:390px;border-radius:24px;overflow:hidden;border:1px solid #2a4771;background:url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1200&q=85') center/cover;box-shadow:0 20px 60px #0006}.benefits{display:grid;gap:13px;margin-top:24px}.benefit{display:flex;gap:13px;align-items:flex-start}.benefit-mark{width:28px;height:28px;flex:none;display:grid;place-items:center;border-radius:9px;background:#0d3150;color:var(--green)}.benefit b{display:block;font-size:14px}.benefit small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.specialists{background:linear-gradient(115deg,#08152a,#0b1c36 55%,#11183b)}.specialist-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.specialist-card{border:1px solid #29466f;border-radius:18px;padding:25px;background:#0b1a31}.specialist-card .emoji{font-size:30px}.specialist-card h3{margin:13px 0 6px}.specialist-card p{font-size:13px;color:var(--muted);margin:0}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #21436c;border-radius:18px;background:#08162b;overflow:hidden}.metric{padding:24px;text-align:center;border-right:1px solid #21436c}.metric:last-child{border:0}.metric strong{display:block;font-size:25px;color:var(--cyan)}.metric span{font-size:12px;color:var(--muted)}
+.cta{text-align:center;background:radial-gradient(ellipse at center,#173b6b 0%,#08152b 65%,#050b19 100%);padding:90px 6%}.cta p{max-width:620px;margin:0 auto 26px;color:var(--muted)}
+footer{padding:35px 6%;border-top:1px solid #1b3152;color:#91a5c1;font-size:12px;background:#040916}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}.footer-links{display:flex;gap:20px;flex-wrap:wrap}.footer-links a:hover{color:var(--cyan)}
+#uzin-registration{position:fixed;inset:0;z-index:99999;background:rgba(2,7,18,.88);display:none;overflow-y:auto;padding:16px}
+#uzin-registration .ur-box{max-width:560px;margin:20px auto;padding:25px;background:#fff;color:#172033;border-radius:20px;box-shadow:0 15px 60px #0008}
+#uzin-registration h2{font-size:26px;margin:0 45px 10px 0}#uzin-registration p{color:#667085;line-height:1.5}#uzin-registration label{display:block;font-weight:700;margin:16px 0 7px}
+#uzin-registration input,#uzin-registration select{width:100%;padding:14px;border:1px solid #ccd3df;border-radius:10px;font-size:16px;background:white;color:#172033}
+#uzin-registration .ur-close{float:right;border:0;background:#eef1f5;border-radius:50%;width:38px;height:38px;font-size:23px;cursor:pointer}
+#uzin-registration .ur-button{width:100%;padding:16px;border:0;border-radius:12px;background:#187ddc;color:white;font-size:17px;font-weight:800;margin-top:20px;cursor:pointer}
+#uzin-registration .ur-button:disabled{opacity:.6;cursor:not-allowed}#uzin-registration .ur-plan{border:2px solid #dce2e9;border-radius:14px;padding:15px;margin:12px 0;cursor:pointer}
+#uzin-registration .ur-plan:has(input:checked){border-color:#187ddc;background:#eef7ff}#uzin-registration .ur-plan label{display:flex;align-items:center;gap:10px;margin:0;cursor:pointer}
+#uzin-registration .ur-plan input{width:auto}#uzin-registration .ur-price{margin-left:auto;font-weight:800;white-space:nowrap}#uzin-registration .ur-old{color:#9299a5;text-decoration:line-through;margin-right:6px}
+#uzin-registration .ur-message{font-weight:700;margin-top:10px}#uzin-registration .ur-success{color:#168454}#uzin-registration .ur-error{color:#c0392b}
+#uzin-registration .ur-step{display:none}#uzin-registration .ur-step.active{display:block}#uzin-registration .ur-step-number{color:#168454;font-size:13px;font-weight:800;letter-spacing:1px;margin-bottom:12px}
+#uzin-registration .ur-back{background:transparent;border:0;color:#526176;font-size:15px;padding:12px 0;cursor:pointer}
+#uzin-registration .ur-summary{background:#eff7ff;border-radius:12px;padding:15px;line-height:1.7;margin-top:15px}
+#uzin-registration .ur-telegram{display:block;text-align:center;background:#229ED9;color:white;padding:15px;border-radius:10px;text-decoration:none;font-weight:800;margin-top:16px}
+@media(max-width:1000px){.nav-links{gap:14px}.direction-grid{grid-template-columns:repeat(2,1fr)}.ecosystem-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.site-header{height:68px;padding:0 5%}.nav-links{display:none}.hero{min-height:570px;padding:72px 6% 80px;background-position:58% center}.hero h1{letter-spacing:-2.5px}.hero p{font-size:16px}.section{padding:65px 6%}.direction-grid,.ecosystem-grid,.showcase,.specialist-grid{grid-template-columns:1fr}.direction{min-height:260px}.showcase-image{min-height:280px}.metrics{grid-template-columns:repeat(2,1fr)}.metric:nth-child(2){border-right:0}.metric:nth-child(-n+2){border-bottom:1px solid #21436c}.login{display:none}.logo{font-size:22px}}
 </style>
 </head>
-
 <body>
-
-<header>
- <div class="logo">UZIN<span>move</span></div>
- <nav>
-  <a href="#directions">Направления</a>
-  <a href="#platform">Платформа</a>
-  <a href="#specialists">Специалисты</a>
-  <a href="#start">Начать</a>
+<header class="site-header">
+ <a class="logo" href="#"><span class="logo-mark">U</span> UZIN<span>move</span></a>
+ <nav class="nav-links">
+  <a href="#directions">Направления</a><a href="#platform">Платформа</a><a href="#specialists">Специалисты</a><a href="#progress">Прогресс</a><a href="#pricing">Тарифы</a>
  </nav>
+ <div class="header-actions"><span class="lang">◎ RU</span><a class="login" href="#start">Войти</a><a class="button" href="#start">Начать</a></div>
 </header>
-
 <main>
-
-<div class="hero">
- <div class="eyebrow">FITNESS · REHABILITATION</div>
- <h1>Двигайся лучше.<br><span style="color:#55d6a0">Живи сильнее.</span></h1>
- <p>UZINmove — единая цифровая платформа для фитнеса, восстановления и профессиональной работы специалистов.</p>
- <a class="button" href="#start">Начать работу</a>
- <a class="button secondary" href="#directions">Узнать больше</a>
-</div>
-
-<section id="directions">
- <div class="eyebrow">НАПРАВЛЕНИЯ</div>
- <h2>Два направления. Одна платформа.</h2>
- <div class="cards">
-  <div class="card">
-   <div class="symbol">🏋️</div>
-   <h3>Fitness</h3>
-   <p class="muted">Тренировки, программы, персональные тренеры, расписание и контроль спортивного прогресса.</p>
-  </div>
-  <div class="card">
-   <div class="symbol">🩺</div>
-   <h3>Rehabilitation</h3>
-   <p class="muted">Программы восстановления, сопровождение специалистов и отслеживание динамики.</p>
-  </div>
+<section class="hero">
+ <div class="hero-content">
+  <div class="eyebrow">Фитнес · Реабилитация · Здоровье</div>
+  <h1>Тренируйся.<br>Восстанавливайся.<br><span class="gradient-text">Развивайся.</span></h1>
+  <p>Одна цифровая платформа для фитнеса, реабилитации и здорового образа жизни. Твои цели, специалисты и прогресс — в единой экосистеме.</p>
+  <div class="hero-actions"><a class="button" href="#start">Начать свой путь <span>→</span></a><a class="button outline" href="#directions">Исследовать платформу</a></div>
+  <div class="hero-note"><span><i class="dot"></i> Для клиентов и специалистов</span><span><i class="dot"></i> Единая система прогресса</span></div>
  </div>
 </section>
-
-<section class="dark" id="platform">
- <div class="eyebrow">ЭКОСИСТЕМА UZINMOVE</div>
- <h2>Всё необходимое в одном месте</h2>
- <div class="cards">
-  <div class="card">
-   <h3>Для клиентов</h3>
-   <p class="muted">Личный кабинет, программы, расписание, сообщения и история прогресса.</p>
-  </div>
-  <div class="card">
-   <h3>Для специалистов</h3>
-   <p class="muted">Профиль, клиенты, планы занятий, расписание и профессиональная деятельность.</p>
-  </div>
-  <div class="card">
-   <h3>Для организаций</h3>
-   <p class="muted">Сотрудники, клиентская база, филиалы, управление доступом и аналитика.</p>
-  </div>
+<section class="section" id="directions">
+ <div class="section-head"><div class="eyebrow">Все направления в одном месте</div><h2>Твой путь к <span class="gradient-text">лучшему самочувствию</span></h2><p class="section-intro">Выбирай направление, работай с профессионалами и двигайся к результату в собственном темпе.</p></div>
+ <div class="direction-grid">
+  <article class="direction"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80" alt="Фитнес и силовые тренировки"><div class="direction-content"><div class="direction-icon">✳</div><h3>Фитнес и тренировки</h3><p>Сила, выносливость, форма и персональные планы.</p><a class="arrow-link" href="#start">Открыть направление →</a></div></article>
+  <article class="direction"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=900&q=80" alt="Реабилитация и восстановление"><div class="direction-content"><div class="direction-icon">＋</div><h3>Реабилитация</h3><p>Безопасное восстановление движения и мобильности.</p><a class="arrow-link" href="#start">Открыть направление →</a></div></article>
+  <article class="direction"><img src="https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=900&q=80" alt="Персональные программы"><div class="direction-content"><div class="direction-icon">◇</div><h3>Экспертные программы</h3><p>Персональные планы под твои цели и уровень.</p><a class="arrow-link" href="#start">Открыть направление →</a></div></article>
+  <article class="direction"><img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=900&q=80" alt="Отслеживание прогресса"><div class="direction-content"><div class="direction-icon">↗</div><h3>Здоровье и прогресс</h3><p>Отслеживай активность, достижения и динамику.</p><a class="arrow-link" href="#progress">Смотреть возможности →</a></div></article>
  </div>
 </section>
-
-<section id="specialists">
- <div class="eyebrow">ПРОФЕССИОНАЛЬНАЯ СРЕДА</div>
- <h2>Специалисты и организации</h2>
- <p class="muted">Независимые тренеры, реабилитологи, фитнес-центры и реабилитационные организации смогут работать в общей цифровой экосистеме с разграничением доступа к клиентским данным.</p>
- <div class="notice">Доступ к персональным и реабилитационным данным должен предоставляться с учётом законных оснований, согласий и установленных разрешений. Платформа не заменяет медицинскую диагностику и решения врача.</div>
-</section>
-
-<section class="start" id="start">
- <div class="eyebrow">ПРИСОЕДИНЯЙСЯ</div>
- <h2>UZINmove начинается здесь</h2>
- <p class="muted">Создайте свою анкету клиента и станьте частью нашей платформы.</p>
- <a class="button" href="#register" id="start-registration">Начать регистрацию</a>
- <br>
- <a class="button secondary" style="background:#101a2a;color:white" href="mailto:info@uzinmove.com">Связаться с нами</a>
-</section>
-
-<section id="legal">
- <h2>Правовая информация</h2>
- <p class="muted">Проект разрабатывается с учётом законодательства Республики Узбекистан, включая требования к персональным данным, электронной коммерции, физической культуре и спорту.</p>
- <div class="cards">
-  <div class="card">
-   <h3>Персональные данные</h3>
-   <p class="muted">Правила обработки и защиты информации пользователей будут опубликованы до запуска соответствующих функций.</p>
-  </div>
-  <div class="card">
-   <h3>Пользовательское соглашение</h3>
-   <p class="muted">Условия использования платформы, права и обязанности сторон.</p>
-  </div>
-  <div class="card">
-   <h3>Согласия пользователей</h3>
-   <p class="muted">Отдельные согласия на обработку данных и предоставление доступа к ним.</p>
-  </div>
+<section class="section ecosystem" id="platform">
+ <div class="section-head"><div class="eyebrow">Экосистема UZINmove</div><h2>Всё, что нужно, чтобы <span class="gradient-text">двигаться вперёд</span></h2><p class="section-intro">Платформа объединяет клиентов, тренеров, реабилитологов и организации — с отдельными инструментами для каждой роли.</p></div>
+ <div class="ecosystem-grid">
+  <article class="feature-card"><div class="icon">◉</div><h3>Личный кабинет клиента</h3><p>Персональные планы, расписание, история занятий и понятный путь к целям.</p></article>
+  <article class="feature-card"><div class="icon">♡</div><h3>Восстановление и мобильность</h3><p>Программы восстановления и последовательное отслеживание выполнения.</p></article>
+  <article class="feature-card"><div class="icon">⌘</div><h3>Поддержка специалистов</h3><p>Связь с тренерами и реабилитологами в рамках назначенных программ.</p></article>
+  <article class="feature-card"><div class="icon">▤</div><h3>Кабинет специалиста</h3><p>Работа с клиентами, планы занятий и управление расписанием.</p></article>
+  <article class="feature-card"><div class="icon">⌂</div><h3>Организации и команды</h3><p>Инструменты для центров, филиалов и профессиональных команд.</p></article>
+  <article class="feature-card"><div class="icon">◈</div><h3>Единая история прогресса</h3><p>Результаты и активность собраны в одном удобном пространстве.</p></article>
  </div>
 </section>
-
+<section class="section" id="progress">
+ <div class="showcase">
+  <div><div class="eyebrow">Технологии для твоего движения</div><h2>Не просто занятия.<br><span class="gradient-text">Система развития.</span></h2><p class="section-intro">UZINmove помогает объединить цели, программы и работу со специалистами в одном цифровом пространстве.</p>
+   <div class="benefits"><div class="benefit"><span class="benefit-mark">✓</span><div><b>Твой личный маршрут</b><small>Планы и задачи с учётом выбранного направления.</small></div></div><div class="benefit"><span class="benefit-mark">✓</span><div><b>Поддержка профессионалов</b><small>Тренеры и реабилитологи в единой экосистеме.</small></div></div><div class="benefit"><span class="benefit-mark">✓</span><div><b>Прогресс в одном месте</b><small>История активности и динамика развития.</small></div></div></div>
+  </div><div class="showcase-image" role="img" aria-label="Тренировка с профессиональным наставником"></div>
+ </div>
+</section>
+<section class="section specialists" id="specialists">
+ <div class="section-head"><div class="eyebrow">Профессиональное сообщество</div><h2>Каждому специалисту — <span class="gradient-text">свои инструменты</span></h2><p class="section-intro">UZINmove создаёт общую цифровую среду для профессионалов и организаций.</p></div>
+ <div class="specialist-grid"><article class="specialist-card"><div class="emoji">🏋️</div><h3>Тренеры</h3><p>Клиенты, планы тренировок, расписание и отслеживание результатов.</p></article><article class="specialist-card"><div class="emoji">🩺</div><h3>Реабилитологи</h3><p>Программы восстановления, этапы работы и контроль выполнения.</p></article><article class="specialist-card"><div class="emoji">🏢</div><h3>Организации</h3><p>Команды, филиалы, сотрудники и управление рабочими процессами.</p></article></div>
+</section>
+<section class="section" id="pricing">
+ <div class="section-head"><div class="eyebrow">Просто начать</div><h2>Твой следующий шаг — <span class="gradient-text">сегодня</span></h2><p class="section-intro">Познакомься с платформой и выбери подходящий формат участия.</p></div>
+ <div class="metrics"><div class="metric"><strong>7 дней</strong><span>Пробный период для клиента</span></div><div class="metric"><strong>1 платформа</strong><span>Фитнес и реабилитация</span></div><div class="metric"><strong>Твой план</strong><span>Персональный подход</span></div><div class="metric"><strong>Твой прогресс</strong><span>В одном месте</span></div></div>
+</section>
+<section class="cta" id="start"><div class="eyebrow">Начни свой путь с UZINmove</div><h2>Двигайся лучше.<br><span class="gradient-text">Живи сильнее.</span></h2><p>Создай анкету и присоединяйся к платформе, которая объединяет фитнес, восстановление и профессиональную поддержку.</p><a class="button" href="#register" id="start-registration">Начать регистрацию →</a></section>
 </main>
-
-<footer>
- <div class="logo">UZIN<span>move</span></div>
- Fitness & Rehabilitation Platform<br>
- Республика Узбекистан · 2026<br>
- <small>Информация на этой странице носит ознакомительный характер. Юридические документы и реквизиты оператора будут добавлены после их утверждения.</small>
-</footer>
-
+<footer><div class="footer-inner"><div><div class="logo"><span class="logo-mark">U</span> UZIN<span>move</span></div><div>Тренируйся. Восстанавливайся. Развивайся.</div></div><div class="footer-links"><a href="#directions">Направления</a><a href="#platform">Платформа</a><a href="#specialists">Специалисты</a><a href="#pricing">Тарифы</a></div><div>© 2026 UZINmove. Все права защищены.</div></div></footer>
 <div id="uzin-registration" role="dialog" aria-modal="true" aria-labelledby="ur-title">
  <div class="ur-box">
 

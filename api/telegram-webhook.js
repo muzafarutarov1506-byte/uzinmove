@@ -160,6 +160,14 @@ export default async function handler(req, res) {
 
     // 1. Обработка персональной ссылки привязки
     if (text.startsWith("/start")) {
+      // Обновляем список событий вебхука: Telegram должен присылать нажатия inline-кнопок.
+      if (WEBHOOK_SECRET) {
+        await telegramRequest("setWebhook", {
+          url: "https://uzinmove.vercel.app/api/telegram-webhook",
+          secret_token: WEBHOOK_SECRET,
+          allowed_updates: ["message", "callback_query"]
+        });
+      }
       const parts = text.trim().split(/\s+/);
       const linkToken = parts[1];
 

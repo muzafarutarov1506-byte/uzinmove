@@ -1,1 +1,214 @@
 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2a">
+  <title>UZINmove — Admin Login</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #101a2a;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      padding: 32px;
+      background: #1b2a40;
+      border: 1px solid #31445f;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px #0005;
+    }
+
+    .logo {
+      color: #32c7a0;
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .description {
+      color: #aebdd0;
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+
+    label {
+      display: block;
+      margin: 18px 0 8px;
+      color: #dce6f2;
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid #52647d;
+      border-radius: 10px;
+      background: #101a2a;
+      color: white;
+      font-size: 16px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #32c7a0;
+    }
+
+    button {
+      width: 100%;
+      padding: 16px;
+      margin-top: 26px;
+      border: 0;
+      border-radius: 10px;
+      background: #32c7a0;
+      color: #102033;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    #message {
+      margin-top: 18px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .footer {
+      margin-top: 26px;
+      color: #7f91a8;
+      font-size: 12px;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="login-card">
+
+    <div class="logo">UZINmove</div>
+
+    <h1>Панель администратора</h1>
+
+    <p class="description">
+      Войдите в систему управления UZINmove.
+    </p>
+
+    <form id="loginForm">
+
+      <label for="username">Логин</label>
+
+      <input
+        id="username"
+        type="text"
+        placeholder="Введите логин"
+        autocomplete="username"
+        required
+      >
+
+      <label for="password">Пароль</label>
+
+      <input
+        id="password"
+        type="password"
+        placeholder="Введите пароль"
+        autocomplete="current-password"
+        required
+      >
+
+      <button id="loginButton" type="submit">
+        Войти
+      </button>
+
+    </form>
+
+    <p id="message" role="status" aria-live="polite"></p>
+
+    <div class="footer">
+      UZINmove Administration System
+    </div>
+
+  </main>
+
+  <script>
+    const form = document.getElementById("loginForm");
+    const button = document.getElementById("loginButton");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const username =
+        document.getElementById("username").value.trim();
+
+      const password =
+        document.getElementById("password").value;
+
+      button.disabled = true;
+      button.textContent = "Проверка...";
+      message.textContent = "";
+
+      try {
+        const response = await fetch("/api/admin-login", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            username,
+            password
+          })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          message.textContent =
+            result.message || "Не удалось выполнить вход";
+
+          return;
+        }
+
+        document.getElementById("password").value = "";
+
+        message.textContent =
+          "Вход выполнен успешно. Панель управления готовится.";
+
+      } catch (error) {
+        message.textContent =
+          "Ошибка соединения с сервером";
+      } finally {
+        button.disabled = false;
+        button.textContent = "Войти";
+      }
+    });
+  </script>
+
+</body>
+</html>

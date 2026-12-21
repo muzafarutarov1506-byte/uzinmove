@@ -1,4 +1,4 @@
-}
+
 import { randomBytes, createHash } from "node:crypto";
 
 export default async function handler(req, res) {
@@ -19,6 +19,7 @@ export default async function handler(req, res) {
       promo
     } = req.body || {};
 
+    // Проверяем обязательные поля
     if (
       typeof name !== "string" ||
       !name.trim() ||
@@ -33,13 +34,11 @@ export default async function handler(req, res) {
       });
     }
 
+    // Проверяем тариф
     const plans = {
       "0": { code: "lohmach", price: 1000 },
       "1": { code: "gonzalyata", price: 2000 },
-      "2": { code: "prosharennye", price: 3000 },
-      lohmach: { code: "lohmach", price: 1000 },
-      gonzalyata: { code: "gonzalyata", price: 2000 },
-      prosharennye: { code: "prosharennye", price: 3000 }
+      "2": { code: "prosharennye", price: 3000 }
     };
 
     const selectedPlan = plans[String(plan)];
@@ -51,39 +50,57 @@ export default async function handler(req, res) {
       });
     }
 
+    // Проверяем промокод
     const validPromo =
       typeof promo === "string" &&
       promo.trim().toUpperCase() === "PASHA";
 
     const originalPrice = selectedPlan.price;
+
     const discount = validPromo
       ? Math.round(originalPrice * 0.1)
       : 0;
 
     const finalPrice = originalPrice - discount;
 
+    // Настройки Supabase
     const supabaseUrl = process.env.SUPABASE_URL;
     const supabaseKey = process.env.SUPABASE_SECRET_KEY;
 
     if (!supabaseUrl || !supabaseKey) {
-      throw new Error("Server configuration error");
+      console.error("Supabase environment variables are missing");
+
+      return res.status(500).json({
+        success: false,
+        message: "Ошибка конфигурации сервера"
+      });
     }
 
-    // Создаём одноразовый токен для Telegram
+    // Проверяем адрес Supabase
+    const normalizedUrl = supabaseUrl.replace(/\/+$/, "");
+
+    if (!/^https:\/\/[a-zA-Z0-9.-]+$/.test(normalizedUrl)) {
+      return res.status(500).json({
+        success: false,
+        message: "Неверный адрес базы данных"
+      });
+    }
+
+    // Создаём одноразовый Telegram-токен
     const token = randomBytes(32).toString("base64url");
 
-    // В базе сохраняем только хеш токена
     const tokenHash = createHash("sha256")
       .update(token)
       .digest("hex");
 
-    // Ссылка действительна 30 минут
+    // Срок действия ссылки — 30 минут
     const tokenExpiresAt = new Date(
       Date.now() + 30 * 60 * 1000
     ).toISOString();
 
+    // Сохраняем клиента в Supabase
     const response = await fetch(
-      `${supabaseUrl}/rest/v1/clients?select=id,created_at`,
+      `${normalizedUrl}/rest/v1/clients?select=id,created_at`,
       {
         method: "POST",
         headers: {
@@ -95,9 +112,12 @@ export default async function handler(req, res) {
         body: JSON.stringify({
           full_name: name.trim(),
           phone: phone.trim(),
-          email: typeof email === "string" && email.trim()
-            ? email.trim()
-            : null,
+
+          email:
+            typeof email === "string" && email.trim()
+              ? email.trim()
+              : null,
+
           referral_source: source.trim(),
           plan_code: selectedPlan.code,
           plan_price: originalPrice,
@@ -113,21 +133,33 @@ export default async function handler(req, res) {
 
     if (!response.ok) {
       const errorText = await response.text();
-      console.error("Supabase error:", errorText);
+
+      console.error(
+        "Supabase registration error:",
+        response.status,
+        errorText
+      );
 
       return res.status(500).json({
         success: false,
-        message: "Не удалось сохранить регистрацию"
+        message: "Не удалось сохранить регистрацию в базе данных"
       });
     }
 
     const saved = await response.json();
-    const clientId = saved[0]?.id;
 
-    if (!clientId) {
-      throw new Error("Client ID was not returned");
+    if (!Array.isArray(saved) || !saved[0]?.id) {
+      console.error("Supabase returned unexpected data");
+
+      return res.status(500).json({
+        success: false,
+        message: "База данных вернула некорректный ответ"
+      });
     }
 
+    const clientId = saved[0].id;
+
+    // Создаём персональную ссылку Telegram
     const botUsername = "UZINmovePaymentsBot";
 
     const telegramLink =
@@ -150,4 +182,3 @@ export default async function handler(req, res) {
     });
   }
 }
-

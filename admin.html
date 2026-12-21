@@ -6,11 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101a2a">
   <title>UZINmove — Admin Login</title>
-
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -41,10 +38,7 @@
       margin-bottom: 10px;
     }
 
-    h1 {
-      font-size: 24px;
-      margin-bottom: 8px;
-    }
+    h1 { font-size: 24px; margin-bottom: 8px; }
 
     .description {
       color: #aebdd0;
@@ -67,11 +61,6 @@
       background: #101a2a;
       color: white;
       font-size: 16px;
-      outline: none;
-    }
-
-    input:focus {
-      border-color: #32c7a0;
     }
 
     button {
@@ -108,21 +97,15 @@
 </head>
 
 <body>
-
   <main class="login-card">
-
     <div class="logo">UZINmove</div>
-
     <h1>Панель администратора</h1>
-
     <p class="description">
       Войдите в систему управления UZINmove.
     </p>
 
     <form id="loginForm">
-
       <label for="username">Логин</label>
-
       <input
         id="username"
         type="text"
@@ -132,7 +115,6 @@
       >
 
       <label for="password">Пароль</label>
-
       <input
         id="password"
         type="password"
@@ -141,10 +123,7 @@
         required
       >
 
-      <button id="loginButton" type="submit">
-        Войти
-      </button>
-
+      <button id="loginButton" type="submit">Войти</button>
     </form>
 
     <p id="message" role="status" aria-live="polite"></p>
@@ -152,7 +131,6 @@
     <div class="footer">
       UZINmove Administration System
     </div>
-
   </main>
 
   <script>
@@ -180,35 +158,36 @@
           headers: {
             "Content-Type": "application/json"
           },
-          body: JSON.stringify({
-            username,
-            password
-          })
+          body: JSON.stringify({ username, password })
         });
 
-        const result = await response.json();
+        let result;
+
+        try {
+          result = await response.json();
+        } catch {
+          throw new Error("Сервер вернул некорректный ответ");
+        }
 
         if (!response.ok || !result.success) {
           message.textContent =
             result.message || "Не удалось выполнить вход";
-
           return;
         }
 
         document.getElementById("password").value = "";
+        message.textContent = "Вход выполнен. Открываем панель...";
 
-        message.textContent =
-          "Вход выполнен успешно. Панель управления готовится.";
+        window.location.replace("/admin-panel.html");
 
       } catch (error) {
         message.textContent =
-          "Ошибка соединения с сервером";
+          error.message || "Ошибка соединения с сервером";
       } finally {
         button.disabled = false;
         button.textContent = "Войти";
       }
     });
   </script>
-
 </body>
 </html>

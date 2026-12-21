@@ -44,7 +44,7 @@ export default async function handler(req, res) {
       return res.status(401).json({ success: false, message: "Сессия истекла" });
     }
 
-    const baseUrl = supabaseUrl.replace(/\\/+$/, "");
+    const baseUrl = supabaseUrl.replace(/\/+$/, "");
     const adminQuery = new URLSearchParams({
       id: `eq.${session.id}`,
       username: `eq.${session.username}`,

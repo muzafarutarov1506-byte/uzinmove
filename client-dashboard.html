@@ -50,8 +50,9 @@
 <section class="page" id="recovery"><div class="grid"><div class="card" style="grid-column:span 12"><h2 style="font-size:16px">Восстановление</h2><p class="muted">Рекомендации и контроль самочувствия</p><div class="activityitem"><div class="activityico">🌙</div><div><b>Сон и отдых</b><small>Старайся поддерживать регулярный режим сна.</small></div></div><div class="activityitem"><div class="activityico">💧</div><div><b>Водный баланс</b><small>Следи за достаточным потреблением воды в течение дня.</small></div></div><div class="activityitem"><div class="activityico">🧘</div><div><b>Лёгкая мобильность</b><small>Мягкие движения без боли по рекомендациям специалиста.</small></div></div></div></div></section>
 <section class="page" id="coach"><div class="grid"><div class="card" style="grid-column:span 12"><div class="coachrow"><div class="coachpic">👨🏻‍⚕️</div><div><b>Дмитрий Волков</b><small>Тренер · Реабилитолог · Демонстрационный профиль</small></div></div><h2 style="font-size:15px">Твои рекомендации</h2><p class="muted" style="line-height:1.8">Продолжай текущую программу. Следующая контрольная оценка прогресса запланирована на следующую неделю. В реальной версии здесь появятся чат, расписание консультаций и документы специалиста.</p><button class="primary" id="bookSession">Запросить консультацию</button></div></div></section>
 <section class="page" id="subscription"><div class="grid"><div class="card" style="grid-column:span 12"><div class="subtop"><h2 style="font-size:16px">Тариф Premium</h2><span class="status">Демо-статус: активна</span></div><div class="subprice">299 000 <small>UZS / месяц</small></div><div class="subdetails">Доступ к персональной программе<br>История и отслеживание прогресса<br>Поддержка специалиста<br>Тренировки и восстановление</div><p class="muted" style="margin-top:18px">Здесь будет подключение реальных платежей Payme / Click и история транзакций. В демоверсии оплаты не проводятся.</p></div></div></section>
-<section class="page" id="profile"><div class="grid"><div class="card" style="grid-column:span 12"><h2 style="font-size:16px">Профиль клиента</h2><div class="activityitem"><div class="activityico">👤</div><div><b>Александр К.</b><small>Имя клиента · пример</small></div></div><div class="activityitem"><div class="activityico">✉</div><div><b>alex.demo@example.com</b><small>Демонстрационная почта</small></div></div><div class="activityitem"><div class="activityico">☎</div><div><b>+998 90 123 45 67</b><small>Демонстрационный телефон</small></div></div><p class="muted">Редактирование личных данных будет подключено к защищённому профилю после согласования структуры авторизации.</p></div></div></section>
+<section class="page" id="profile"><div class="grid"><div class="card" style="grid-column:span 12"><h2 style="font-size:16px">Профиль клиента</h2><div class="activityitem"><div class="activityico">👤</div><div><b>Александр К.</b><small>Имя клиента · пример</small></div></div><div class="activityitem"><div class="activityico">✉</div><div><b>alex.demo@example.com</b><small>Демонстрационная почта</small></div></div><div class="activityitem"><div class="activityico">☎</div><div><b>+998 90 123 45 67</b><small>Демонстрационный телефон</small></div></div><p class="muted">Редактирование личных данных будет подключено к защищённому профилю после согласования структуры авторизации.</p><div style="border-top:1px solid var(--line);margin-top:22px;padding-top:20px"><h3 style="font-size:14px;margin:0 0 7px">Управление аккаунтом</h3><p class="muted" style="line-height:1.7">Ты можешь выйти из аккаунта на этом устройстве или удалить аккаунт и свои регистрационные данные из UZINmove.</p><button class="outline" id="accountActions" style="margin-top:10px">Выйти / удалить аккаунт</button></div></div></div></section>
 </main></div>
+<div id="accountModal" style="display:none;position:fixed;inset:0;z-index:30;background:#020711d9;backdrop-filter:blur(8px);padding:20px;align-items:center;justify-content:center"><div style="width:min(100%,430px);background:#101a2b;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 25px 80px #0009"><div style="font-size:19px;font-weight:800;margin-bottom:8px">Управление аккаунтом</div><p style="color:var(--muted);font-size:12px;line-height:1.7;margin:0 0 18px">Что ты хочешь сделать?</p><button id="accountLogout" class="primary" style="display:block;width:100%;margin:0 0 10px">Просто выйти из аккаунта</button><button id="accountDelete" style="display:block;width:100%;border:1px solid #a94b60;background:#492631;color:#ffd5dc;font-weight:800;padding:12px 16px;border-radius:11px">Удалить аккаунт без возможности восстановления</button><button id="accountCancel" style="display:block;width:100%;margin-top:10px;border:0;background:transparent;color:var(--muted);padding:10px">Отмена</button></div></div>
 <nav class="mobilebar"><button class="active" data-page="overview"><span>⌂</span>Обзор</button><button data-page="program"><span>▤</span>Программа</button><button data-page="progress"><span>◉</span>Прогресс</button><button data-page="coach"><span>♙</span>Специалист</button><button data-page="profile"><span>⚙</span>Профиль</button></nav>
 <div class="toast" id="toast"></div>
 <script>
@@ -63,5 +64,27 @@ function toast(s){const t=document.getElementById('toast');t.textContent=s;t.sty
 document.getElementById('startWorkout').addEventListener('click',()=>toast('Демо: тренировка готова к запуску. Реальное сохранение подключим позже.'));
 document.getElementById('messageCoach').addEventListener('click',()=>toast('Демо: чат со специалистом будет подключён в следующем этапе.'));
 document.getElementById('bookSession').addEventListener('click',()=>toast('Демо: запрос консультации принят только для показа интерфейса.'));
+const accountModal=document.getElementById('accountModal');
+function closeAccountModal(){accountModal.style.display='none'}
+document.getElementById('accountActions').addEventListener('click',()=>{accountModal.style.display='flex'});
+document.getElementById('accountCancel').addEventListener('click',closeAccountModal);
+accountModal.addEventListener('click',event=>{if(event.target===accountModal)closeAccountModal()});
+async function accountAction(action){
+ const button=action==='delete'?document.getElementById('accountDelete'):document.getElementById('accountLogout');
+ const original=button.textContent;button.disabled=true;button.textContent=action==='delete'?'Удаляем аккаунт...':'Выходим...';
+ try{
+  const response=await fetch('/api/client-account',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({action})});
+  const result=await response.json();
+  if(!response.ok||!result.success)throw new Error(result.message||'Не удалось выполнить действие');
+  window.location.replace('/');
+ }catch(error){alert(error.message);button.disabled=false;button.textContent=original}
+}
+document.getElementById('accountLogout').addEventListener('click',()=>accountAction('logout'));
+document.getElementById('accountDelete').addEventListener('click',()=>{
+ if(!confirm('ВНИМАНИЕ! Удалить аккаунт и регистрационные данные без возможности восстановления? Для повторного доступа потребуется новая регистрация.'))return;
+ if(!confirm('Подтверди окончательное удаление аккаунта. Это действие нельзя отменить.'))return;
+ accountAction('delete');
+});
+
 </script>
 </body></html>

@@ -1,498 +1,98 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101a2a">
-  <title>UZINmove — Панель управления</title>
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      background: #101a2a;
-      color: #fff;
-      font-family: Arial, sans-serif;
-    }
-
-    header {
-      padding: 22px 28px;
-      background: #1b2a40;
-      border-bottom: 1px solid #344963;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .logo {
-      color: #32c7a0;
-      font-weight: 800;
-      font-size: 25px;
-    }
-
-    .subtitle {
-      color: #aebdd0;
-      font-size: 13px;
-      margin-top: 5px;
-    }
-
-    main {
-      max-width: 1500px;
-      margin: auto;
-      padding: 28px;
-    }
-
-    h1 {
-      font-size: 27px;
-      margin: 0 0 8px;
-    }
-
-    .description {
-      color: #aebdd0;
-      margin-bottom: 25px;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 25px;
-    }
-
-    .stat {
-      background: #1b2a40;
-      border: 1px solid #344963;
-      border-radius: 14px;
-      padding: 20px;
-    }
-
-    .stat-label {
-      color: #aebdd0;
-      font-size: 14px;
-    }
-
-    .stat-number {
-      font-size: 30px;
-      font-weight: 700;
-      margin-top: 12px;
-    }
-
-    .toolbar {
-      display: flex;
-      gap: 12px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-    }
-
-    input {
-      flex: 1;
-      min-width: 220px;
-      padding: 14px;
-      border-radius: 9px;
-      border: 1px solid #52647d;
-      background: #1b2a40;
-      color: white;
-      font-size: 15px;
-    }
-
-    button {
-      border: 0;
-      border-radius: 9px;
-      padding: 13px 18px;
-      background: #32c7a0;
-      color: #102033;
-      font-weight: bold;
-      cursor: pointer;
-      font-size: 14px;
-    }
-
-    button:disabled {
-      opacity: .6;
-      cursor: wait;
-    }
-
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      background: #1b2a40;
-      border: 1px solid #344963;
-      border-radius: 14px;
-    }
-
-    table {
-      width: 100%;
-      min-width: 1050px;
-      border-collapse: collapse;
-    }
-
-    th, td {
-      padding: 15px;
-      border-bottom: 1px solid #344963;
-      text-align: left;
-      font-size: 13px;
-      vertical-align: middle;
-    }
-
-    th {
-      color: #32c7a0;
-      font-weight: 700;
-      background: #22344c;
-    }
-
-    td {
-      color: #e2eaf3;
-    }
-
-    .status {
-      display: inline-block;
-      padding: 6px 9px;
-      border-radius: 20px;
-      background: #344963;
-      color: #fff;
-      white-space: nowrap;
-    }
-
-    .status.pending {
-      background: #66501e;
-      color: #ffe09a;
-    }
-
-    .status.approved {
-      background: #174c3e;
-      color: #9cf0d1;
-    }
-
-    .status.rejected {
-      background: #642e38;
-      color: #ffc0c8;
-    }
-
-    #message {
-      padding: 18px;
-      color: #aebdd0;
-      text-align: center;
-    }
-
-    .role {
-      color: #32c7a0;
-      font-size: 13px;
-      margin-top: 5px;
-    }
-
-    @media (max-width: 700px) {
-      header {
-        padding: 18px;
-      }
-
-      main {
-        padding: 18px;
-      }
-
-      .stats {
-        grid-template-columns: 1fr;
-      }
-
-      h1 {
-        font-size: 23px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08111f">
+<title>UZINmove — Admin Control Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#08111f;--sidebar:#0b1729;--panel:#101f34;--panel2:#132640;--line:#203957;--text:#f4f7ff;--muted:#91a5c1;--blue:#3988ff;--blue2:#1765e8;--cyan:#55c9ff;--green:#38d6a0;--amber:#f4bd55;--red:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,Arial,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr)}.sidebar{background:var(--sidebar);border-right:1px solid var(--line);padding:25px 16px;display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:11px;padding:0 9px}.brand-mark{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#42d5f5,#397eff 60%,#8b5cf6);display:grid;place-items:center;color:white;font-size:21px;font-weight:800;box-shadow:0 8px 25px #267aff35}.brand-name{font-size:20px;font-weight:800;letter-spacing:-.8px}.brand-name span{color:var(--cyan)}.brand-caption{font-size:9px;letter-spacing:1.8px;color:var(--muted);font-weight:800;margin-top:1px}.nav-label{padding:0 12px;color:#657d9d;font-size:10px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:8px}.nav{display:grid;gap:5px}.nav button{display:flex;align-items:center;gap:12px;width:100%;border:1px solid transparent;border-radius:11px;padding:12px;color:#a9bad2;background:transparent;text-align:left;font-size:13px;font-weight:700;transition:.18s}.nav button:hover{background:#12233b;color:white}.nav button.active{background:linear-gradient(100deg,#174b91,#16345d);border-color:#2e68b3;color:#fff;box-shadow:inset 3px 0 #55a0ff}.nav-icon{width:20px;text-align:center;font-size:16px;color:#8bbaff}.sidebar-bottom{margin-top:auto}.secure-note{border:1px solid var(--line);background:#0e1d31;border-radius:13px;padding:13px;color:var(--muted);font-size:11px;line-height:1.6}.secure-note strong{color:#cfe0f7;display:block;font-size:12px;margin-bottom:3px}.main{min-width:0}.topbar{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;background:#0a1627d9;position:sticky;top:0;z-index:5;backdrop-filter:blur(16px)}.crumb{font-size:12px;color:var(--muted)}.crumb strong{color:#e8f1ff}.top-actions{display:flex;align-items:center;gap:14px}.live-pill{border:1px solid #205b50;background:#0c2a29;color:#6ce3bd;border-radius:30px;padding:7px 11px;font-size:10px;font-weight:800;letter-spacing:.7px}.admin-user{display:flex;align-items:center;gap:10px}.avatar{width:35px;height:35px;border-radius:50%;background:linear-gradient(135deg,#1d6edb,#7857d9);display:grid;place-items:center;font-size:13px;font-weight:800}.admin-user strong{display:block;font-size:11px}.admin-user small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.content{max-width:1600px;margin:auto;padding:32px 34px 50px}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:25px}.eyebrow{font-size:10px;letter-spacing:1.7px;color:#67b7ff;font-weight:800;text-transform:uppercase;margin-bottom:9px}.page-head h1{font-size:27px;letter-spacing:-1px;margin:0 0 7px}.page-head p{color:var(--muted);font-size:12px;margin:0}.btn{border:1px solid #2b5688;background:#153967;color:#eaf3ff;border-radius:10px;padding:10px 15px;font-size:11px;font-weight:800}.btn:hover{background:#1b4b86}.btn.primary{background:linear-gradient(110deg,#287ef0,#2462d4);border-color:#398bff;box-shadow:0 7px 22px #1c6be833}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}.stat,.panel{background:linear-gradient(145deg,#12233a,#0e1b2e);border:1px solid var(--line);border-radius:15px}.stat{padding:17px 18px;position:relative;overflow:hidden}.stat:after{content:"";position:absolute;width:95px;height:95px;right:-30px;top:-35px;border-radius:50%;background:#2d7dff12}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.stat-icon{width:30px;height:30px;border-radius:9px;background:#1b3d68;color:#7db6ff;display:grid;place-items:center;font-size:15px}.stat-value{font-size:28px;font-weight:800;letter-spacing:-1px;margin-top:12px}.stat-foot{font-size:10px;color:var(--muted);margin-top:4px}.stat-foot.good{color:var(--green)}.grid-main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,.8fr);gap:15px;margin-bottom:17px}.panel{padding:18px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}.panel-title{font-size:13px;font-weight:800}.panel-sub{font-size:10px;color:var(--muted);margin-top:4px}.chart{height:185px;display:flex;align-items:flex-end;gap:12px;padding:15px 8px 0;border-bottom:1px solid #29415f;background:repeating-linear-gradient(to bottom,transparent 0,transparent 44px,#20344d 45px)}.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:8px}.bar{width:min(28px,70%);border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,#5bbaff,#2465df);min-height:5px;box-shadow:0 0 18px #2678e52b}.bar-label{font-size:9px;color:#8298b6}.chart-note{font-size:10px;color:var(--muted);margin-top:12px}.quick-list{display:grid;gap:10px}.quick-item{display:flex;align-items:center;gap:11px;padding:10px;border-radius:11px;background:#10223a;border:1px solid #1e3857}.quick-icon{width:33px;height:33px;display:grid;place-items:center;border-radius:9px;background:#1a3c68;color:#80b7ff}.quick-item strong{display:block;font-size:11px}.quick-item small{display:block;color:var(--muted);font-size:9px;margin-top:3px}.quick-item .arrow{margin-left:auto;color:#7894b9}.table-panel{padding:0;overflow:hidden}.table-toolbar{padding:17px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}.search{width:min(340px,100%);border:1px solid #2a4567;background:#0a1728;color:white;border-radius:9px;padding:10px 12px;font-size:11px;outline:none}.search:focus{border-color:#438dff;box-shadow:0 0 0 3px #3988ff20}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:720px}th,td{text-align:left;padding:13px 17px;border-bottom:1px solid #1b314c;font-size:10px;white-space:nowrap}th{color:#8198b8;font-size:9px;text-transform:uppercase;letter-spacing:.8px;background:#102039}td{color:#d8e5f7}.person{display:flex;align-items:center;gap:9px}.person-avatar{width:29px;height:29px;border-radius:9px;background:#1b3e69;color:#8fc2ff;display:grid;place-items:center;font-size:10px;font-weight:800}.person strong{display:block;font-size:10px}.person small{display:block;color:#7890b0;font-size:9px;margin-top:2px}.status{display:inline-flex;padding:5px 8px;border-radius:20px;font-size:9px;font-weight:800;background:#263a55;color:#c4d3e7}.status.pending{background:#49391c;color:#ffd989}.status.active,.status.approved,.status.paid{background:#123d37;color:#7be6c0}.status.cancelled,.status.rejected{background:#492631;color:#ff9eae}.empty{padding:25px;text-align:center;color:var(--muted);font-size:11px}.section-view{display:none}.section-view.active{display:block}.notice{border:1px solid #294d78;background:#102541;border-radius:13px;padding:14px 16px;color:#a9c3e5;font-size:11px;line-height:1.65;margin-bottom:17px}.module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.module-card{padding:19px;border:1px solid var(--line);background:linear-gradient(145deg,#12233a,#0e1b2e);border-radius:14px}.module-card .module-icon{font-size:20px;color:#76b4ff;margin-bottom:13px}.module-card h3{font-size:13px;margin:0 0 6px}.module-card p{font-size:10px;color:var(--muted);line-height:1.6;margin:0}.module-state{display:inline-block;margin-top:13px;color:#f2c66d;font-size:9px;font-weight:800;letter-spacing:.5px}.loading{color:var(--muted);font-size:11px;padding:18px}.error{color:#ff9eae}.mobile-brand{display:none}
+@media(max-width:1050px){.app{grid-template-columns:215px minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-main{grid-template-columns:1fr}.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.app{display:block}.sidebar{position:sticky;top:0;z-index:10;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line);gap:10px}.brand{padding:0 3px}.brand-mark{width:32px;height:32px}.brand-name{font-size:17px}.brand-caption{font-size:8px}.nav-label,.sidebar-bottom{display:none}.nav{display:flex;overflow-x:auto;gap:5px;padding-bottom:2px}.nav button{width:auto;flex:0 0 auto;padding:9px 11px;font-size:10px;gap:7px}.nav-icon{font-size:13px}.topbar{height:52px;padding:0 15px;position:static}.admin-user small{display:none}.content{padding:23px 14px 35px}.page-head{margin-bottom:18px}.page-head h1{font-size:22px}.page-head p{font-size:10px}.stats{gap:9px}.stat{padding:13px}.stat-value{font-size:23px}.stat-top{font-size:9px}.stat-foot{font-size:9px}.panel{padding:14px}.table-toolbar{padding:13px;align-items:stretch;flex-direction:column}.search{width:100%}.module-grid{grid-template-columns:1fr}.live-pill{display:none}}
+</style>
 </head>
-
 <body>
-
-<header>
-  <div>
-    <div class="logo">UZINmove</div>
-    <div class="subtitle">Administration System</div>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">U</div><div><div class="brand-name">UZIN<span>move</span></div><div class="brand-caption">ADMIN CONTROL CENTER</div></div></div>
+  <div><div class="nav-label">Рабочее пространство</div><nav class="nav" id="nav">
+    <button class="active" data-view="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
+    <button data-view="clients"><span class="nav-icon">♙</span>Клиенты</button>
+    <button data-view="payments"><span class="nav-icon">◈</span>Финансы</button>
+    <button data-view="pricing"><span class="nav-icon">◇</span>Тарифы и цены</button>
+    <button data-view="specialists"><span class="nav-icon">✚</span>Специалисты</button>
+    <button data-view="analytics"><span class="nav-icon">⌁</span>Аналитика</button>
+    <button data-view="activity"><span class="nav-icon">◷</span>Журнал действий</button>
+    <button data-view="settings"><span class="nav-icon">⚙</span>Настройки</button>
+  </nav></div>
+  <div class="sidebar-bottom"><div class="secure-note"><strong>⬡ Защищённая зона</strong>Доступ к панели проверяется сервером. Не передавайте данные входа третьим лицам.</div></div>
+</aside>
+<main class="main">
+  <header class="topbar"><div class="crumb">UZINmove <span style="color:#496483">/</span> <strong id="crumb">Dashboard</strong></div><div class="top-actions"><span class="live-pill">● SECURE SESSION</span><div class="admin-user"><div class="avatar">A</div><div><strong id="adminName">Проверка доступа...</strong><small id="adminRole">Администратор</small></div></div></div></header>
+  <div class="content">
+    <section class="section-view active" id="view-dashboard">
+      <div class="page-head"><div><div class="eyebrow">Обзор платформы</div><h1>Добро пожаловать</h1><p>Общая картина UZINmove и последние события.</p></div><button class="btn primary" id="refresh">↻ Обновить данные</button></div>
+      <div class="stats">
+        <article class="stat"><div class="stat-top"><span>Всего клиентов</span><span class="stat-icon">♙</span></div><div class="stat-value" id="totalCount">—</div><div class="stat-foot" id="totalFoot">Данные из клиентской базы</div></article>
+        <article class="stat"><div class="stat-top"><span>Ожидают проверки</span><span class="stat-icon">◷</span></div><div class="stat-value" id="pendingCount">—</div><div class="stat-foot">Среди загруженных записей</div></article>
+        <article class="stat"><div class="stat-top"><span>Telegram подключён</span><span class="stat-icon">↗</span></div><div class="stat-value" id="telegramCount">—</div><div class="stat-foot">Среди загруженных записей</div></article>
+        <article class="stat"><div class="stat-top"><span>Выручка</span><span class="stat-icon">€</span></div><div class="stat-value">—</div><div class="stat-foot">Финансовый модуль ещё не подключён</div></article>
+      </div>
+      <div class="grid-main">
+        <section class="panel"><div class="panel-head"><div><div class="panel-title">Клиентская база</div><div class="panel-sub">Распределение статусов среди загруженных клиентов</div></div><span class="live-pill">LIVE DATA</span></div><div class="chart" id="statusChart"><div class="loading">Загружаем данные...</div></div><div class="chart-note" id="chartNote">График будет построен после загрузки клиентской базы.</div></section>
+        <section class="panel"><div class="panel-head"><div><div class="panel-title">Быстрый доступ</div><div class="panel-sub">Основные инструменты администратора</div></div></div><div class="quick-list">
+          <div class="quick-item" data-jump="clients"><div class="quick-icon">♙</div><div><strong>Клиентская база</strong><small>Профили и регистрационные данные</small></div><span class="arrow">›</span></div>
+          <div class="quick-item" data-jump="pricing"><div class="quick-icon">◇</div><div><strong>Тарифы и цены</strong><small>Планирование тарифной системы</small></div><span class="arrow">›</span></div>
+          <div class="quick-item" data-jump="analytics"><div class="quick-icon">⌁</div><div><strong>Аналитика</strong><small>Показатели и динамика</small></div><span class="arrow">›</span></div>
+        </div></section>
+      </div>
+      <section class="panel table-panel"><div class="table-toolbar"><div><div class="panel-title">Последние регистрации</div><div class="panel-sub">Последние записи, полученные от сервера</div></div><button class="btn" data-jump="clients">Все клиенты →</button></div><div class="table-wrap"><table><thead><tr><th>Клиент</th><th>Телефон</th><th>Тариф</th><th>Стоимость</th><th>Статус</th><th>Дата</th></tr></thead><tbody id="recentBody"><tr><td colspan="6" class="empty">Загружаем данные...</td></tr></tbody></table></div></section>
+    </section>
+    <section class="section-view" id="view-clients">
+      <div class="page-head"><div><div class="eyebrow">Управление пользователями</div><h1>База клиентов</h1><p>Поиск и просмотр регистрационных данных клиентов UZINmove.</p></div><button class="btn primary" id="refreshClients">↻ Обновить</button></div>
+      <div class="notice">Показаны записи, которые возвращает действующий серверный API. Сейчас API выдаёт до 100 последних клиентов. Изменение статусов и редактирование профилей пока не включены.</div>
+      <section class="panel table-panel"><div class="table-toolbar"><div><div class="panel-title">Все загруженные клиенты</div><div class="panel-sub" id="clientsCount">Загрузка...</div></div><input class="search" id="search" type="search" placeholder="Поиск: имя, телефон, email, тариф..."></div><div class="table-wrap"><table><thead><tr><th>Клиент</th><th>Телефон</th><th>Email</th><th>Тариф</th><th>Стоимость</th><th>Статус</th><th>Telegram</th><th>Регистрация</th></tr></thead><tbody id="clientsBody"><tr><td colspan="8" class="empty">Загружаем данные...</td></tr></tbody></table></div></section>
+    </section>
+    <section class="section-view" id="view-payments"><div class="page-head"><div><div class="eyebrow">Финансовый центр</div><h1>Финансы и платежи</h1><p>Платежи, возвраты и финансовая отчётность.</p></div></div><div class="notice">Этот раздел пока представлен как часть демонстрационного интерфейса. В текущем backend нет подтверждённого полноценного реестра транзакций, поэтому реальные суммы здесь не показываются.</div><div class="module-grid"><article class="module-card"><div class="module-icon">◈</div><h3>История платежей</h3><p>Единый список операций с привязкой к профилю клиента и тарифу.</p><span class="module-state">○ ОЖИДАЕТ ПОДКЛЮЧЕНИЯ</span></article><article class="module-card"><div class="module-icon">↩</div><h3>Возвраты</h3><p>Контроль возвратов и причин корректировки платежей.</p><span class="module-state">○ ОЖИДАЕТ ПОДКЛЮЧЕНИЯ</span></article><article class="module-card"><div class="module-icon">▤</div><h3>Финансовые отчёты</h3><p>Доходы, периоды, способы оплаты и выгрузка отчётов.</p><span class="module-state">○ ОЖИДАЕТ ПОДКЛЮЧЕНИЯ</span></article></div></section>
+    <section class="section-view" id="view-pricing"><div class="page-head"><div><div class="eyebrow">Коммерческие настройки</div><h1>Тарифы и цены</h1><p>Управление подписками, скидками и промокодами.</p></div></div><div class="notice">Изменение стоимости будет доступно после создания защищённого API и таблиц тарифов. Сейчас цены не редактируются из этой панели, чтобы случайно не нарушить регистрацию и расчёт стоимости.</div><div class="module-grid"><article class="module-card"><div class="module-icon">◇</div><h3>Тарифные планы</h3><p>Создание тарифов, стоимость, валюта, период и доступные функции.</p><span class="module-state">○ ОЖИДАЕТ ПОДКЛЮЧЕНИЯ</span></article><article class="module-card"><div class="module-icon">%</div><h3>Промокоды и скидки</h3><p>Правила скидок, сроки действия, лимиты и история использования.</p><span class="module-state">○ ОЖИДАЕТ ПОДКЛЮЧЕНИЯ</span></article><article class="module-card"><div class="module-icon">◷</div><h3>Пробный период</h3><p>Правила активации и длительность пробного доступа.</p><span class="module-state">○ ОЖИДАЕТ ПОДКЛЮЧЕНИЯ</span></article></div></section>
+    <section class="section-view" id="view-specialists"><div class="page-head"><div><div class="eyebrow">Профессиональная сеть</div><h1>Специалисты</h1><p>Тренеры, реабилитологи и организации.</p></div></div><div class="notice">Раздел подготовлен визуально. В текущей схеме базы ещё нет подтверждённого полного реестра специалистов и организаций.</div><div class="module-grid"><article class="module-card"><div class="module-icon">✚</div><h3>Тренеры</h3><p>Профили, специализации, клиенты и статус проверки.</p><span class="module-state">○ ОЖИДАЕТ ПОДКЛЮЧЕНИЯ</span></article><article class="module-card"><div class="module-icon">＋</div><h3>Реабилитологи</h3><p>Профессиональные профили, квалификация и направления.</p><span class="module-state">○ ОЖИДАЕТ ПОДКЛЮЧЕНИЯ</span></article><article class="module-card"><div class="module-icon">⌂</div><h3>Организации</h3><p>Центры, филиалы, сотрудники и права доступа.</p><span class="module-state">○ ОЖИДАЕТ ПОДКЛЮЧЕНИЯ</span></article></div></section>
+    <section class="section-view" id="view-analytics"><div class="page-head"><div><div class="eyebrow">Показатели платформы</div><h1>Аналитика</h1><p>Статистика роста, активности и эффективности UZINmove.</p></div></div><div class="notice">Пока доступна только базовая статистика из клиентского API. Финансовые, подписочные и поведенческие отчёты появятся после подключения соответствующих источников данных.</div><div class="stats"><article class="stat"><div class="stat-top">Всего клиентов</div><div class="stat-value" id="analyticsTotal">—</div><div class="stat-foot">Точное значение от API</div></article><article class="stat"><div class="stat-top">Загружено записей</div><div class="stat-value" id="analyticsLoaded">—</div><div class="stat-foot">В текущем ответе API</div></article><article class="stat"><div class="stat-top">С Telegram</div><div class="stat-value" id="analyticsTelegram">—</div><div class="stat-foot">Среди загруженных записей</div></article><article class="stat"><div class="stat-top">Ожидают проверки</div><div class="stat-value" id="analyticsPending">—</div><div class="stat-foot">Среди загруженных записей</div></article></div></section>
+    <section class="section-view" id="view-activity"><div class="page-head"><div><div class="eyebrow">Контроль и прозрачность</div><h1>Журнал действий</h1><p>История входов и административных операций.</p></div></div><div class="notice">Журнал аудита ещё не подключён к backend. После реализации он будет фиксировать входы, изменения тарифов, действия с клиентами и управление доступами с указанием администратора и времени.</div><div class="module-grid"><article class="module-card"><div class="module-icon">◷</div><h3>История входов</h3><p>Успешные и неуспешные попытки входа, дата и источник.</p><span class="module-state">○ ОЖИДАЕТ ПОДКЛЮЧЕНИЯ</span></article><article class="module-card"><div class="module-icon">✎</div><h3>Изменения данных</h3><p>Кто и когда изменил клиентскую или коммерческую информацию.</p><span class="module-state">○ ОЖИДАЕТ ПОДКЛЮЧЕНИЯ</span></article></div></section>
+    <section class="section-view" id="view-settings"><div class="page-head"><div><div class="eyebrow">Управление платформой</div><h1>Настройки и безопасность</h1><p>Роли, права доступа и системные параметры.</p></div></div><div class="notice">Текущая авторизация администратора сохраняется. Управление дополнительными администраторами и сессиями не включено в этот демонстрационный этап.</div><div class="module-grid"><article class="module-card"><div class="module-icon">♙</div><h3>Администраторы и роли</h3><p>Главный администратор, сотрудники и разграничение разрешений.</p><span class="module-state">○ ОЖИДАЕТ ПОДКЛЮЧЕНИЯ</span></article><article class="module-card"><div class="module-icon">⬡</div><h3>Сессии и безопасность</h3><p>Активные сессии, завершение доступа и защитные настройки.</p><span class="module-state">● БАЗОВАЯ ПРОВЕРКА СЕССИИ АКТИВНА</span></article><article class="module-card"><div class="module-icon">⚙</div><h3>Параметры платформы</h3><p>Региональные настройки, уведомления и общие параметры.</p><span class="module-state">○ ОЖИДАЕТ ПОДКЛЮЧЕНИЯ</span></article></div></section>
   </div>
-
-  <div>
-    <div id="adminName">Проверка доступа...</div>
-    <div id="adminRole" class="role"></div>
-  </div>
-</header>
-
-<main>
-
-  <h1>Управление клиентами</h1>
-
-  <p class="description">
-    Регистрации, тарифы и статусы клиентов UZINmove.
-  </p>
-
-  <section class="stats">
-
-    <div class="stat">
-      <div class="stat-label">Всего клиентов</div>
-      <div class="stat-number" id="totalCount">—</div>
-    </div>
-
-    <div class="stat">
-      <div class="stat-label">Ожидают подтверждения</div>
-      <div class="stat-number" id="pendingCount">—</div>
-    </div>
-
-    <div class="stat">
-      <div class="stat-label">Telegram подключён</div>
-      <div class="stat-number" id="telegramCount">—</div>
-    </div>
-
-  </section>
-
-  <div class="toolbar">
-    <input
-      id="search"
-      type="search"
-      placeholder="Поиск по имени, телефону, email или тарифу..."
-    >
-
-    <button id="refreshButton" type="button">
-      Обновить
-    </button>
-  </div>
-
-  <div class="table-wrap">
-
-    <table>
-      <thead>
-        <tr>
-          <th>Клиент</th>
-          <th>Телефон</th>
-          <th>Email</th>
-          <th>Тариф</th>
-          <th>Стоимость</th>
-          <th>Статус</th>
-          <th>Telegram</th>
-          <th>Дата регистрации</th>
-        </tr>
-      </thead>
-
-      <tbody id="clientsBody"></tbody>
-    </table>
-
-    <div id="message">Загружаем данные...</div>
-
-  </div>
-
 </main>
-
+</div>
 <script>
-  const clientsBody = document.getElementById("clientsBody");
-  const message = document.getElementById("message");
-  const search = document.getElementById("search");
-  const refreshButton = document.getElementById("refreshButton");
-
-  let clients = [];
-
-  const planNames = {
-    lohmach: "Лохмач",
-    gonzalyata: "Гонзалята",
-    prosharennye: "Прошаренные"
-  };
-
-  const statusNames = {
-    pending: "Ожидает подтверждения",
-    approved: "Подтверждён",
-    rejected: "Отклонён",
-    paid: "Оплачен"
-  };
-
-  const moneyFormat = new Intl.NumberFormat("ru-RU");
-
-  function formatMoney(value) {
-    if (value === null || value === undefined || value === "") {
-      return "—";
-    }
-
-    const number = Number(value);
-
-    if (!Number.isFinite(number)) {
-      return "—";
-    }
-
-    return moneyFormat.format(number) + " UZS";
-  }
-
-  function formatDate(value) {
-    if (!value) return "—";
-
-    const date = new Date(value);
-
-    if (Number.isNaN(date.getTime())) return "—";
-
-    return date.toLocaleString("ru-RU");
-  }
-
-  function createCell(value) {
-    const cell = document.createElement("td");
-    cell.textContent = value === null || value === undefined
-      ? "—"
-      : String(value);
-    return cell;
-  }
-
-  function renderClients() {
-    clientsBody.replaceChildren();
-
-    const query = search.value.trim().toLowerCase();
-
-    const filtered = clients.filter(client => {
-      const values = [
-        client.full_name,
-        client.phone,
-        client.email,
-        client.plan_code,
-        client.registration_status,
-        client.referral_source
-      ];
-
-      return values.some(value =>
-        String(value || "").toLowerCase().includes(query)
-      );
-    });
-
-    if (filtered.length === 0) {
-      message.hidden = false;
-      message.textContent = clients.length
-        ? "По вашему запросу ничего не найдено."
-        : "Пока клиентов нет.";
-
-      return;
-    }
-
-    message.hidden = true;
-
-    filtered.forEach(client => {
-      const row = document.createElement("tr");
-
-      row.appendChild(createCell(client.full_name));
-      row.appendChild(createCell(client.phone));
-      row.appendChild(createCell(client.email));
-
-      row.appendChild(
-        createCell(planNames[client.plan_code] || client.plan_code)
-      );
-
-      row.appendChild(createCell(formatMoney(client.final_price)));
-
-      const statusCell = document.createElement("td");
-      const status = document.createElement("span");
-
-      const statusCode = client.registration_status || "";
-
-      status.className = "status";
-
-      if (statusCode === "pending") {
-        status.classList.add("pending");
-      } else if (statusCode === "approved" || statusCode === "paid") {
-        status.classList.add("approved");
-      } else if (statusCode === "rejected") {
-        status.classList.add("rejected");
-      }
-
-      status.textContent = statusNames[statusCode] || statusCode || "—";
-      statusCell.appendChild(status);
-      row.appendChild(statusCell);
-
-      row.appendChild(
-        createCell(client.telegram_id ? "Подключён" : "Не подключён")
-      );
-
-      row.appendChild(createCell(formatDate(client.created_at)));
-
-      clientsBody.appendChild(row);
-    });
-  }
-
-  async function readJson(response) {
-    try {
-      return await response.json();
-    } catch {
-      throw new Error("Сервер вернул некорректный ответ.");
-    }
-  }
-
-  async function loadClients() {
-    refreshButton.disabled = true;
-    refreshButton.textContent = "Загрузка...";
-    message.hidden = false;
-    message.textContent = "Загружаем данные...";
-
-    try {
-      const sessionResponse = await fetch("/api/admin-session", {
-        method: "GET",
-        credentials: "same-origin",
-        cache: "no-store"
-      });
-
-      const session = await readJson(sessionResponse);
-
-      if (!sessionResponse.ok || !session.success) {
-        window.location.replace("/admin.html");
-        return;
-      }
-
-      document.getElementById("adminName").textContent =
-        session.admin.username;
-
-      document.getElementById("adminRole").textContent =
-        session.admin.role === "main_admin"
-          ? "Главный администратор"
-          : "Сотрудник";
-
-      const clientsResponse = await fetch("/api/admin-clients", {
-        method: "GET",
-        credentials: "same-origin",
-        cache: "no-store"
-      });
-
-      const result = await readJson(clientsResponse);
-
-      if (!clientsResponse.ok || !result.success) {
-        throw new Error(
-          result.message || "Не удалось загрузить клиентов"
-        );
-      }
-
-      clients = Array.isArray(result.clients)
-        ? result.clients
-        : [];
-
-      document.getElementById("totalCount").textContent =
-        result.totalClients ?? clients.length;
-
-      document.getElementById("pendingCount").textContent =
-        clients.filter(client =>
-          client.registration_status === "pending"
-        ).length;
-
-      document.getElementById("telegramCount").textContent =
-        clients.filter(client => Boolean(client.telegram_id)).length;
-
-      renderClients();
-
-    } catch (error) {
-      message.hidden = false;
-      message.textContent =
-        error.message || "Ошибка загрузки данных";
-    } finally {
-      refreshButton.disabled = false;
-      refreshButton.textContent = "Обновить";
-    }
-  }
-
-  search.addEventListener("input", renderClients);
-  refreshButton.addEventListener("click", loadClients);
-
-  loadClients();
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const nav=document.querySelectorAll('#nav button');
+const names={dashboard:'Dashboard',clients:'Клиенты',payments:'Финансы',pricing:'Тарифы и цены',specialists:'Специалисты',analytics:'Аналитика',activity:'Журнал действий',settings:'Настройки'};
+let clients=[];
+let totalClients=0;
+const plans={lohmach:'Лохмач',gonzalyata:'Гонзалята',prosharennye:'Прошаренные'};
+const statuses={pending:'Ожидает',active:'Активен',approved:'Подтверждён',paid:'Оплачен',cancelled:'Отменён',rejected:'Отклонён'};
+function showView(view){document.querySelectorAll('.section-view').forEach(x=>x.classList.toggle('active',x.id==='view-'+view));nav.forEach(x=>x.classList.toggle('active',x.dataset.view===view));$('crumb').textContent=names[view]||'Dashboard';window.scrollTo({top:0,behavior:'smooth'});}
+nav.forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+document.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.jump)));
+function money(v){if(v===null||v===undefined||v==='')return '—';const n=Number(v);return Number.isFinite(n)?new Intl.NumberFormat('ru-RU').format(n)+' UZS':'—';}
+function date(v){if(!v)return '—';const d=new Date(v);return Number.isNaN(d.getTime())?'—':d.toLocaleDateString('ru-RU');}
+function safe(v){return v===null||v===undefined||v===''?'—':String(v);}
+function statusClass(v){return ['pending','active','approved','paid','cancelled','rejected'].includes(v)?v:'';}
+function personCell(c){const td=document.createElement('td');const wrap=document.createElement('div');wrap.className='person';const av=document.createElement('span');av.className='person-avatar';av.textContent=(safe(c.full_name).trim().charAt(0)||'C').toUpperCase();const info=document.createElement('span');const strong=document.createElement('strong');strong.textContent=safe(c.full_name);const small=document.createElement('small');small.textContent=safe(c.email);info.append(strong,small);wrap.append(av,info);td.append(wrap);return td;}
+function textCell(v){const td=document.createElement('td');td.textContent=safe(v);return td;}
+function statusCell(v){const td=document.createElement('td');const s=document.createElement('span');s.className='status '+statusClass(v);s.textContent=statuses[v]||safe(v);td.append(s);return td;}
+function renderTable(target,list,mode){const body=$(target);body.replaceChildren();if(!list.length){const tr=document.createElement('tr');const td=document.createElement('td');td.colSpan=mode==='recent'?6:8;td.className='empty';td.textContent=clients.length?'Ничего не найдено.':'Клиентов пока нет.';tr.append(td);body.append(tr);return;}list.forEach(c=>{const tr=document.createElement('tr');tr.append(personCell(c));if(mode==='recent'){tr.append(textCell(c.phone),textCell(plans[c.plan_code]||c.plan_code),textCell(money(c.final_price)),statusCell(c.registration_status),textCell(date(c.created_at)));}else{tr.append(textCell(c.phone),textCell(c.email),textCell(plans[c.plan_code]||c.plan_code),textCell(money(c.final_price)),statusCell(c.registration_status),textCell(c.telegram_id?'Подключён':'Не подключён'),textCell(date(c.created_at)));}body.append(tr);});}
+function renderSearch(){const q=$('search').value.trim().toLowerCase();const filtered=clients.filter(c=>[c.full_name,c.phone,c.email,c.plan_code,c.registration_status,c.referral_source].some(v=>String(v||'').toLowerCase().includes(q)));renderTable('clientsBody',filtered,'all');$('clientsCount').textContent=filtered.length+' из '+clients.length+' загруженных записей';}
+function renderChart(){const counts={pending:0,active:0,approved:0,paid:0,cancelled:0,rejected:0,other:0};clients.forEach(c=>{const k=c.registration_status||'other';counts[k]=(counts[k]||0)+1;});const keys=Object.keys(counts).filter(k=>counts[k]>0);const max=Math.max(1,...keys.map(k=>counts[k]));const chart=$('statusChart');chart.replaceChildren();if(!keys.length){chart.textContent='Нет данных для построения графика';return;}keys.forEach(k=>{const col=document.createElement('div');col.className='bar-col';const bar=document.createElement('div');bar.className='bar';bar.style.height=Math.max(5,counts[k]/max*100)+'%';bar.title=(statuses[k]||k)+': '+counts[k];const label=document.createElement('div');label.className='bar-label';label.textContent=(statuses[k]||k).slice(0,9);col.append(bar,label);chart.append(col);});$('chartNote').textContent='Распределение '+clients.length+' загруженных записей по регистрационным статусам.';}
+async function json(response){try{return await response.json();}catch(e){throw new Error('Сервер вернул некорректный ответ.');}}
+async function load(){const refresh=$('refresh');const refreshClients=$('refreshClients');[refresh,refreshClients].forEach(b=>{if(b){b.disabled=true;b.textContent='Загрузка...';}});try{const sr=await fetch('/api/admin-session',{credentials:'same-origin',cache:'no-store'});const session=await json(sr);if(!sr.ok||!session.success){window.location.replace('/admin.html');return;}$('adminName').textContent=session.admin.username;$('adminRole').textContent=session.admin.role==='main_admin'?'Главный администратор':'Администратор';const cr=await fetch('/api/admin-clients',{credentials:'same-origin',cache:'no-store'});const result=await json(cr);if(!cr.ok||!result.success)throw new Error(result.message||'Не удалось загрузить клиентскую базу');clients=Array.isArray(result.clients)?result.clients:[];totalClients=Number(result.totalClients??clients.length);$('totalCount').textContent=totalClients.toLocaleString('ru-RU');$('pendingCount').textContent=clients.filter(c=>c.registration_status==='pending').length;$('telegramCount').textContent=clients.filter(c=>Boolean(c.telegram_id)).length;$('totalFoot').textContent='Точное количество по ответу API';$('analyticsTotal').textContent=totalClients.toLocaleString('ru-RU');$('analyticsLoaded').textContent=clients.length;$('analyticsTelegram').textContent=clients.filter(c=>Boolean(c.telegram_id)).length;$('analyticsPending').textContent=clients.filter(c=>c.registration_status==='pending').length;renderTable('recentBody',clients.slice(0,5),'recent');renderSearch();renderChart();}catch(e){$('recentBody').innerHTML='<tr><td colspan="6" class="empty error"></td></tr>';$('recentBody').querySelector('.empty').textContent=e.message;$('clientsBody').innerHTML='<tr><td colspan="8" class="empty error"></td></tr>';$('clientsBody').querySelector('.empty').textContent=e.message;}finally{[refresh,refreshClients].forEach(b=>{if(b){b.disabled=false;b.textContent=b.id==='refresh'?'↻ Обновить данные':'↻ Обновить';}});}}
+$('search').addEventListener('input',renderSearch);$('refresh').addEventListener('click',load);$('refreshClients').addEventListener('click',load);load();
+})();
 </script>
-
 </body>
 </html>

@@ -1,193 +1,52 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101a2a">
-  <title>UZINmove — Admin Login</title>
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      padding: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #101a2a;
-      color: #fff;
-      font-family: Arial, sans-serif;
-    }
-
-    .login-card {
-      width: 100%;
-      max-width: 420px;
-      padding: 32px;
-      background: #1b2a40;
-      border: 1px solid #31445f;
-      border-radius: 20px;
-      box-shadow: 0 20px 60px #0005;
-    }
-
-    .logo {
-      color: #32c7a0;
-      font-size: 30px;
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-
-    h1 { font-size: 24px; margin-bottom: 8px; }
-
-    .description {
-      color: #aebdd0;
-      margin-bottom: 28px;
-      line-height: 1.5;
-    }
-
-    label {
-      display: block;
-      margin: 18px 0 8px;
-      color: #dce6f2;
-      font-size: 14px;
-    }
-
-    input {
-      width: 100%;
-      padding: 15px;
-      border: 1px solid #52647d;
-      border-radius: 10px;
-      background: #101a2a;
-      color: white;
-      font-size: 16px;
-    }
-
-    button {
-      width: 100%;
-      padding: 16px;
-      margin-top: 26px;
-      border: 0;
-      border-radius: 10px;
-      background: #32c7a0;
-      color: #102033;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    button:disabled {
-      opacity: .6;
-      cursor: wait;
-    }
-
-    #message {
-      margin-top: 18px;
-      font-size: 14px;
-      line-height: 1.5;
-    }
-
-    .footer {
-      margin-top: 26px;
-      color: #7f91a8;
-      font-size: 12px;
-      text-align: center;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08111f">
+<title>UZINmove — Admin Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:22px;display:grid;place-items:center;background:radial-gradient(ellipse at 18% 10%,#12386b66,transparent 42%),radial-gradient(ellipse at 90% 85%,#254d8a35,transparent 38%),#08111f;color:#f4f7ff;font-family:Manrope,Arial,sans-serif}.login{width:100%;max-width:440px;padding:34px;background:linear-gradient(145deg,#12233a,#0d1a2c);border:1px solid #29415f;border-radius:22px;box-shadow:0 28px 90px #0008}.brand{display:flex;align-items:center;gap:11px;margin-bottom:34px}.mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#42d5f5,#397eff 60%,#8b5cf6);display:grid;place-items:center;font-size:22px;font-weight:800}.name{font-size:21px;font-weight:800;letter-spacing:-.8px}.name span{color:#55c9ff}.caption{font-size:9px;color:#91a5c1;letter-spacing:1.7px;font-weight:800}.eyebrow{font-size:10px;letter-spacing:1.8px;color:#67b7ff;font-weight:800;text-transform:uppercase}h1{font-size:25px;letter-spacing:-.8px;margin:9px 0}.desc{font-size:12px;color:#91a5c1;line-height:1.7;margin:0 0 25px}label{display:block;color:#c8d7eb;font-size:11px;font-weight:700;margin:17px 0 8px}input{width:100%;padding:14px 15px;border:1px solid #2a4567;border-radius:10px;background:#091729;color:white;font-size:14px;outline:none}input:focus{border-color:#438dff;box-shadow:0 0 0 3px #3988ff20}button{width:100%;margin-top:24px;padding:14px;border:1px solid #398bff;border-radius:10px;background:linear-gradient(110deg,#287ef0,#2462d4);color:white;font-weight:800;font-size:13px;box-shadow:0 8px 24px #1c6be833}button:disabled{opacity:.6;cursor:wait}#message{min-height:20px;margin:15px 0 0;font-size:11px;line-height:1.6;color:#ff9eae}.foot{border-top:1px solid #203957;margin-top:25px;padding-top:17px;color:#7188a8;font-size:10px;line-height:1.7;text-align:center}.secure{display:flex;justify-content:center;align-items:center;gap:7px;color:#78dcbc;margin-bottom:5px;font-weight:700}@media(max-width:480px){.login{padding:26px 21px;border-radius:18px}}
+</style>
 </head>
-
 <body>
-  <main class="login-card">
-    <div class="logo">UZINmove</div>
-    <h1>Панель администратора</h1>
-    <p class="description">
-      Войдите в систему управления UZINmove.
-    </p>
-
-    <form id="loginForm">
-      <label for="username">Логин</label>
-      <input
-        id="username"
-        type="text"
-        placeholder="Введите логин"
-        autocomplete="username"
-        required
-      >
-
-      <label for="password">Пароль</label>
-      <input
-        id="password"
-        type="password"
-        placeholder="Введите пароль"
-        autocomplete="current-password"
-        required
-      >
-
-      <button id="loginButton" type="submit">Войти</button>
-    </form>
-
-    <p id="message" role="status" aria-live="polite"></p>
-
-    <div class="footer">
-      UZINmove Administration System
-    </div>
-  </main>
-
-  <script>
-    const form = document.getElementById("loginForm");
-    const button = document.getElementById("loginButton");
-    const message = document.getElementById("message");
-
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-
-      const username =
-        document.getElementById("username").value.trim();
-
-      const password =
-        document.getElementById("password").value;
-
-      button.disabled = true;
-      button.textContent = "Проверка...";
-      message.textContent = "";
-
-      try {
-        const response = await fetch("/api/admin-login", {
-          method: "POST",
-          credentials: "same-origin",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({ username, password })
-        });
-
-        let result;
-
-        try {
-          result = await response.json();
-        } catch {
-          throw new Error("Сервер вернул некорректный ответ");
-        }
-
-        if (!response.ok || !result.success) {
-          message.textContent =
-            result.message || "Не удалось выполнить вход";
-          return;
-        }
-
-        document.getElementById("password").value = "";
-        message.textContent = "Вход выполнен. Открываем панель...";
-
-        window.location.replace("/admin-panel.html");
-
-      } catch (error) {
-        message.textContent =
-          error.message || "Ошибка соединения с сервером";
-      } finally {
-        button.disabled = false;
-        button.textContent = "Войти";
-      }
-    });
-  </script>
+<main class="login">
+  <div class="brand"><div class="mark">U</div><div><div class="name">UZIN<span>move</span></div><div class="caption">ADMIN CONTROL CENTER</div></div></div>
+  <div class="eyebrow">Защищённый доступ</div>
+  <h1>Вход администратора</h1>
+  <p class="desc">Войдите в систему управления UZINmove. Доступ предоставляется только авторизованным администраторам.</p>
+  <form id="loginForm">
+    <label for="username">Логин</label>
+    <input id="username" name="username" type="text" placeholder="Введите логин" autocomplete="username" required>
+    <label for="password">Пароль</label>
+    <input id="password" name="password" type="password" placeholder="Введите пароль" autocomplete="current-password" required>
+    <button id="loginButton" type="submit">Войти в панель →</button>
+  </form>
+  <p id="message" role="status" aria-live="polite"></p>
+  <div class="foot"><div class="secure">⬡ Защищённая административная зона</div>UZINmove Administration System</div>
+</main>
+<script>
+const form=document.getElementById('loginForm');
+const button=document.getElementById('loginButton');
+const message=document.getElementById('message');
+form.addEventListener('submit',async event=>{
+ event.preventDefault();
+ const username=document.getElementById('username').value.trim();
+ const password=document.getElementById('password').value;
+ button.disabled=true;button.textContent='Проверка доступа...';message.textContent='';
+ try{
+  const response=await fetch('/api/admin-login',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({username,password})});
+  let result;try{result=await response.json();}catch{throw new Error('Сервер вернул некорректный ответ');}
+  if(!response.ok||!result.success){message.textContent=result.message||'Не удалось выполнить вход';return;}
+  document.getElementById('password').value='';
+  message.style.color='#78dcbc';message.textContent='Вход выполнен. Открываем панель...';
+  window.location.replace('/admin-panel.html');
+ }catch(error){message.style.color='#ff9eae';message.textContent=error.message||'Ошибка соединения с сервером';}
+ finally{button.disabled=false;button.textContent='Войти в панель →';}
+});
+</script>
 </body>
 </html>

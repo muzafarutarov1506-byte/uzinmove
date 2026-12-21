@@ -43,7 +43,7 @@ footer{padding:35px 6%;border-top:1px solid #1b3152;color:#91a5c1;font-size:12px
 #uzin-registration .ur-telegram{display:block;text-align:center;background:#229ED9;color:white;padding:15px;border-radius:10px;text-decoration:none;font-weight:800;margin-top:16px}
 @media(max-width:1000px){.nav-links{gap:14px}.direction-grid{grid-template-columns:repeat(2,1fr)}.ecosystem-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){.site-header{height:68px;padding:0 5%}.nav-links{display:none}.hero{min-height:570px;padding:72px 6% 80px;background-position:58% center}.hero h1{letter-spacing:-2.5px}.hero p{font-size:16px}.section{padding:65px 6%}.direction-grid,.ecosystem-grid,.showcase,.specialist-grid{grid-template-columns:1fr}.direction{min-height:260px}.showcase-image{min-height:280px}.metrics{grid-template-columns:repeat(2,1fr)}.metric:nth-child(2){border-right:0}.metric:nth-child(-n+2){border-bottom:1px solid #21436c}.login{display:none}.logo{font-size:22px}}
-</style>
+#client-login label{display:block;font-weight:700;margin:16px 0 7px}#client-login input{width:100%;padding:14px;border:1px solid #ccd3df;border-radius:10px;font-size:16px;background:#fff;color:#172033}#client-login h2{font-size:26px;margin:0 45px 10px 0}#client-login p{color:#667085;line-height:1.5}</style>
 </head>
 <body>
 <header class="site-header">
@@ -51,7 +51,7 @@ footer{padding:35px 6%;border-top:1px solid #1b3152;color:#91a5c1;font-size:12px
  <nav class="nav-links">
   <a href="#directions">Направления</a><a href="#platform">Платформа</a><a href="#specialists">Специалисты</a><a href="#progress">Прогресс</a><a href="#pricing">Тарифы</a>
  </nav>
- <div class="header-actions"><span class="lang">◎ RU</span><a class="login" href="#start">Войти</a><a class="button" href="#start">Начать</a></div>
+ <div class="header-actions"><span class="lang">◎ RU</span><a class="login" href="#client-login" id="open-client-login">Войти</a><a class="button" href="#start">Начать</a></div>
 </header>
 <main>
 <section class="hero">
@@ -101,6 +101,7 @@ footer{padding:35px 6%;border-top:1px solid #1b3152;color:#91a5c1;font-size:12px
 <section class="cta" id="start"><div class="eyebrow">Начни свой путь с UZINmove</div><h2>Двигайся лучше.<br><span class="gradient-text">Живи сильнее.</span></h2><p>Создай анкету и присоединяйся к платформе, которая объединяет фитнес, восстановление и профессиональную поддержку.</p><a class="button" href="#register" id="start-registration">Начать регистрацию →</a></section>
 </main>
 <footer><div class="footer-inner"><div><div class="logo"><span class="logo-mark">U</span> UZIN<span>move</span></div><div>Тренируйся. Восстанавливайся. Развивайся.</div></div><div class="footer-links"><a href="#directions">Направления</a><a href="#platform">Платформа</a><a href="#specialists">Специалисты</a><a href="#pricing">Тарифы</a></div><div>© 2026 UZINmove. Все права защищены.</div></div></footer>
+<div id="client-login" role="dialog" aria-modal="true" aria-labelledby="client-login-title" style="display:none;position:fixed;inset:0;z-index:100000;background:rgba(2,7,18,.88);overflow-y:auto;padding:16px"><div class="ur-box" style="max-width:460px;margin:40px auto;background:#fff;color:#172033;border-radius:20px;padding:25px;box-shadow:0 15px 60px #0008"><button type="button" class="ur-close" id="client-login-close" aria-label="Закрыть">×</button><h2 id="client-login-title">Вход в UZINmove</h2><p>Введи номер телефона и пароль, созданный при регистрации.</p><form id="client-login-form"><label>Номер телефона</label><input name="phone" type="tel" required placeholder="+998" autocomplete="tel"><label>Пароль</label><input name="password" type="password" required minlength="8" autocomplete="current-password" placeholder="Твой пароль"><button class="ur-button" type="submit" id="client-login-submit">Войти</button><div id="client-login-message" class="ur-message" role="status"></div></form></div></div>
 <div id="uzin-registration" role="dialog" aria-modal="true" aria-labelledby="ur-title">
  <div class="ur-box">
 
@@ -117,6 +118,9 @@ footer{padding:35px 6%;border-top:1px solid #1b3152;color:#91a5c1;font-size:12px
 
     <label>Номер телефона *</label>
     <input name="phone" type="tel" required placeholder="+998">
+
+    <label>Придумайте пароль *</label>
+    <input name="password" type="password" required minlength="8" maxlength="128" autocomplete="new-password" placeholder="Не менее 8 символов">
 
     <label>Электронная почта</label>
     <input name="email" type="email" placeholder="example@mail.com">
@@ -267,6 +271,27 @@ footer{padding:35px 6%;border-top:1px solid #1b3152;color:#91a5c1;font-size:12px
 
  document.getElementById('ur-close').addEventListener('click',closeRegistration);
 
+ const loginModal=document.getElementById('client-login');
+ const loginForm=document.getElementById('client-login-form');
+ const loginMessage=document.getElementById('client-login-message');
+ document.getElementById('open-client-login').addEventListener('click',function(event){event.preventDefault();loginModal.style.display='block';document.body.style.overflow='hidden';});
+ function closeLogin(){loginModal.style.display='none';document.body.style.overflow='';}
+ document.getElementById('client-login-close').addEventListener('click',closeLogin);
+ loginModal.addEventListener('click',event=>{if(event.target===loginModal)closeLogin();});
+ loginForm.addEventListener('submit',async function(event){
+  event.preventDefault();if(!loginForm.reportValidity())return;
+  const submit=document.getElementById('client-login-submit');submit.disabled=true;submit.textContent='Проверяем...';
+  loginMessage.className='ur-message';loginMessage.textContent='Проверяем данные входа...';
+  try{
+   const form=Object.fromEntries(new FormData(loginForm).entries());
+   const response=await fetch('/api/client-login',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(form)});
+   const data=await response.json();if(!response.ok||!data.success)throw new Error(data.message||'Не удалось войти');
+   if(data.pending){loginMessage.className='ur-message ur-success';loginMessage.textContent='Аккаунт ожидает подтверждения администратора. После подтверждения войди снова.';return;}
+   window.location.replace('/client-dashboard.html');
+  }catch(error){loginMessage.className='ur-message ur-error';loginMessage.textContent=error.message;}
+  finally{submit.disabled=false;submit.textContent='Войти';}
+ });
+
  modal.addEventListener('click',function(event){
   if(event.target === modal) closeRegistration();
  });
@@ -416,6 +441,7 @@ footer{padding:35px 6%;border-top:1px solid #1b3152;color:#91a5c1;font-size:12px
     body:JSON.stringify({
      name:clientData.name,
      phone:clientData.phone,
+     password:clientData.password,
      email:clientData.email,
      source:clientData.source,
      plan:selected.value,

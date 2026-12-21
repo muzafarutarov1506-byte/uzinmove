@@ -1,5 +1,5 @@
 
-import { randomBytes, createHash } from "node:crypto";
+import { randomBytes, createHash, scryptSync } from "node:crypto";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -13,11 +13,24 @@ export default async function handler(req, res) {
     const {
       name,
       phone,
+      password,
       email,
       source,
       plan,
       promo
     } = req.body || {};
+
+    const normalizedPhone = typeof phone === "string" ? phone.replace(/[^0-9]/g, "") : "";
+    if (normalizedPhone.length < 7 || normalizedPhone.length > 15 ||
+        typeof password !== "string" || password.length < 8 || password.length > 128) {
+      return res.status(400).json({
+        success: false,
+        message: "Укажите корректный номер телефона и пароль не короче 8 символов"
+      });
+    }
+
+    const passwordSalt = randomBytes(16).toString("hex");
+    const passwordHash = "scrypt$" + passwordSalt + "$" + scryptSync(password, passwordSalt, 64).toString("hex");
 
     // Проверяем обязательные поля
     if (
@@ -115,7 +128,8 @@ export default async function handler(req, res) {
         },
         body: JSON.stringify({
           full_name: name.trim(),
-          phone: phone.trim(),
+          phone: `+${normalizedPhone}`,
+          password_hash: passwordHash,
 
           email:
             typeof email === "string" && email.trim()

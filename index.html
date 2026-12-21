@@ -298,6 +298,20 @@ footer{padding:35px 6%;border-top:1px solid #1b3152;color:#91a5c1;font-size:12px
   showStepTwo();
  });
 
+ let approvalPoller = null;
+ async function checkClientApproval(){
+  try{
+   const response=await fetch('/api/client-session',{credentials:'same-origin',cache:'no-store'});
+   if(!response.ok)return false;
+   const data=await response.json();
+   if(data.authorized){if(approvalPoller)clearInterval(approvalPoller);window.location.replace('/client-dashboard.html');return true;}
+   return data.status==='pending'?'pending':false;
+  }catch(error){return false;}
+ }
+ function startApprovalPolling(){if(approvalPoller)clearInterval(approvalPoller);checkClientApproval();approvalPoller=setInterval(checkClientApproval,5000);}
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)checkClientApproval();});
+ checkClientApproval().then(function(status){if(status==='pending')startApprovalPolling();});
+
  function promoValid(){
   return promo.value.trim().toUpperCase() === 'PASHA';
  }
@@ -454,9 +468,9 @@ footer{padding:35px 6%;border-top:1px solid #1b3152;color:#91a5c1;font-size:12px
     (promoValid()
      ? 'Промокод PASHA: скидка 10%<br>'
      : '') +
-    '<br>Статус регистрации: ожидает подтверждения.' +
+    '<br>Статус: ожидает привязки Telegram и подтверждения администратором.' +
     '<br><br><strong>Следующий шаг:</strong><br>' +
-    'Привяжите Telegram к своему аккаунту UZINmove.' +
+    'Привяжите Telegram. После проверки администратором сайт автоматически откроет ваш личный кабинет.' +
     '<a class="ur-telegram" href="' +
     escapeText(data.telegramLink) +
     '" target="_blank" rel="noopener noreferrer">' +
@@ -464,8 +478,9 @@ footer{padding:35px 6%;border-top:1px solid #1b3152;color:#91a5c1;font-size:12px
     '</a>' +
     '</div>';
 
-   finishButton.textContent = 'Готово';
+   finishButton.textContent = 'Ожидаем подтверждения';
    backButton.style.display = 'none';
+   startApprovalPolling();
 
   }catch(error){
 

@@ -93,6 +93,10 @@ export default async function handler(req, res) {
       .update(token)
       .digest("hex");
 
+    const clientSessionToken = randomBytes(32).toString("base64url");
+    const clientSessionHash = createHash("sha256").update(clientSessionToken).digest("hex");
+    const clientSessionExpiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
+
     // Срок действия ссылки — 30 минут
     const tokenExpiresAt = new Date(
       Date.now() + 30 * 60 * 1000
@@ -126,7 +130,9 @@ export default async function handler(req, res) {
           final_price: finalPrice,
           registration_status: "pending",
           telegram_link_token_hash: tokenHash,
-          telegram_link_expires_at: tokenExpiresAt
+          telegram_link_expires_at: tokenExpiresAt,
+          client_session_token_hash: clientSessionHash,
+          client_session_expires_at: clientSessionExpiresAt
         })
       }
     );
@@ -158,6 +164,7 @@ export default async function handler(req, res) {
     }
 
     const clientId = saved[0].id;
+    res.setHeader("Set-Cookie", `uzinmove_client_session=${clientSessionToken}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=2592000`);
 
     // Создаём персональную ссылку Telegram
     const botUsername = "UZINmovePaymentsBot";
@@ -170,7 +177,8 @@ export default async function handler(req, res) {
       message: "Регистрация успешно сохранена",
       clientId,
       price: finalPrice,
-      telegramLink
+      telegramLink,
+      nextStep: "telegram_link_and_admin_approval"
     });
 
   } catch (error) {

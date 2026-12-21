@@ -38,7 +38,7 @@ export default async function handler(req, res) {
         body: JSON.stringify({
           url: "https://uzinmove.vercel.app/api/telegram-webhook",
           secret_token: secret,
-          allowed_updates: ["message"]
+          allowed_updates: ["message", "callback_query"]
         })
       }
     );

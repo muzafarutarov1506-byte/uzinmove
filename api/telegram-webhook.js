@@ -115,7 +115,7 @@ export default async function handler(req, res) {
       await telegramRequest("editMessageText", {
         chat_id: callbackChatId,
         message_id: callback.message.message_id,
-        text: decisionText + "\\n\\nКлиент: " + approvedClient.full_name + "\\nClient ID: " + approvedClient.id,
+        text: decisionText + "\n\nКлиент: " + approvedClient.full_name + "\nClient ID: " + approvedClient.id,
         reply_markup: { inline_keyboard: [] }
       });
 
@@ -259,11 +259,11 @@ export default async function handler(req, res) {
       await telegramRequest("sendMessage", {
         chat_id: ADMIN_ID,
         text:
-          "📝 <b>Новая заявка на регистрацию UZINmove</b>\\n\\n" +
-          "Клиент: " + String(client.full_name || "").replace(/[&<>"]/g, "") + "\\n" +
-          "Client ID: " + client.id + "\\n" +
-          "Telegram ID: " + telegramId + "\\n" +
-          "Username: " + username + "\\n\\nВыберите действие:",
+          "📝 <b>Новая заявка на регистрацию UZINmove</b>\n\n" +
+          "Клиент: " + String(client.full_name || "").replace(/[&<>"]/g, "") + "\n" +
+          "Client ID: " + client.id + "\n" +
+          "Telegram ID: " + telegramId + "\n" +
+          "Username: " + username + "\n\nВыберите действие:",
         parse_mode: "HTML",
         reply_markup: {
           inline_keyboard: [[

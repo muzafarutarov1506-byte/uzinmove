@@ -80,7 +80,8 @@ const $=id=>document.getElementById(id);
 const nav=document.querySelectorAll('#nav button');
 const names={dashboard:'Dashboard',clients:'Клиенты',payments:'Финансы',pricing:'Тарифы и цены',specialists:'Специалисты',analytics:'Аналитика',activity:'Журнал действий',settings:'Настройки',support:'Техническая поддержка'};
 let clients=[];
-let totalClients=0;\nlet supportRequests=[];
+let totalClients=0;
+let supportRequests=[];
 const plans={lohmach:'Лохмач',gonzalyata:'Гонзалята',prosharennye:'Прошаренные'};
 const statuses={pending:'Ожидает',active:'Активен',approved:'Подтверждён',paid:'Оплачен',cancelled:'Отменён',rejected:'Отклонён'};
 function showView(view){document.querySelectorAll('.section-view').forEach(x=>x.classList.toggle('active',x.id==='view-'+view));nav.forEach(x=>x.classList.toggle('active',x.dataset.view===view));$('crumb').textContent=names[view]||'Dashboard';window.scrollTo({top:0,behavior:'smooth'});}

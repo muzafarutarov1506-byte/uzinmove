@@ -109,7 +109,7 @@ if(avatarInput)avatarInput.addEventListener('change',async()=>{
  const oldLabel=uploadLabel.textContent;uploadLabel.textContent='Загружаем...';message.textContent='';
  try{
   const base64=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=()=>reject(new Error('Не удалось прочитать файл'));reader.readAsDataURL(file);});
-  const response=await fetch('/api/client-avatar',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:base64,mimeType:file.type})});
+  const response=await fetch('/api/client-account',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'avatar',image:base64,mimeType:file.type})});
   const result=await response.json();if(!response.ok||!result.success)throw new Error(result.message||'Не удалось загрузить аватарку');
   document.querySelectorAll('.avatar').forEach(el=>{el.innerHTML='<img class="avatar-photo" src="'+result.avatarUrl+'" alt="Аватар">';});
   const preview=document.getElementById('profileAvatarPreview');const fallback=document.getElementById('profileAvatarFallback');preview.src=result.avatarUrl;preview.style.display='block';fallback.style.display='none';

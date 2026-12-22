@@ -236,7 +236,7 @@ if(profileDetailsForm)profileDetailsForm.addEventListener('submit',async event=>
 });
 const sendPhoneCode=document.getElementById('sendPhoneCode');
 if(sendPhoneCode)sendPhoneCode.addEventListener('click',async()=>{
- const message=document.getElementById('phoneChangeMessage');const phone=document.getElementById('profileNewPhone').value.trim();
+ const message=document.getElementById('phoneChangeMessage');const phone=document.getElementById('profileNewPhone').value.trim();document.getElementById('phoneCodeGroup').style.display='block';
  sendPhoneCode.disabled=true;sendPhoneCode.textContent='Отправляем...';message.textContent='';
  try{const result=await accountPost({action:'send_phone_code',phone});document.getElementById('phoneCodeGroup').style.display='block';message.textContent=result.message;}
  catch(error){message.textContent=error.message;}

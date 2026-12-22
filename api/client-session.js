@@ -28,7 +28,7 @@ export default async function handler(req, res) {
 
     const tokenHash = createHash("sha256").update(token).digest("hex");
     const query = new URLSearchParams({
-      select: "id,full_name,email,phone,plan_code,registration_status,telegram_id,password_hash,avatar_url",
+      select: "id,full_name,first_name,last_name,email,phone,plan_code,registration_status,telegram_id,password_hash,avatar_url,birth_date,gender,location,referral_code",
       client_session_token_hash: `eq.${tokenHash}`,
       client_session_expires_at: `gt.${new Date().toISOString()}`,
       limit: "1"
@@ -58,10 +58,18 @@ export default async function handler(req, res) {
       });
     }
 
+    const referralQuery = new URLSearchParams({ select: "id", referred_by: `eq.${client.id}` });
+    const referralResponse = await fetch(`${supabaseUrl.replace(/\/+$/, "")}/rest/v1/clients?${referralQuery}`, {
+      headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}` }
+    });
+    let referralCount = 0;
+    if (referralResponse.ok) referralCount = (await referralResponse.json()).length;
+    else console.error("Referral count lookup failed:", referralResponse.status);
+
     return res.status(200).json({
       success: true,
       authorized: true,
-      client: (() => { const { password_hash, ...safeClient } = client; return { ...safeClient, hasPassword: Boolean(password_hash) }; })()
+      client: (() => { const { password_hash, ...safeClient } = client; return { ...safeClient, hasPassword: Boolean(password_hash), referralCount }; })()
     });
   } catch (error) {
     console.error("Client session error:", error);

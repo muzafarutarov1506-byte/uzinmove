@@ -17,7 +17,8 @@ export default async function handler(req, res) {
       email,
       source,
       plan,
-      promo
+      promo,
+      referralCode
     } = req.body || {};
 
     const normalizedPhone = typeof phone === "string" ? phone.replace(/[^0-9]/g, "") : "";
@@ -99,6 +100,25 @@ export default async function handler(req, res) {
       });
     }
 
+    let referredBy = null;
+    if (typeof referralCode === "string" && referralCode.trim()) {
+      const referralQuery = new URLSearchParams({
+        select: "id",
+        referral_code: `eq.${referralCode.trim().toUpperCase()}`,
+        registration_status: "eq.active",
+        limit: "1"
+      });
+      const referralResponse = await fetch(`${normalizedUrl}/rest/v1/clients?${referralQuery}`, {
+        headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}` }
+      });
+      if (!referralResponse.ok) return res.status(500).json({ success: false, message: "Не удалось проверить реферальный код." });
+      const referrer = (await referralResponse.json())[0];
+      if (!referrer) return res.status(400).json({ success: false, message: "Реферальный код не найден или владелец аккаунта не активирован." });
+      referredBy = referrer.id;
+    }
+
+    const clientReferralCode = "UZ" + randomBytes(4).toString("hex").toUpperCase();
+
     // Создаём одноразовый Telegram-токен
     const token = randomBytes(32).toString("base64url");
 
@@ -128,6 +148,10 @@ export default async function handler(req, res) {
         },
         body: JSON.stringify({
           full_name: name.trim(),
+          first_name: name.trim().split(/\s+/)[0],
+          last_name: name.trim().split(/\s+/).slice(1).join(" ") || null,
+          referral_code: clientReferralCode,
+          referred_by: referredBy,
           phone: `+${normalizedPhone}`,
           password_hash: passwordHash,
 
@@ -191,6 +215,7 @@ export default async function handler(req, res) {
       message: "Регистрация успешно сохранена",
       clientId,
       price: finalPrice,
+      referralCode: clientReferralCode,
       telegramLink,
       nextStep: "telegram_link_and_admin_approval"
     });

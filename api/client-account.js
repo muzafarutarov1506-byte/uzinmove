@@ -23,7 +23,7 @@ export default async function handler(req, res) {
     }
 
     const action = req.body && req.body.action;
-    if (action !== "logout" && action !== "delete") {
+    if (action !== "logout" && action !== "delete" && action !== "avatar") {
       return res.status(400).json({ success: false, message: "Неизвестное действие" });
     }
 
@@ -70,6 +70,44 @@ export default async function handler(req, res) {
     if (!client) {
       res.setHeader("Set-Cookie", "uzinmove_client_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0");
       return res.status(401).json({ success: false, message: "Сессия истекла. Войди снова." });
+    }
+
+    if (action === "avatar") {
+      const { image, mimeType } = req.body || {};
+      const allowed = {
+        "image/jpeg": { ext: "jpg", signature: b => b[0] === 255 && b[1] === 216 && b[2] === 255 },
+        "image/png": { ext: "png", signature: b => b.subarray(0, 8).equals(Buffer.from([137,80,78,71,13,10,26,10])) },
+        "image/webp": { ext: "webp", signature: b => b.toString("ascii", 0, 4) === "RIFF" && b.toString("ascii", 8, 12) === "WEBP" }
+      };
+      if (typeof image !== "string" || !allowed[mimeType] || image.length > 2900000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(image)) {
+        return res.status(400).json({ success: false, message: "Выбери JPG, PNG или WEBP размером до 2 МБ" });
+      }
+      const buffer = Buffer.from(image, "base64");
+      if (!buffer.length || buffer.length > 2 * 1024 * 1024 || !allowed[mimeType].signature(buffer)) {
+        return res.status(400).json({ success: false, message: "Файл не прошёл проверку. Попробуй другое изображение." });
+      }
+      const { randomUUID } = await import("node:crypto");
+      const path = `${client.id}/${randomUUID()}.${allowed[mimeType].ext}`;
+      const upload = await fetch(`${baseUrl}/storage/v1/object/client-avatars/${path}`, {
+        method: "POST",
+        headers: { ...headers, "Content-Type": mimeType, "x-upsert": "false", "Cache-Control": "3600" },
+        body: buffer
+      });
+      if (!upload.ok) {
+        console.error("Avatar storage upload failed:", upload.status, await upload.text());
+        return res.status(502).json({ success: false, message: "Не удалось сохранить изображение. Попробуй ещё раз." });
+      }
+      const avatarUrl = `${baseUrl}/storage/v1/object/public/client-avatars/${path}`;
+      const update = await fetch(`${baseUrl}/rest/v1/clients?id=eq.${encodeURIComponent(client.id)}`, {
+        method: "PATCH",
+        headers: { ...headers, Prefer: "return=minimal" },
+        body: JSON.stringify({ avatar_url: avatarUrl })
+      });
+      if (!update.ok) {
+        console.error("Avatar profile update failed:", update.status, await update.text());
+        return res.status(500).json({ success: false, message: "Изображение загружено, но профиль не обновился. Обратись в поддержку." });
+      }
+      return res.status(200).json({ success: true, avatarUrl });
     }
 
     const clientFilter = new URLSearchParams({ id: `eq.${client.id}` });

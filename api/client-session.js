@@ -58,7 +58,7 @@ export default async function handler(req, res) {
       });
     }
 
-    const referralQuery = new URLSearchParams({ select: "id", referred_by: `eq.${client.id}` });
+    const referralQuery = new URLSearchParams({ select: "id", referred_by: `eq.${client.id}`, registration_status: "eq.active" });
     const referralResponse = await fetch(`${supabaseUrl.replace(/\/+$/, "")}/rest/v1/clients?${referralQuery}`, {
       headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}` }
     });

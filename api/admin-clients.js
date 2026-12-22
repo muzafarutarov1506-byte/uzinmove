@@ -216,6 +216,20 @@ export default async function handler(req, res) {
       ? Number(totalMatch[1])
       : clients.length;
 
+    const supportQuery = new URLSearchParams({
+      select: "id,client_id,subject,message,status,created_at",
+      order: "created_at.desc",
+      limit: "100"
+    });
+    const supportResponse = await fetch(`${baseUrl}/rest/v1/client_support_requests?${supportQuery}`, {
+      headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}` }
+    });
+    if (!supportResponse.ok) {
+      console.error("Support requests query failed:", supportResponse.status, await supportResponse.text());
+      return res.status(500).json({ success: false, message: "Не удалось загрузить обращения поддержки" });
+    }
+    const supportRequests = await supportResponse.json();
+
     return res.status(200).json({
       success: true,
       admin: {
@@ -223,7 +237,8 @@ export default async function handler(req, res) {
         role: admin.role
       },
       totalClients,
-      clients
+      clients,
+      supportRequests
     });
 
   } catch (error) {

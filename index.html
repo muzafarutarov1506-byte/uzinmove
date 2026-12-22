@@ -445,7 +445,8 @@ footer{padding:35px 6%;border-top:1px solid #1b3152;color:#91a5c1;font-size:12px
      email:clientData.email,
      source:clientData.source,
      plan:selected.value,
-     promo:promo.value.trim()
+     promo:promo.value.trim(),
+     referralCode:new URLSearchParams(window.location.search).get('ref')||''
     })
    });
 

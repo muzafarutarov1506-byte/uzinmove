@@ -212,7 +212,7 @@ let robotFilter="all",activeRobot=null;
 async function loadWorkoutHistory(){
  const target=document.getElementById("workoutHistory");if(!target)return;
  try{
-  const response=await fetch("/api/client-workouts",{credentials:"same-origin",cache:"no-store"});
+  const response=await fetch("/api/client-account",{credentials:"same-origin",cache:"no-store"});
   const result=await response.json();
   if(!response.ok||!result.success)throw new Error(result.message||"Не удалось загрузить историю");
   const workouts=Array.isArray(result.workouts)?result.workouts:[];
@@ -238,14 +238,14 @@ async function startOrFinishRobotWorkout(){
  button.disabled=true;
  try{
   if(!activeWorkoutSessionId){
-   const response=await fetch("/api/client-workouts",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"start",coachCode:activeRobot[0],coachName:activeRobot[1],focus:activeRobot[2],exercises:activeRobot[7]})});
+   const response=await fetch("/api/client-account",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"workout_start",coachCode:activeRobot[0],coachName:activeRobot[1],focus:activeRobot[2],exercises:activeRobot[7]})});
    const result=await response.json();
    if(!response.ok||!result.success)throw new Error(result.message||"Не удалось начать тренировку");
    activeWorkoutSessionId=result.workout.id;
    button.textContent="Завершить тренировку";
    toast("Тренировка началась. Выполни упражнения и нажми «Завершить тренировку».");
   }else{
-   const response=await fetch("/api/client-workouts",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"complete",sessionId:activeWorkoutSessionId})});
+   const response=await fetch("/api/client-account",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"workout_complete",sessionId:activeWorkoutSessionId})});
    const result=await response.json();
    if(!response.ok||!result.success)throw new Error(result.message||"Не удалось сохранить тренировку");
    const minutes=Math.max(1,Math.round((result.workout.duration_seconds||0)/60));

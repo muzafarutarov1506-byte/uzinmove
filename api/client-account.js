@@ -8,15 +8,15 @@ function json(res, status, body) {
 export default async function handler(req, res) {
   res.setHeader("Content-Type", "application/json");
   res.setHeader("Cache-Control", "no-store");
-  if (req.method !== "POST") {
-    res.setHeader("Allow", "POST");
+  if (!["GET", "POST"].includes(req.method)) {
+    res.setHeader("Allow", "GET, POST");
     return json(res, 405, { success: false, message: "Method not allowed" });
   }
 
   try {
     const origin = req.headers.origin;
     const host = req.headers.host;
-    if (origin && host) {
+    if (req.method === "POST" && origin && host) {
       let originHost;
       try { originHost = new URL(origin).host; }
       catch { return json(res, 403, { success: false, message: "Недопустимый источник запроса" }); }
@@ -24,8 +24,8 @@ export default async function handler(req, res) {
     }
 
     const action = req.body?.action;
-    const allowedActions = ["logout", "delete", "avatar", "update_profile", "send_phone_code", "change_phone", "support"];
-    if (!allowedActions.includes(action)) return json(res, 400, { success: false, message: "Неизвестное действие" });
+    const allowedActions = ["logout", "delete", "avatar", "update_profile", "send_phone_code", "change_phone", "support", "workout_start", "workout_complete"];
+    if (req.method === "POST" && !allowedActions.includes(action)) return json(res, 400, { success: false, message: "Неизвестное действие" });
 
     const supabaseUrl = process.env.SUPABASE_URL;
     const supabaseKey = process.env.SUPABASE_SECRET_KEY;
@@ -63,6 +63,70 @@ export default async function handler(req, res) {
     }
     if (client.registration_status !== "active") {
       return json(res, 403, { success: false, message: "Профиль станет доступен после подтверждения регистрации." });
+    }
+
+    if (req.method === "GET") {
+      const historyQuery = new URLSearchParams({
+        select: "id,coach_code,coach_name,focus,exercises,status,started_at,completed_at,duration_seconds",
+        client_id: `eq.${client.id}`,
+        status: "eq.completed",
+        order: "completed_at.desc",
+        limit: "100"
+      });
+      const historyResponse = await fetch(`${baseUrl}/rest/v1/client_workout_sessions?${historyQuery}`, { headers });
+      if (!historyResponse.ok) {
+        console.error("Workout history lookup failed:", historyResponse.status, await historyResponse.text());
+        return json(res, 500, { success: false, message: "Не удалось загрузить историю тренировок." });
+      }
+      const workouts = await historyResponse.json();
+      return json(res, 200, { success: true, workouts, totalCompleted: workouts.length });
+    }
+
+    if (action === "workout_start") {
+      const { coachCode, coachName, focus, exercises } = req.body || {};
+      if (typeof coachCode !== "string" || !/^[a-z0-9_-]{2,40}$/i.test(coachCode) ||
+          typeof coachName !== "string" || !coachName.trim() || coachName.length > 100 ||
+          typeof focus !== "string" || !focus.trim() || focus.length > 120 ||
+          !Array.isArray(exercises) || exercises.length < 1 || exercises.length > 20) {
+        return json(res, 400, { success: false, message: "Некорректные данные тренировки." });
+      }
+      const safeExercises = exercises.map((exercise, index) => {
+        if (!Array.isArray(exercise) || typeof exercise[0] !== "string" || typeof exercise[2] !== "string") return null;
+        return { order: index + 1, name: exercise[0].slice(0, 100), prescription: exercise[2].slice(0, 80), instruction: typeof exercise[3] === "string" ? exercise[3].slice(0, 300) : "" };
+      });
+      if (safeExercises.some(x => !x)) return json(res, 400, { success: false, message: "Некорректный список упражнений." });
+      const startResponse = await fetch(`${baseUrl}/rest/v1/client_workout_sessions`, {
+        method: "POST",
+        headers: { ...headers, Prefer: "return=representation" },
+        body: JSON.stringify({ client_id: client.id, coach_code: coachCode, coach_name: coachName.trim(), focus: focus.trim(), exercises: safeExercises })
+      });
+      if (!startResponse.ok) {
+        console.error("Workout start failed:", startResponse.status, await startResponse.text());
+        return json(res, 500, { success: false, message: "Не удалось начать тренировку." });
+      }
+      return json(res, 201, { success: true, workout: (await startResponse.json())[0] });
+    }
+
+    if (action === "workout_complete") {
+      const sessionId = req.body?.sessionId;
+      if (typeof sessionId !== "string" || !/^[0-9a-f-]{36}$/i.test(sessionId)) return json(res, 400, { success: false, message: "Не найдена тренировка." });
+      const sessionQuery = new URLSearchParams({ select: "id,started_at", id: `eq.${sessionId}`, client_id: `eq.${client.id}`, status: "eq.started", limit: "1" });
+      const sessionResponse = await fetch(`${baseUrl}/rest/v1/client_workout_sessions?${sessionQuery}`, { headers });
+      if (!sessionResponse.ok) return json(res, 500, { success: false, message: "Не удалось проверить тренировку." });
+      const session = (await sessionResponse.json())[0];
+      if (!session) return json(res, 404, { success: false, message: "Активная тренировка не найдена." });
+      const seconds = Math.max(0, Math.min(86400, Math.floor((Date.now() - new Date(session.started_at).getTime()) / 1000)));
+      const updateQuery = new URLSearchParams({ id: `eq.${session.id}`, client_id: `eq.${client.id}`, status: "eq.started" });
+      const update = await fetch(`${baseUrl}/rest/v1/client_workout_sessions?${updateQuery}`, {
+        method: "PATCH",
+        headers: { ...headers, Prefer: "return=representation" },
+        body: JSON.stringify({ status: "completed", completed_at: new Date().toISOString(), duration_seconds: seconds })
+      });
+      if (!update.ok) {
+        console.error("Workout completion failed:", update.status, await update.text());
+        return json(res, 500, { success: false, message: "Не удалось сохранить результат тренировки." });
+      }
+      return json(res, 200, { success: true, workout: (await update.json())[0] });
     }
 
     if (action === "avatar") {

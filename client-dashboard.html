@@ -61,9 +61,9 @@
 <div class="banner"><div><strong>Твоя цель на этой неделе — уже близко</strong><p>Ты выполнил 3 из 5 запланированных тренировок. Продолжай в том же ритме!</p></div><span class="pill">● ХОРОШИЙ ТЕМП</span></div>
 <section class="page active" id="overview">
 <div class="grid">
-<div class="card stat"><div class="stathead">Тренировки <span class="staticon">⚡</span></div><div class="statnum">12</div><div class="statfoot"><span class="positive">+3</span> за последние 30 дней</div></div>
+<div class="card stat"><div class="stathead">Тренировки всего <span class="staticon">⚡</span></div><div class="statnum">12</div><div class="statfoot"><span class="positive">+3</span> за последние 30 дней</div></div>
 <div class="card stat"><div class="stathead">Активность <span class="staticon">◷</span></div><div class="statnum">8.5 <small style="font-size:13px">ч</small></div><div class="statfoot">За текущий месяц</div></div>
-<div class="card stat"><div class="stathead">Прогресс цели <span class="staticon">◎</span></div><div class="statnum">68%</div><div class="statfoot">Цель: улучшить выносливость</div></div>
+<div class="card stat"><div class="stathead">За 7 дней <span class="staticon">◎</span></div><div class="statnum">68%</div><div class="statfoot">Цель: улучшить выносливость</div></div>
 <div class="card stat"><div class="stathead">Серия занятий <span class="staticon">✦</span></div><div class="statnum">4 <small style="font-size:13px">дня</small></div><div class="statfoot">Отличная регулярность</div></div>
 <div class="card workout"><div class="sectionhead"><h2>Тренировка на сегодня</h2><span class="muted">21 декабря · Пн</span></div><div class="workhero"><div class="workpic">🏃</div><div><h3>Сила и мобильность</h3><p>Тренировка по твоей персональной программе</p><div class="chips"><span class="chip">35 минут</span><span class="chip">Средняя нагрузка</span><span class="chip">6 упражнений</span></div><button class="primary" id="startWorkout">Начать тренировку →</button></div></div></div>
 <div class="card coach"><div class="sectionhead"><h2>Твой специалист</h2><span class="muted">На связи</span></div><div class="coachrow"><div class="coachpic">👨🏻‍⚕️</div><div><b>Дмитрий Волков</b><small>Тренер · Реабилитолог</small></div></div><div class="coachnote">«Александр, хорошая динамика! На этой неделе добавим немного работы над мобильностью. Не забывай про восстановление.»</div><button class="outline" style="margin-top:13px" id="messageCoach">Написать специалисту</button></div>
@@ -216,6 +216,23 @@ async function loadWorkoutHistory(){
   const result=await response.json();
   if(!response.ok||!result.success)throw new Error(result.message||"Не удалось загрузить историю");
   const workouts=Array.isArray(result.workouts)?result.workouts:[];
+  const now=new Date();const weekAgo=new Date(now.getTime()-7*86400000);const weekly=workouts.filter(w=>w.completed_at&&new Date(w.completed_at)>=weekAgo);
+  const totalSeconds=workouts.reduce((sum,w)=>sum+Number(w.duration_seconds||0),0);
+  const dateKey=d=>{const x=new Date(d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");};
+  const days=new Set(workouts.filter(w=>w.completed_at).map(w=>dateKey(w.completed_at)));
+  let streak=0;const cursor=new Date();cursor.setHours(0,0,0,0);
+  if(!days.has(dateKey(cursor)))cursor.setDate(cursor.getDate()-1);
+  while(days.has(dateKey(cursor))&&streak<365){streak++;cursor.setDate(cursor.getDate()-1);}
+  const statNumbers=document.querySelectorAll("#overview .statnum");
+  if(statNumbers[0])statNumbers[0].textContent=String(workouts.length);
+  if(statNumbers[1])statNumbers[1].textContent=(totalSeconds/3600).toFixed(1)+" ч";
+  if(statNumbers[2])statNumbers[2].textContent=String(weekly.length);
+  if(statNumbers[3])statNumbers[3].textContent=String(streak)+" дн.";
+  const statFoots=document.querySelectorAll("#overview .statfoot");
+  if(statFoots[0])statFoots[0].textContent="Сохранённые завершённые занятия";
+  if(statFoots[1])statFoots[1].textContent="Суммарное время тренировок";
+  if(statFoots[2])statFoots[2].textContent="Завершено за последние 7 дней";
+  if(statFoots[3])statFoots[3].textContent="Последовательные дни с занятиями";
   target.replaceChildren();
   if(!workouts.length){target.className="activityitem";target.innerHTML='<div class="activityico">🏁</div><div><b>Пока нет завершённых тренировок</b><small>Начни первую тренировку с ИИ-тренером.</small></div>';return;}
   target.className="";target.style.display="grid";target.style.gap="8px";

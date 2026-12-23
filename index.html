@@ -15,7 +15,7 @@
 .site-header{height:78px;position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 5.5%;background:#050b19eF;border-bottom:1px solid #1b3152;backdrop-filter:blur(18px)}
 .logo{display:flex;align-items:center;gap:10px;font-size:25px;font-weight:800;letter-spacing:-1.3px;white-space:nowrap}.logo-mark{width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#061021;font-size:21px;font-weight:900}.logo span{color:var(--cyan)}
 .nav-links{display:flex;gap:27px;align-items:center}.nav-links a{font-size:13px;color:#d2dced;font-weight:700;transition:.2s}.nav-links a:hover{color:var(--cyan)}
-.header-actions{display:flex;align-items:center;gap:12px}.lang{font-size:13px;color:#cbd7e8}.login{padding:10px 19px;border:1px solid #45638d;border-radius:28px;font-size:13px;font-weight:700}.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 22px;border-radius:30px;background:linear-gradient(100deg,#13c8ed,#477bff 58%,#a855f7);color:white;font-weight:800;font-size:14px;box-shadow:0 8px 30px #1689ff35;transition:transform .2s,filter .2s}.button:hover{transform:translateY(-2px);filter:brightness(1.1)}.button.outline{background:#09152a99;border:1px solid #8aa7ce;box-shadow:none}
+.header-actions{display:flex;align-items:center;gap:12px}.language-select{background:#0b1730;color:#dcecff;border:1px solid #45638d;border-radius:22px;padding:9px 11px;font:700 12px Manrope,Arial,sans-serif;max-width:118px}.language-select option{background:#0b1730;color:#fff}@media(max-width:760px){.site-header{height:auto;min-height:70px;padding:10px 4%;gap:8px;flex-wrap:wrap}.nav-links{display:none}.header-actions{gap:7px}.header-actions .button{padding:10px 12px;font-size:11px}.login{padding:9px 12px;font-size:12px}.language-select{max-width:92px;padding:8px 5px;font-size:11px}.logo{font-size:21px}}.login{padding:10px 19px;border:1px solid #45638d;border-radius:28px;font-size:13px;font-weight:700}.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 22px;border-radius:30px;background:linear-gradient(100deg,#13c8ed,#477bff 58%,#a855f7);color:white;font-weight:800;font-size:14px;box-shadow:0 8px 30px #1689ff35;transition:transform .2s,filter .2s}.button:hover{transform:translateY(-2px);filter:brightness(1.1)}.button.outline{background:#09152a99;border:1px solid #8aa7ce;box-shadow:none}
 .hero{position:relative;min-height:610px;display:flex;align-items:center;padding:90px 6% 100px;overflow:hidden;background:linear-gradient(90deg,#050b19 0%,#071329ed 35%,#0713294d 72%,#050b1980),url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2200&q=85') center/cover}
 .hero:after{content:"";position:absolute;inset:auto -5% -170px;height:260px;background:radial-gradient(ellipse,#167bff55,transparent 68%);pointer-events:none}.hero-content{max-width:700px;position:relative;z-index:2}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:11px;letter-spacing:2.3px;font-weight:800;text-transform:uppercase}.eyebrow:before{content:"";width:25px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--violet))}
 .hero h1{font-size:clamp(48px,7vw,88px);line-height:1.02;letter-spacing:-4px;margin:22px 0 18px;font-weight:800}.gradient-text{background:linear-gradient(95deg,#27e3dc,#559cff 55%,#ba72ff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{font-size:18px;line-height:1.7;color:#d0dced;max-width:560px}.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.hero-note{display:flex;gap:22px;flex-wrap:wrap;margin-top:42px;color:#c3d0e3;font-size:12px}.hero-note span{display:flex;align-items:center;gap:8px}.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green)}
@@ -51,7 +51,7 @@ footer{padding:35px 6%;border-top:1px solid #1b3152;color:#91a5c1;font-size:12px
  <nav class="nav-links">
   <a href="#directions">Направления</a><a href="#platform">Платформа</a><a href="#specialists">Специалисты</a><a href="#progress">Прогресс</a><a href="#pricing">Тарифы</a>
  </nav>
- <div class="header-actions"><span class="lang">◎ RU</span><a class="login" href="#client-login" id="open-client-login">Войти</a><a class="button" href="#start">Начать</a></div>
+ <div class="header-actions"><select id="site-language" class="language-select" aria-label="Выбрать язык"><option value="ru">Русский</option><option value="en">English</option><option value="uz">O‘zbekcha</option></select><a class="login" href="#client-login" id="open-client-login">Войти</a><a class="button" href="#register" id="header-register">Зарегистрироваться</a></div>
 </header>
 <main>
 <section class="hero">
@@ -101,7 +101,7 @@ footer{padding:35px 6%;border-top:1px solid #1b3152;color:#91a5c1;font-size:12px
 <section class="cta" id="start"><div class="eyebrow">Начни свой путь с UZINmove</div><h2>Двигайся лучше.<br><span class="gradient-text">Живи сильнее.</span></h2><p>Создай анкету и присоединяйся к платформе, которая объединяет фитнес, восстановление и профессиональную поддержку.</p><a class="button" href="#register" id="start-registration">Начать регистрацию →</a></section>
 </main>
 <footer><div class="footer-inner"><div><div class="logo"><span class="logo-mark">U</span> UZIN<span>move</span></div><div>Тренируйся. Восстанавливайся. Развивайся.</div></div><div class="footer-links"><a href="#directions">Направления</a><a href="#platform">Платформа</a><a href="#specialists">Специалисты</a><a href="#pricing">Тарифы</a></div><div>© 2026 UZINmove. Все права защищены.</div></div></footer>
-<div id="client-login" role="dialog" aria-modal="true" aria-labelledby="client-login-title" style="display:none;position:fixed;inset:0;z-index:100000;background:rgba(2,7,18,.88);overflow-y:auto;padding:16px"><div class="ur-box" style="max-width:460px;margin:40px auto;background:#fff;color:#172033;border-radius:20px;padding:25px;box-shadow:0 15px 60px #0008"><button type="button" class="ur-close" id="client-login-close" aria-label="Закрыть">×</button><h2 id="client-login-title">Вход в UZINmove</h2><p>Введи номер телефона и пароль, созданный при регистрации.</p><form id="client-login-form"><label>Номер телефона</label><input name="phone" type="tel" required placeholder="+998" autocomplete="tel"><label>Пароль</label><input name="password" type="password" required minlength="8" autocomplete="current-password" placeholder="Твой пароль"><button class="ur-button" type="submit" id="client-login-submit">Войти</button><div id="client-login-message" class="ur-message" role="status"></div></form></div></div>
+<div id="client-login" role="dialog" aria-modal="true" aria-labelledby="client-login-title" style="display:none;position:fixed;inset:0;z-index:100000;background:rgba(2,7,18,.88);overflow-y:auto;padding:16px"><div class="ur-box" style="max-width:460px;margin:40px auto;background:#fff;color:#172033;border-radius:20px;padding:25px;box-shadow:0 15px 60px #0008"><button type="button" class="ur-close" id="client-login-close" aria-label="Закрыть">×</button><h2 id="client-login-title">Вход в UZINmove</h2><p>Введи номер телефона и пароль, созданный при регистрации.</p><form id="client-login-form"><label>Номер телефона</label><input name="phone" type="tel" required placeholder="+998" autocomplete="username"><label>Пароль</label><input name="password" type="password" required minlength="8" autocomplete="current-password" placeholder="Твой пароль"><button class="ur-button" type="submit" id="client-login-submit">Войти</button><div id="client-login-message" class="ur-message" role="status"></div></form></div></div>
 <div id="uzin-registration" role="dialog" aria-modal="true" aria-labelledby="ur-title">
  <div class="ur-box">
 
@@ -260,7 +260,7 @@ footer{padding:35px 6%;border-top:1px solid #1b3152;color:#91a5c1;font-size:12px
 
  document.addEventListener('click',function(event){
   const link = event.target.closest(
-   'a[href="#start"],a[href="#register"],#start-registration'
+   'a[href="#start"],a[href="#register"],#start-registration,#header-register'
   );
 
   if(link){
@@ -274,6 +274,29 @@ footer{padding:35px 6%;border-top:1px solid #1b3152;color:#91a5c1;font-size:12px
  const loginModal=document.getElementById('client-login');
  const loginForm=document.getElementById('client-login-form');
  const loginMessage=document.getElementById('client-login-message');
+ // UZINmove language preference: store language only; never store passwords.
+ const languageSelect=document.getElementById('site-language');
+ const translations={
+  ru:{login:'Войти',register:'Зарегистрироваться',directions:'Направления',platform:'Платформа',specialists:'Специалисты',progress:'Прогресс',pricing:'Тарифы',loginTitle:'Вход в UZINmove',loginHint:'Введи номер телефона и пароль, созданный при регистрации.',phone:'Номер телефона',password:'Пароль',heroStart:'Начать свой путь',heroExplore:'Исследовать платформу',registerTitle:'Регистрация клиента',registerHint:'Заполните основную информацию о себе.',name:'Ваше имя *',createPassword:'Придумайте пароль *',email:'Электронная почта',source:'Откуда вы узнали о нас? *',send:'Отправить анкету',checking:'Проверяем...',checkingHint:'Проверяем данные входа...'},
+  en:{login:'Log in',register:'Sign up',directions:'Directions',platform:'Platform',specialists:'Specialists',progress:'Progress',pricing:'Plans',loginTitle:'Log in to UZINmove',loginHint:'Enter the phone number and password you created during sign-up.',phone:'Phone number',password:'Password',heroStart:'Start your journey',heroExplore:'Explore the platform',registerTitle:'Create your account',registerHint:'Enter your basic information.',name:'Your name *',createPassword:'Create a password *',email:'Email address',source:'How did you hear about us? *',send:'Submit registration',checking:'Checking...',checkingHint:'Checking your login details...'},
+  uz:{login:'Kirish',register:'Ro‘yxatdan o‘tish',directions:'Yo‘nalishlar',platform:'Platforma',specialists:'Mutaxassislar',progress:'Natijalar',pricing:'Tariflar',loginTitle:'UZINmove tizimiga kirish',loginHint:'Ro‘yxatdan o‘tishda yaratgan telefon raqamingiz va parolingizni kiriting.',phone:'Telefon raqami',password:'Parol',heroStart:'Boshlash',heroExplore:'Platformani ko‘rish',registerTitle:'Mijoz ro‘yxatdan o‘tishi',registerHint:'Asosiy ma’lumotlaringizni kiriting.',name:'Ismingiz *',createPassword:'Parol yarating *',email:'Elektron pochta',source:'Biz haqimizda qayerdan bildingiz? *',send:'Arizani yuborish',checking:'Tekshirilmoqda...',checkingHint:'Kirish ma’lumotlari tekshirilmoqda...'}
+ };
+ function applyLanguage(lang){
+  const t=translations[lang]||translations.ru;document.documentElement.lang=lang;languageSelect.value=lang;localStorage.setItem('uzinmove_language',lang);
+  const nav=document.querySelectorAll('.nav-links a');[t.directions,t.platform,t.specialists,t.progress,t.pricing].forEach((v,i)=>{if(nav[i])nav[i].textContent=v;});
+  document.getElementById('open-client-login').textContent=t.login;document.getElementById('header-register').textContent=t.register;
+  document.getElementById('client-login-title').textContent=t.loginTitle;document.querySelector('#client-login > .ur-box > p').textContent=t.loginHint;
+  loginForm.querySelector('label[for],label').textContent=t.phone;loginForm.querySelectorAll('label')[1].textContent=t.password;document.getElementById('client-login-submit').textContent=t.login;
+  document.getElementById('ur-title').textContent=t.registerTitle;document.querySelector('#ur-step-one > p').textContent=t.registerHint;
+  const regLabels=clientForm.querySelectorAll('label');if(regLabels[0])regLabels[0].textContent=t.name;if(regLabels[2])regLabels[2].textContent=t.createPassword;if(regLabels[3])regLabels[3].textContent=t.email;if(regLabels[4])regLabels[4].textContent=t.source;
+  const regSubmit=clientForm.querySelector('button[type="submit"]');if(regSubmit)regSubmit.textContent=t.send;
+  const heroButtons=document.querySelectorAll('.hero-actions a');if(heroButtons[0])heroButtons[0].childNodes[0].textContent=t.heroStart+' ';if(heroButtons[1])heroButtons[1].textContent=t.heroExplore;
+ }
+ languageSelect.addEventListener('change',()=>applyLanguage(languageSelect.value));
+ applyLanguage(localStorage.getItem('uzinmove_language')||'ru');
+
+ const savedLoginPhone=localStorage.getItem('uzinmove_login_phone');
+ if(savedLoginPhone) loginForm.elements.phone.value=savedLoginPhone;
  document.getElementById('open-client-login').addEventListener('click',function(event){event.preventDefault();loginModal.style.display='block';document.body.style.overflow='hidden';});
  function closeLogin(){loginModal.style.display='none';document.body.style.overflow='';}
  document.getElementById('client-login-close').addEventListener('click',closeLogin);
@@ -284,6 +307,7 @@ footer{padding:35px 6%;border-top:1px solid #1b3152;color:#91a5c1;font-size:12px
   loginMessage.className='ur-message';loginMessage.textContent='Проверяем данные входа...';
   try{
    const form=Object.fromEntries(new FormData(loginForm).entries());
+   localStorage.setItem('uzinmove_login_phone',form.phone);
    const response=await fetch('/api/client-login',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(form)});
    const data=await response.json();if(!response.ok||!data.success)throw new Error(data.message||'Не удалось войти');
    if(data.pending){loginMessage.className='ur-message ur-success';loginMessage.textContent='Аккаунт ожидает подтверждения администратора. После подтверждения войди снова.';return;}

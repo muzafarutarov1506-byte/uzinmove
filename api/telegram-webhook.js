@@ -203,6 +203,24 @@ export default async function handler(req, res) {
         return res.status(200).json({ success: true });
       }
 
+      // Telegram ID уникален: не позволяем одному Telegram-аккаунту
+      // случайно перезаписать привязку другого клиента.
+      const existingTelegramQuery = new URLSearchParams({
+        select: "id",
+        telegram_id: `eq.${telegramId}`,
+        limit: "1"
+      });
+      const existingTelegramClients = await supabaseRequest(
+        `clients?${existingTelegramQuery.toString()}`
+      );
+      if (existingTelegramClients.length) {
+        await telegramRequest("sendMessage", {
+          chat_id: chatId,
+          text: "Этот Telegram уже привязан к аккаунту UZINmove. Если нужно изменить привязку, обратись в поддержку."
+        });
+        return res.status(200).json({ success: true });
+      }
+
       const tokenHash = createHash("sha256")
         .update(linkToken)
         .digest("hex");

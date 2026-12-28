@@ -83,7 +83,7 @@ export default async function handler(req, res) {
     }
 
     if (action === "workout_start") {
-      const { coachCode, coachName, focus, exercises } = req.body || {};
+      const { coachCode, coachName, focus, exercises, programId } = req.body || {};
       if (typeof coachCode !== "string" || !/^[a-z0-9_-]{2,40}$/i.test(coachCode) ||
           typeof coachName !== "string" || !coachName.trim() || coachName.length > 100 ||
           typeof focus !== "string" || !focus.trim() || focus.length > 120 ||
@@ -95,10 +95,11 @@ export default async function handler(req, res) {
         return { order: index + 1, name: exercise[0].slice(0, 100), prescription: exercise[2].slice(0, 80), instruction: typeof exercise[3] === "string" ? exercise[3].slice(0, 300) : "" };
       });
       if (safeExercises.some(x => !x)) return json(res, 400, { success: false, message: "Некорректный список упражнений." });
+      if (programId != null && (typeof programId !== "string" || !/^[0-9a-f-]{36}$/i.test(programId))) return json(res, 400, { success: false, message: "Некорректная программа." });
       const startResponse = await fetch(`${baseUrl}/rest/v1/client_workout_sessions`, {
         method: "POST",
         headers: { ...headers, Prefer: "return=representation" },
-        body: JSON.stringify({ client_id: client.id, coach_code: coachCode, coach_name: coachName.trim(), focus: focus.trim(), exercises: safeExercises })
+        body: JSON.stringify({ client_id: client.id, coach_code: coachCode, coach_name: coachName.trim(), focus: focus.trim(), exercises: safeExercises, program_id: programId || null })
       });
       if (!startResponse.ok) {
         console.error("Workout start failed:", startResponse.status, await startResponse.text());
@@ -120,7 +121,7 @@ export default async function handler(req, res) {
       const update = await fetch(`${baseUrl}/rest/v1/client_workout_sessions?${updateQuery}`, {
         method: "PATCH",
         headers: { ...headers, Prefer: "return=representation" },
-        body: JSON.stringify({ status: "completed", completed_at: new Date().toISOString(), duration_seconds: seconds })
+        body: JSON.stringify({ status: "completed", completed_at: new Date().toISOString(), duration_seconds: seconds, performance: Array.isArray(req.body?.performance) ? req.body.performance.slice(0, 20).map(item => ({ exerciseId: String(item?.exerciseId || "").slice(0, 60), name: String(item?.name || "").slice(0, 100), completed: item?.completed === true, setsDone: Math.max(0, Math.min(20, Number(item?.setsDone) || 0)), repsDone: String(item?.repsDone || "").slice(0, 40) })) : [] })
       });
       if (!update.ok) {
         console.error("Workout completion failed:", update.status, await update.text());

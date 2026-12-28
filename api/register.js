@@ -50,6 +50,29 @@ export default async function handler(req, res) {
       });
     }
 
+    // Настройки Supabase
+    const supabaseUrl = process.env.SUPABASE_URL;
+    const supabaseKey = process.env.SUPABASE_SECRET_KEY;
+
+    if (!supabaseUrl || !supabaseKey) {
+      console.error("Supabase environment variables are missing");
+
+      return res.status(500).json({
+        success: false,
+        message: "Ошибка конфигурации сервера"
+      });
+    }
+
+    // Проверяем адрес Supabase
+    const normalizedUrl = supabaseUrl.replace(/\/+$/, "");
+
+    if (!/^https:\/\/[a-zA-Z0-9.-]+$/.test(normalizedUrl)) {
+      return res.status(500).json({
+        success: false,
+        message: "Неверный адрес базы данных"
+      });
+    }
+
     const emailCheck = new URLSearchParams({ select: "id", email: `ilike.${normalizedEmail}`, limit: "1" });
     const emailExists = await fetch(`${normalizedUrl}/rest/v1/clients?${emailCheck}`, { headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}` } });
     if (!emailExists.ok) return res.status(500).json({ success: false, message: "Не удалось проверить электронную почту." });
@@ -83,29 +106,6 @@ export default async function handler(req, res) {
       : 0;
 
     const finalPrice = originalPrice - discount;
-
-    // Настройки Supabase
-    const supabaseUrl = process.env.SUPABASE_URL;
-    const supabaseKey = process.env.SUPABASE_SECRET_KEY;
-
-    if (!supabaseUrl || !supabaseKey) {
-      console.error("Supabase environment variables are missing");
-
-      return res.status(500).json({
-        success: false,
-        message: "Ошибка конфигурации сервера"
-      });
-    }
-
-    // Проверяем адрес Supabase
-    const normalizedUrl = supabaseUrl.replace(/\/+$/, "");
-
-    if (!/^https:\/\/[a-zA-Z0-9.-]+$/.test(normalizedUrl)) {
-      return res.status(500).json({
-        success: false,
-        message: "Неверный адрес базы данных"
-      });
-    }
 
     let referredBy = null;
     if (typeof referralCode === "string" && referralCode.trim()) {
@@ -187,6 +187,13 @@ export default async function handler(req, res) {
         response.status,
         errorText
       );
+
+      if (errorText.includes("23505") || errorText.includes("clients_phone_normalized_uidx")) {
+        return res.status(409).json({
+          success: false,
+          message: "Этот номер телефона уже зарегистрирован. Войдите в существующий аккаунт."
+        });
+      }
 
       return res.status(500).json({
         success: false,

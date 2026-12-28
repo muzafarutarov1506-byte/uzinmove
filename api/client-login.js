@@ -1,7 +1,7 @@
 import { randomBytes, createHash, scryptSync, timingSafeEqual } from "node:crypto";
 
-function normalizePhone(value) {
-  return String(value || "").replace(/[^0-9]/g, "");
+function normalizeEmail(value) {
+  return String(value || "").trim().toLowerCase();
 }
 function hashPassword(password) {
   const salt = randomBytes(16).toString("hex");
@@ -33,10 +33,10 @@ export default async function handler(req, res) {
       if (originHost !== host) return res.status(403).json({ success: false, message: "Недопустимый источник запроса" });
     }
 
-    const phone = normalizePhone(req.body?.phone);
+    const email = normalizeEmail(req.body?.email);
     const password = req.body?.password;
-    if (phone.length < 7 || phone.length > 15 || typeof password !== "string" || password.length < 8 || password.length > 128) {
-      return res.status(400).json({ success: false, message: "Проверьте номер телефона и пароль (не менее 8 символов)" });
+    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || email.length > 254 || typeof password !== "string" || password.length < 8 || password.length > 128) {
+      return res.status(400).json({ success: false, message: "Введите корректную электронную почту и пароль (не менее 8 символов)" });
     }
 
     const supabaseUrl = process.env.SUPABASE_URL;
@@ -46,7 +46,7 @@ export default async function handler(req, res) {
     const baseUrl = supabaseUrl.replace(/\/+$/, "");
     const query = new URLSearchParams({
       select: "id,password_hash,registration_status",
-      phone: `eq.+${phone}`,
+      email: `ilike.${email}`,
       limit: "1"
     });
     const headers = { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}`, "Content-Type": "application/json" };
@@ -58,7 +58,7 @@ export default async function handler(req, res) {
     const rows = await lookup.json();
     const client = rows[0];
     if (!client || !client.password_hash || !verifyPassword(password, client.password_hash)) {
-      return res.status(401).json({ success: false, message: "Неверный номер телефона или пароль" });
+      return res.status(401).json({ success: false, message: "Неверная электронная почта или пароль" });
     }
     if (client.registration_status === "cancelled") {
       return res.status(403).json({ success: false, message: "Ваша заявка на регистрацию отклонена. Свяжитесь с поддержкой UZINmove." });

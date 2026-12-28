@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070d19">
+<title>Домашняя программа на 4 недели — UZINmove</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070d19;--panel:#101a2b;--panel2:#142238;--line:rgba(148,173,208,.16);--muted:#8ea1bb;--text:#f4f8ff;--cyan:#45e2db;--blue:#5797ff;--green:#52d6a0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#17345a 0,transparent 38%),var(--bg);color:var(--text);font:14px/1.65 Manrope,Arial,sans-serif}.wrap{width:min(1120px,calc(100% - 32px));margin:auto;padding:28px 0 64px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.brand{font-size:21px;font-weight:800;letter-spacing:-1px}.brand span{color:var(--cyan)}.back,.print{border:1px solid var(--line);border-radius:11px;padding:10px 14px;background:#101a2b;color:var(--text);font:700 12px Manrope;text-decoration:none;cursor:pointer}.hero{padding:30px;border:1px solid #45e2db35;border-radius:22px;background:linear-gradient(120deg,#102d3b,#14233e 65%,#241d43);box-shadow:0 20px 60px #0002}.eyebrow{color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(27px,4vw,42px);line-height:1.15;letter-spacing:-1.5px;margin:10px 0}.hero p{color:#b5c7dc;max-width:760px;margin:0}.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}.meta div{padding:12px 14px;border:1px solid #ffffff1c;border-radius:12px;background:#ffffff08}.meta small{display:block;color:#a8bad0;font-size:10px}.meta b{display:block;margin-top:3px;font-size:14px}.goal{margin:17px 0 0;color:#d6e5f0;font-size:12px}.nav{display:flex;gap:8px;flex-wrap:wrap;padding:16px 0}.nav a{border:1px solid var(--line);background:var(--panel);padding:9px 12px;border-radius:10px;text-decoration:none;font-size:11px;font-weight:700;color:#c8d8e9}.section{margin:26px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}.section h2{font-size:21px;letter-spacing:-.5px;margin:0}.section-head span{font-size:11px;color:var(--muted)}.warmup{padding:12px 15px;border:1px solid #45e2db33;border-left:3px solid var(--cyan);background:#102a37;border-radius:10px;color:#c3d8e4;margin:12px 0}.exercise-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.exercise{padding:15px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#111f33,#0d1727)}.exercise-top{display:flex;justify-content:space-between;gap:12px;align-items:start}.tag{font-size:9px;font-weight:800;color:var(--cyan);background:#45e2db12;border:1px solid #45e2db2b;border-radius:20px;padding:4px 8px;white-space:nowrap}.exercise h3{font-size:14px;line-height:1.35;margin:0 0 8px}.dose{display:flex;gap:0;margin:10px 0;padding:9px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.dose div{flex:1;text-align:center}.dose div+div{border-left:1px solid var(--line)}.dose small{display:block;color:var(--muted);font-size:9px}.dose b{font-size:12px}.tech{margin:0;color:#b6c6d8;font-size:11px;line-height:1.65}.panel{padding:18px;border:1px solid var(--line);border-radius:15px;background:var(--panel)}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:500px;font-size:12px}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line)}thead th{color:var(--cyan);font-size:10px;background:#ffffff08}tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}.note{color:var(--muted);font-size:11px;margin:13px 0 0}.safety{border-left:3px solid #e6b45b}.safety ul{margin:0;padding-left:18px;color:#c3d0df;font-size:12px}.safety li{padding:4px 0}.footer{border-top:1px solid var(--line);padding-top:16px;color:#71849e;font-size:10px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.actions a{color:var(--cyan);font-size:11px;text-decoration:none;font-weight:800}
+@media(max-width:680px){.wrap{width:min(100% - 22px,1120px);padding-top:14px}.hero{padding:21px 17px}.meta{grid-template-columns:repeat(2,1fr)}.exercise-grid{grid-template-columns:1fr}.section h2{font-size:18px}.topbar{align-items:flex-start}.topbar .back{font-size:10px;padding:9px}.dose{max-width:420px}}
+@media print{body{background:#fff;color:#111}.wrap{width:100%;padding:0}.topbar,.nav,.print,.back{display:none}.hero,.exercise,.panel,.warmup{background:#fff!important;color:#111!important;box-shadow:none;border-color:#bbb}.hero p,.goal,.tech,.note,.safety ul,.footer,.section-head span{color:#333}.meta div{background:#fff;border-color:#bbb}.meta small{color:#555}.exercise-grid{grid-template-columns:repeat(2,1fr)}.exercise{break-inside:avoid}.section{break-inside:avoid}thead th{background:#eee;color:#111}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="topbar"><div class="brand">UZIN<span>move</span></div><div style="display:flex;gap:8px"><a class="back" href="/client-dashboard.html">← В личный кабинет</a><button class="print" onclick="window.print()">Печать / PDF</button></div></div>
+<header class="hero">
+<div class="eyebrow">AI TRAINING PLAN · HOME</div>
+<h1>Домашняя программа на 4 недели</h1>
+<p>Демонстрационный план персональных тренировок: укрепление мышц, развитие выносливости и улучшение общей физической формы. В рабочей версии параметры и нагрузка должны подставляться из анкеты конкретного клиента.</p>
+<div class="meta">
+<div><small>Длительность</small><b>4 недели</b></div>
+<div><small>Частота</small><b>3 раза в неделю</b></div>
+<div><small>Место</small><b>Дома</b></div>
+<div><small>Инвентарь</small><b>Гантель 2–3 кг, турник, ролик, скакалка</b></div>
+</div>
+<p class="goal">Цель: укрепление мышц, улучшение физической формы, развитие выносливости и контроль состава тела.</p>
+</header>
+<nav class="nav" aria-label="Разделы программы"><a href="#training-1">Тренировка 1</a><a href="#training-2">Тренировка 2</a><a href="#training-3">Тренировка 3</a><a href="#progress">Прогрессия</a><a href="#recovery">Восстановление</a></nav>
+
+<section class="section" id="training-1">
+<div class="section-head"><h2>Тренировка №1</h2><span>6 упражнений</span></div>
+<div class="warmup"><b>Разминка · 5–7 минут</b> — перед основным блоком.</div>
+<div class="exercise-grid">
+<article class="exercise"><div class="exercise-top"><div><span class="tag">Ноги · взрывная сила</span><h3>Приседания с выпрыгиванием вверх</h3></div></div><div class="dose"><div><small>Подходы</small><b>4</b></div><div><small>Повторения</small><b>12</b></div><div><small>Отдых</small><b>90 сек</b></div></div><p class="tech">Из приседа выпрыгнуть вертикально вверх. Приземлиться мягко, сгибая колени, и вернуться в присед. Сохранять направление коленей по линии стоп.</p></article>
+<article class="exercise"><span class="tag">Плечи · гантель 2–3 кг</span><h3>Подъём гантели перед собой</h3><div class="dose"><div><small>Подходы</small><b>3</b></div><div><small>Повторения</small><b>15 на руку</b></div><div><small>Отдых</small><b>60 сек</b></div></div><p class="tech">Поднять гантель перед собой до уровня плеча, не отклоняя корпус назад. Опускать плавно и повторить другой рукой.</p></article>
+<article class="exercise"><span class="tag">Хват · стабильность плеч</span><h3>Вис на турнике</h3><div class="dose"><div><small>Подходы</small><b>3</b></div><div><small>Время</small><b>30 сек</b></div><div><small>Отдых</small><b>90 сек</b></div></div><p class="tech">Взяться за перекладину двумя руками прямым хватом, спокойно повиснуть без раскачивания. Дышать свободно; при дискомфорте в плече прекратить подход.</p></article>
+<article class="exercise"><span class="tag">Мышцы живота · кор</span><h3>Подъём согнутых ног лёжа</h3><div class="dose"><div><small>Подходы</small><b>3</b></div><div><small>Повторения</small><b>15</b></div><div><small>Отдых</small><b>45 сек</b></div></div><p class="tech">Лечь на спину, поднять согнутые ноги к животу и медленно вернуть вниз. Не отрывать плечи от пола и не допускать чрезмерного прогиба поясницы.</p></article>
+<article class="exercise"><span class="tag">Мышцы кора · ролик</span><h3>Ролик для пресса с коленей</h3><div class="dose"><div><small>Подходы</small><b>2</b></div><div><small>Повторения</small><b>6–8</b></div><div><small>Отдых</small><b>60 сек</b></div></div><p class="tech">С коленей плавно прокатить ролик вперёд на доступную амплитуду. Сохранять напряжение живота и нейтральное положение поясницы. Вернуться без рывка.</p></article>
+<article class="exercise"><span class="tag">Кардио · координация</span><h3>Скакалка</h3><div class="dose"><div><small>Подходы</small><b>3</b></div><div><small>Время</small><b>30 сек</b></div><div><small>Отдых</small><b>30 сек</b></div></div><p class="tech">Выполнять невысокие прыжки двумя ногами, вращая скакалку преимущественно кистями. Приземляться мягко, сохраняя локти рядом с корпусом.</p></article>
+</div>
+</section>
+
+<section class="section" id="training-2">
+<div class="section-head"><h2>Тренировка №2</h2><span>6 упражнений</span></div>
+<div class="warmup"><b>Разминка · 5–7 минут</b> — перед основным блоком.</div>
+<div class="exercise-grid">
+<article class="exercise"><span class="tag">Ноги · взрывная сила</span><h3>Приседания с выпрыгиванием вверх</h3><div class="dose"><div><small>Подходы</small><b>4</b></div><div><small>Повторения</small><b>12</b></div><div><small>Отдых</small><b>90 сек</b></div></div><p class="tech">Из приседа выпрыгнуть вертикально вверх. Приземлиться мягко, сгибая колени, и вернуться в присед. Сохранять направление коленей по линии стоп.</p></article>
+<article class="exercise"><span class="tag">Плечи · гантель 2–3 кг</span><h3>Подъём гантели перед собой</h3><div class="dose"><div><small>Подходы</small><b>3</b></div><div><small>Повторения</small><b>15 на руку</b></div><div><small>Отдых</small><b>60 сек</b></div></div><p class="tech">Поднять гантель перед собой до уровня плеча, не отклоняя корпус назад. Опускать плавно и повторить другой рукой.</p></article>
+<article class="exercise"><span class="tag">Мышцы живота · турник</span><h3>Подъём согнутых ног в висе</h3><div class="dose"><div><small>Подходы</small><b>3</b></div><div><small>Повторения</small><b>8–10</b></div><div><small>Отдых</small><b>60 сек</b></div></div><p class="tech">Из виса подтянуть согнутые колени к животу, слегка подкручивая таз. Медленно опустить ноги; не использовать инерцию и раскачивание.</p></article>
+<article class="exercise"><span class="tag">Хват · стабильность плеч</span><h3>Вис на турнике</h3><div class="dose"><div><small>Подходы</small><b>3</b></div><div><small>Время</small><b>30 сек</b></div><div><small>Отдых</small><b>90 сек</b></div></div><p class="tech">Взяться за перекладину двумя руками прямым хватом, спокойно повиснуть без раскачивания. Дышать свободно; при дискомфорте в плече прекратить подход.</p></article>
+<article class="exercise"><span class="tag">Мышцы кора · статика</span><h3>Классическая планка</h3><div class="dose"><div><small>Подходы</small><b>3</b></div><div><small>Время</small><b>30 сек</b></div><div><small>Отдых</small><b>45 сек</b></div></div><p class="tech">Принять упор на предплечья и носки, локти под плечами. Удерживать корпус одной линией, не провисать в пояснице и не задерживать дыхание.</p></article>
+<article class="exercise"><span class="tag">Кардио · координация</span><h3>Скакалка</h3><div class="dose"><div><small>Подходы</small><b>3</b></div><div><small>Время</small><b>30 сек</b></div><div><small>Отдых</small><b>30 сек</b></div></div><p class="tech">Выполнять невысокие прыжки двумя ногами, вращая скакалку преимущественно кистями. Приземляться мягко, сохраняя локти рядом с корпусом.</p></article>
+</div>
+</section>
+
+<section class="section" id="training-3">
+<div class="section-head"><h2>Тренировка №3</h2><span>7 упражнений</span></div>
+<div class="warmup"><b>Разминка · 5–7 минут</b> — перед основным блоком.</div>
+<div class="exercise-grid">
+<article class="exercise"><span class="tag">Ноги · взрывная сила</span><h3>Приседания с выпрыгиванием вверх</h3><div class="dose"><div><small>Подходы</small><b>4</b></div><div><small>Повторения</small><b>12</b></div><div><small>Отдых</small><b>90 сек</b></div></div><p class="tech">Из приседа выпрыгнуть вертикально вверх. Приземлиться мягко, сгибая колени, и вернуться в присед. Сохранять направление коленей по линии стоп.</p></article>
+<article class="exercise"><span class="tag">Плечи · гантель 2–3 кг</span><h3>Подъём гантели перед собой</h3><div class="dose"><div><small>Подходы</small><b>3</b></div><div><small>Повторения</small><b>15 на руку</b></div><div><small>Отдых</small><b>60 сек</b></div></div><p class="tech">Поднять гантель перед собой до уровня плеча, не отклоняя корпус назад. Опускать плавно и повторить другой рукой.</p></article>
+<article class="exercise"><span class="tag">Хват · стабильность плеч</span><h3>Вис на турнике</h3><div class="dose"><div><small>Подходы</small><b>3</b></div><div><small>Время</small><b>30 сек</b></div><div><small>Отдых</small><b>90 сек</b></div></div><p class="tech">Взяться за перекладину двумя руками прямым хватом, спокойно повиснуть без раскачивания. Дышать свободно; при дискомфорте в плече прекратить подход.</p></article>
+<article class="exercise"><span class="tag">Мышцы живота · кор</span><h3>Подъём согнутых ног лёжа</h3><div class="dose"><div><small>Подходы</small><b>3</b></div><div><small>Повторения</small><b>15</b></div><div><small>Отдых</small><b>45 сек</b></div></div><p class="tech">Лечь на спину, поднять согнутые ноги к животу и медленно вернуть вниз. Не отрывать плечи от пола и не допускать чрезмерного прогиба поясницы.</p></article>
+<article class="exercise"><span class="tag">Мышцы кора · ролик</span><h3>Ролик для пресса с коленей</h3><div class="dose"><div><small>Подходы</small><b>3</b></div><div><small>Повторения</small><b>6–8</b></div><div><small>Отдых</small><b>60 сек</b></div></div><p class="tech">С коленей плавно прокатить ролик вперёд на доступную амплитуду. Сохранять напряжение живота и нейтральное положение поясницы. Вернуться без рывка.</p></article>
+<article class="exercise"><span class="tag">Мышцы кора · статика</span><h3>Классическая планка</h3><div class="dose"><div><small>Подходы</small><b>3</b></div><div><small>Время</small><b>30 сек</b></div><div><small>Отдых</small><b>45 сек</b></div></div><p class="tech">Принять упор на предплечья и носки, локти под плечами. Удерживать корпус одной линией, не провисать в пояснице и не задерживать дыхание.</p></article>
+<article class="exercise"><span class="tag">Кардио · координация</span><h3>Скакалка</h3><div class="dose"><div><small>Подходы</small><b>3</b></div><div><small>Время</small><b>45 сек</b></div><div><small>Отдых</small><b>30 сек</b></div></div><p class="tech">Выполнять невысокие прыжки двумя ногами, вращая скакалку преимущественно кистями. Приземляться мягко, сохраняя локти рядом с корпусом.</p></article>
+</div>
+</section>
+
+<section class="section" id="progress">
+<div class="section-head"><h2>Прогрессия нагрузки</h2><span>Ориентиры на 4 недели</span></div>
+<div class="panel table-wrap"><table><thead><tr><th>Упражнение</th><th>1-я неделя</th><th>2-я неделя</th><th>3-я неделя</th><th>4-я неделя</th></tr></thead><tbody>
+<tr><th>Вис на турнике</th><td>30 сек</td><td>40 сек</td><td>50 сек</td><td>60 сек</td></tr>
+<tr><th>Планка</th><td>30 сек</td><td>40 сек</td><td>50 сек</td><td>60 сек</td></tr>
+<tr><th>Ролик с коленей</th><td>2 × 6</td><td>2 × 8</td><td>3 × 6</td><td>3 × 8</td></tr>
+<tr><th>Скакалка</th><td>30 сек</td><td>40 сек</td><td>50 сек</td><td>60 сек</td></tr>
+</tbody></table><p class="note">Это ориентиры, а не обязательное увеличение нагрузки. Для виса, планки и скакалки указано время одного подхода; количество подходов — по плану. Для ролика используйте недельный ориентир при необходимости адаптации объёма. Цель виса — 3 подхода по 60 секунд.</p></div>
+</section>
+
+<section class="section" id="recovery">
+<div class="section-head"><h2>Восстановление и контроль техники</h2><span>Важно соблюдать</span></div>
+<div class="panel safety"><ul>
+<li>Между тренировками — минимум один день восстановления.</li>
+<li>В свободные дни — прогулки в комфортном темпе, без дополнительных тренировок.</li>
+<li>Полноценное питание, достаточный сон и питьё по потребности.</li>
+<li>Объём выпрыгиваний 4 × 12 — целевой. Если нет опыта прыжков, начать с меньшего количества и наращивать его по переносимости; мягко приземляться и завершать подход при потере контроля.</li>
+<li>На ролике начинать с короткой амплитуды. Увеличивать нагрузку только при хорошем самочувствии и сохранении техники.</li>
+<li>Турник должен быть надёжно закреплён; при боли, головокружении или необычной одышке необходимо прекратить упражнение.</li>
+</ul><p class="note">Перед назначением программы AI-тренер должен проверить уровень подготовки, ограничения по здоровью и переносимость нагрузки. При боли или необычных симптомах тренировку следует остановить.</p></div>
+</section>
+<footer class="footer">UZINmove · Демонстрационный шаблон программы · 4 недели · 3 тренировки в неделю</footer>
+</main>
+</body>
+</html>

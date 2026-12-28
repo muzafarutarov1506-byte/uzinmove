@@ -124,7 +124,7 @@ export default async function handler(req, res) {
         console.error("Training profile save failed:", saveProfile.status, await saveProfile.text());
         return json(res, 500, { success: false, message: "Не удалось сохранить параметры программы." });
       }
-      const plan = buildPlan({ goal, level, location, equipment, days_per_week: daysPerWeek, session_minutes: sessionMinutes });
+      const plan = buildPlan({ goal, level, location, equipment, limitations, days_per_week: daysPerWeek, session_minutes: sessionMinutes });
       const title = ({ strength: "Сила и мышечный тонус", endurance: "Выносливость и энергия", mobility: "Мобильность и движение", weight_management: "Активность и контроль веса" })[goal];
       const archive = await fetch(`${baseUrl}/rest/v1/client_training_programs?client_id=eq.${encodeURIComponent(client.id)}&status=eq.active`, {
         method: "PATCH", headers: { ...headers, Prefer: "return=minimal" }, body: JSON.stringify({ status: "archived" })

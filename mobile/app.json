@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "UZINmove",
+    "slug": "uzinmove",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "scheme": "uzinmove",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.uzinmove.app"
+    },
+    "android": {
+      "package": "com.uzinmove.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#101b2d"
+      }
+    }
+  }
+}

@@ -24,7 +24,7 @@ export default async function handler(req, res) {
     const normalizedPhone = typeof phone === "string" ? phone.replace(/[^0-9]/g, "") : "";
     const normalizedEmail = typeof email === "string" ? email.trim().toLowerCase() : "";
     if (normalizedPhone.length < 7 || normalizedPhone.length > 15 ||
-        !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(normalizedEmail) || normalizedEmail.length > 254 ||
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail) || normalizedEmail.length > 254 ||
         typeof password !== "string" || password.length < 8 || password.length > 128) {
       return res.status(400).json({
         success: false,

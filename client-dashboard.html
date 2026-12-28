@@ -312,7 +312,7 @@ document.getElementById("generateAiProgram").addEventListener("click",async()=>{
  const button=document.getElementById("generateAiProgram");button.disabled=true;button.textContent="Формируем программу…";setAiStatus("Сохраняем параметры и рассчитываем нагрузку.");
  try{
   const equipment=[...document.querySelectorAll(".ai-equipment input:checked")].map(x=>x.value);
-  const payload={action:"generate",goal:document.getElementById("aiGoal").value,level:document.getElementById("aiLevel").value,location:document.getElementById("aiLocation").value,daysPerWeek:Number(document.getElementById("aiDays").value),sessionMinutes:Number(document.getElementById("aiMinutes").value),equipment,limitations:document.getElementById("aiLimitations").value};
+  const payload={action:"program_generate",goal:document.getElementById("aiGoal").value,level:document.getElementById("aiLevel").value,location:document.getElementById("aiLocation").value,daysPerWeek:Number(document.getElementById("aiDays").value),sessionMinutes:Number(document.getElementById("aiMinutes").value),equipment,limitations:document.getElementById("aiLimitations").value};
   const response=await fetch("/api/client-account",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const result=await response.json();
   if(!response.ok||!result.success)throw new Error(result.message||"Не удалось сформировать программу.");
   renderPersonalProgram(result.program);setAiStatus(result.message||"Программа сохранена.");

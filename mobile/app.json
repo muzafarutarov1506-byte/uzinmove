@@ -8,13 +8,24 @@
     "scheme": "uzinmove",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.uzinmove.app"
+      "bundleIdentifier": "com.uzinmove.app",
+      "buildNumber": "1"
     },
     "android": {
       "package": "com.uzinmove.app",
-      "adaptiveIcon": {
-        "backgroundColor": "#101b2d"
-      }
+      "versionCode": 1,
+      "softwareKeyboardLayoutMode": "resize",
+      "allowBackup": false
+    },
+    "plugins": [
+      ["expo-build-properties", {
+        "android": {"usesCleartextTraffic": false},
+        "ios": {"deploymentTarget": "15.1"}
+      }],
+      "react-native-webview"
+    ],
+    "extra": {
+      "eas": {"projectId": "REPLACE_WITH_EAS_PROJECT_ID"}
     }
   }
 }

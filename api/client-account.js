@@ -67,7 +67,7 @@ export default async function handler(req, res) {
 
     if (req.method === "GET") {
       const historyQuery = new URLSearchParams({
-        select: "id,coach_code,coach_name,focus,exercises,status,started_at,completed_at,duration_seconds",
+        select: "id,coach_code,coach_name,focus,exercises,status,started_at,completed_at,duration_seconds,program_id,performance",
         client_id: `eq.${client.id}`,
         status: "eq.completed",
         order: "completed_at.desc",
@@ -96,6 +96,12 @@ export default async function handler(req, res) {
       });
       if (safeExercises.some(x => !x)) return json(res, 400, { success: false, message: "Некорректный список упражнений." });
       if (programId != null && (typeof programId !== "string" || !/^[0-9a-f-]{36}$/i.test(programId))) return json(res, 400, { success: false, message: "Некорректная программа." });
+      if (programId) {
+        const ownedProgramQuery = new URLSearchParams({ select: "id", id: `eq.${programId}`, client_id: `eq.${client.id}`, status: "eq.active", limit: "1" });
+        const ownedProgram = await fetch(`${baseUrl}/rest/v1/client_training_programs?${ownedProgramQuery}`, { headers });
+        if (!ownedProgram.ok) return json(res, 500, { success: false, message: "Не удалось проверить программу." });
+        if (!(await ownedProgram.json()).length) return json(res, 404, { success: false, message: "Персональная программа не найдена." });
+      }
       const startResponse = await fetch(`${baseUrl}/rest/v1/client_workout_sessions`, {
         method: "POST",
         headers: { ...headers, Prefer: "return=representation" },

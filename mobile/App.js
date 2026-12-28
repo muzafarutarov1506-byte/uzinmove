@@ -11,30 +11,57 @@ const tabs = [
   { id: "profile", ru: "Профиль", en: "Profile", uz: "Profil", glyph: "○" }
 ];
 const words = {
-  ru: { loading: "Загружаем UZINmove…", retry: "Повторить", offline: "Не удалось открыть UZINmove. Проверь подключение к интернету.", back: "Назад" },
-  en: { loading: "Loading UZINmove…", retry: "Try again", offline: "UZINmove could not be opened. Check your internet connection.", back: "Back" },
-  uz: { loading: "UZINmove yuklanmoqda…", retry: "Qayta urinish", offline: "UZINmove ochilmadi. Internet aloqasini tekshiring.", back: "Orqaga" }
+  ru: { loading: "Загружаем UZINmove…", retry: "Повторить", offline: "Не удалось открыть UZINmove. Проверь подключение к интернету." },
+  en: { loading: "Loading UZINmove…", retry: "Try again", offline: "UZINmove could not be opened. Check your internet connection." },
+  uz: { loading: "UZINmove yuklanmoqda…", retry: "Qayta urinish", offline: "UZINmove ochilmadi. Internet aloqasini tekshiring." }
 };
 
 export default function App() {
   const web = useRef(null);
+  const pendingTab = useRef(null);
   const [lang, setLang] = useState("ru");
   const [tab, setTab] = useState("overview");
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
   const [canGoBack, setCanGoBack] = useState(false);
-  const [webReady, setWebReady] = useState(false);
+  const [currentUrl, setCurrentUrl] = useState(BASE);
   const t = words[lang];
+
+  const runTab = useCallback((id) => {
+    const js = "(function(){var b=document.querySelector('[data-page=" + JSON.stringify(id) + "]');if(b){b.click();}else if(" + JSON.stringify(id) + "==='overview' && location.pathname.indexOf('client-dashboard.html')>=0){var h=document.querySelector('[data-page=overview]');if(h)h.click();}})();true;";
+    web.current?.injectJavaScript(js);
+  }, []);
 
   const goToTab = useCallback((id) => {
     setTab(id);
-    if (id === "overview" && !webReady) {
-      web.current?.injectJavaScript("window.location.href = " + JSON.stringify(BASE) + "; true;");
+    if (id === "overview" && !currentUrl.includes("client-dashboard.html")) {
+      pendingTab.current = null;
+      web.current?.injectJavaScript("location.href=" + JSON.stringify(BASE) + ";true;");
       return;
     }
-    const js = `(function(){var b=document.querySelector('[data-page="${id}"]');if(b){b.click();}else if(location.pathname.indexOf('client-dashboard.html')<0){location.href=${JSON.stringify(DASHBOARD)};}})();true;`;
-    web.current?.injectJavaScript(js);
-  }, [webReady]);
+    if (currentUrl.includes("client-dashboard.html")) {
+      runTab(id);
+      return;
+    }
+    pendingTab.current = id;
+    web.current?.injectJavaScript("location.href=" + JSON.stringify(DASHBOARD) + ";true;");
+  }, [currentUrl, runTab]);
+
+  const changeLanguage = useCallback((code) => {
+    setLang(code);
+    const script = "try{localStorage.setItem('uzinmove_language'," + JSON.stringify(code) + ");location.reload();}catch(e){location.reload();}true;";
+    web.current?.injectJavaScript(script);
+  }, []);
+
+  const onLoadEnd = useCallback(() => {
+    setLoading(false);
+    setFailed(false);
+    const target = pendingTab.current;
+    if (target) {
+      pendingTab.current = null;
+      setTimeout(() => runTab(target), 250);
+    }
+  }, [runTab]);
 
   useEffect(() => {
     const sub = BackHandler.addEventListener("hardwareBackPress", () => {
@@ -47,13 +74,8 @@ export default function App() {
 
   const onNavigation = useCallback((request) => {
     const url = request.url || "";
-    if (url.startsWith("https://uzinmove.vercel.app") || url.startsWith("http://uzinmove.vercel.app")) return true;
-    if (url.startsWith("about:blank") || url.startsWith("data:")) return true;
-    if (/^(tel:|mailto:|https:\/\/t\.me\/|https:\/\/wa\.me\/)/i.test(url)) {
-      Linking.openURL(url).catch(() => {});
-      return false;
-    }
-    if (/^https?:\/\//i.test(url)) {
+    if (url.startsWith(BASE) || url.startsWith("about:blank") || url.startsWith("data:")) return true;
+    if (/^(tel:|mailto:|https:\/\/t\.me\/|https:\/\/wa\.me\/)/i.test(url) || /^https?:\/\//i.test(url)) {
       Linking.openURL(url).catch(() => {});
       return false;
     }
@@ -67,7 +89,7 @@ export default function App() {
         <View style={styles.brandMark}><Text style={styles.brandU}>U</Text></View>
         <Text style={styles.brand}>UZIN<Text style={styles.brandAccent}>move</Text></Text>
         <View style={styles.spacer} />
-        {["ru","en","uz"].map(code => <Pressable key={code} onPress={() => {setLang(code);web.current?.injectJavaScript("try{localStorage.setItem('uzinmove_language'," + JSON.stringify(code) + ");location.reload();}catch(e){} true;");}} style={[styles.lang,lang===code&&styles.langActive]}><Text style={[styles.langText,lang===code&&styles.langTextActive]}>{code.toUpperCase()}</Text></Pressable>)}
+        {["ru","en","uz"].map(code => <Pressable key={code} accessibilityRole="button" accessibilityLabel={"Language " + code.toUpperCase()} onPress={() => changeLanguage(code)} style={[styles.lang,lang===code&&styles.langActive]}><Text style={[styles.langText,lang===code&&styles.langTextActive]}>{code.toUpperCase()}</Text></Pressable>)}
       </View>
       <View style={styles.webArea}>
         <WebView
@@ -84,10 +106,10 @@ export default function App() {
           allowsBackForwardNavigationGestures
           pullToRefreshEnabled
           onLoadStart={() => {setLoading(true);setFailed(false);}}
-          onLoadEnd={() => {setLoading(false);setFailed(false);setWebReady(true);setCanGoBack(true);}}
+          onLoadEnd={onLoadEnd}
           onError={() => {setLoading(false);setFailed(true);}}
           onHttpError={(e) => { if (e.nativeEvent.statusCode >= 500) setFailed(true); }}
-          onNavigationStateChange={(nav) => setCanGoBack(nav.canGoBack)}
+          onNavigationStateChange={(nav) => {setCanGoBack(nav.canGoBack);setCurrentUrl(nav.url||BASE);}}
           onShouldStartLoadWithRequest={onNavigation}
           renderLoading={() => null}
           startInLoadingState
@@ -101,7 +123,7 @@ export default function App() {
         {failed && <View style={styles.error}><Text style={styles.errorTitle}>UZINmove</Text><Text style={styles.errorText}>{t.offline}</Text><Pressable style={styles.retry} onPress={() => web.current?.reload()}><Text style={styles.retryText}>{t.retry}</Text></Pressable></View>}
       </View>
       <View style={styles.bottom}>
-        {tabs.map(item => <Pressable key={item.id} onPress={() => goToTab(item.id)} style={styles.tab}>
+        {tabs.map(item => <Pressable key={item.id} accessibilityRole="button" onPress={() => goToTab(item.id)} style={styles.tab}>
           <Text style={[styles.tabGlyph,tab===item.id&&styles.tabGlyphActive]}>{item.glyph}</Text>
           <Text numberOfLines={1} style={[styles.tabText,tab===item.id&&styles.tabTextActive]}>{item[lang]}</Text>
           {tab===item.id&&<View style={styles.activeLine}/>}

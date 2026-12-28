@@ -72,7 +72,30 @@
 <div class="card activity"><div class="sectionhead"><h2>Последняя активность</h2><span class="muted">История клиента</span></div><div class="activityitem"><div class="activityico">🏋️</div><div><b>Силовая тренировка завершена</b><small>Выполнено 5 упражнений из 5</small></div><time>Вчера</time></div><div class="activityitem"><div class="activityico">🧘</div><div><b>Сессия мобильности</b><small>20 минут · Восстановление</small></div><time>19 дек</time></div><div class="activityitem"><div class="activityico">📈</div><div><b>Обновлён прогресс</b><small>Специалист добавил новые рекомендации</small></div><time>18 дек</time></div></div>
 </div></section>
 <section class="page" id="program">
-<div class="card program-discovery" style="margin-bottom:16px;border:1px solid #45e2db55;background:linear-gradient(115deg,#102e3d,#14233e 65%,#211d40)">
+<div class="card" id="aiBuilderCard" style="grid-column:span 12;margin:0 0 16px;border:1px solid #45e2db55;background:linear-gradient(140deg,#102d3b,#14233e 70%,#211d40)">
+<div class="sectionhead"><div><h2>Создай свою программу с UZINmove</h2><div class="muted" style="margin-top:5px">Ответь на вопросы — система соберёт план на 4 недели и сохранит его в твоём аккаунте.</div></div><span class="status">ПЕРСОНАЛЬНО</span></div>
+<div class="profile-form-grid" style="max-width:none">
+<div class="profile-field"><label for="aiGoal">Твоя цель</label><select id="aiGoal"><option value="strength">Укрепить мышцы и стать сильнее</option><option value="endurance">Развить выносливость</option><option value="mobility">Улучшить мобильность</option><option value="weight_management">Повысить активность и контролировать вес</option></select></div>
+<div class="profile-field"><label for="aiLevel">Текущий уровень</label><select id="aiLevel"><option value="beginner">Начинающий</option><option value="intermediate">Средний</option><option value="advanced">Продвинутый</option></select></div>
+<div class="profile-field"><label for="aiLocation">Где будешь заниматься?</label><select id="aiLocation"><option value="home">Дома</option><option value="gym">В спортзале</option></select></div>
+<div class="profile-field"><label for="aiDays">Тренировок в неделю</label><select id="aiDays"><option value="2">2 раза</option><option value="3" selected>3 раза</option><option value="4">4 раза</option><option value="5">5 раз</option></select></div>
+<div class="profile-field"><label for="aiMinutes">Длительность тренировки</label><select id="aiMinutes"><option value="15">15 минут</option><option value="20">20 минут</option><option value="30" selected>30 минут</option><option value="40">40 минут</option><option value="50">50 минут</option><option value="60">60 минут</option></select></div>
+<div class="profile-field"><label>Доступный инвентарь</label><div class="ai-equipment" style="display:flex;flex-wrap:wrap;gap:9px;padding:8px 0">
+<label class="chip"><input type="checkbox" value="bodyweight" checked disabled> Собственный вес</label>
+<label class="chip"><input type="checkbox" value="chair" checked> Стул</label>
+<label class="chip"><input type="checkbox" value="mat" checked> Коврик</label>
+<label class="chip"><input type="checkbox" value="dumbbell"> Гантели</label>
+<label class="chip"><input type="checkbox" value="resistance_band"> Резинка</label>
+<label class="chip"><input type="checkbox" value="pullup_bar"> Турник</label>
+<label class="chip"><input type="checkbox" value="ab_wheel"> Ролик</label>
+<label class="chip"><input type="checkbox" value="jump_rope"> Скакалка</label>
+</div></div>
+<div class="profile-field profile-field-wide"><label for="aiLimitations">Ограничения и особенности (необязательно)</label><textarea id="aiLimitations" rows="2" maxlength="500" placeholder="Например: нет спортивного опыта, мало места дома, избегаю прыжков. Не указывай здесь диагнозы и личные медицинские документы."></textarea></div>
+<div class="profile-field profile-field-wide"><button class="primary" id="generateAiProgram" type="button">Сформировать мою программу →</button><div id="aiProgramStatus" class="muted" role="status" aria-live="polite"></div></div>
+</div>
+<div id="personalProgramView" style="margin-top:18px"></div>
+<p class="muted" style="line-height:1.6;margin-top:15px">Важно: сейчас программу формирует адаптивный алгоритм UZINmove по твоим ответам, а не подключённая внешняя языковая модель. Это не медицинское назначение. При боли, головокружении, боли в груди или необычной одышке прекрати занятие и обратись за медицинской оценкой.</p>
+</div><div class="card program-discovery" style="margin-bottom:16px;border:1px solid #45e2db55;background:linear-gradient(115deg,#102e3d,#14233e 65%,#211d40)">
 <div class="sectionhead"><div><h2>Персональная программа · 4 недели</h2><div class="muted" style="margin-top:5px">Готовый пример плана: 3 тренировки в неделю, упражнения, техника, прогрессия и восстановление.</div></div><span class="status">НОВОЕ</span></div>
 <div class="chips"><span class="chip">4 недели</span><span class="chip">3 раза в неделю</span><span class="chip">Домашние тренировки</span><span class="chip">Пошаговая техника</span></div>
 <a class="primary" href="/home-strength-program.html" target="_blank" rel="noopener" style="display:inline-flex;text-decoration:none">Открыть персональную программу →</a>
@@ -173,7 +196,7 @@
 </div>
 </section>
 </main></div>
-<div class="robot-modal" id="robotModal" role="dialog" aria-modal="true"><div class="robot-modal-box"><div class="sectionhead"><span class="eyebrow">ИИ-ТРЕНЕР · ДЕМО</span><button class="iconbtn" id="robotModalClose" type="button">✕</button></div><div style="display:flex;gap:14px;align-items:center"><div class="robot-art" id="robotModalAvatar" style="width:76px;height:76px;border-radius:16px;font-size:42px">🤖</div><div><h2 id="robotModalTitle" style="font-size:19px;margin:0 0 5px"></h2><div class="muted" id="robotModalFocus"></div></div></div><p class="muted" id="robotModalDescription" style="line-height:1.7"></p><h3 style="font-size:13px">Упражнения</h3><div id="robotExerciseList"></div><div class="program-access-note" style="margin-top:12px">Выполняй движения без боли и выбирай комфортную нагрузку. Демоверсия не заменяет индивидуальную консультацию.</div><button class="primary" id="robotWorkoutStart">Начать демо-тренировку</button></div></div><div id="accountModal" style="display:none;position:fixed;inset:0;z-index:30;background:#020711d9;backdrop-filter:blur(8px);padding:20px;align-items:center;justify-content:center"><div style="width:min(100%,430px);background:#101a2b;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 25px 80px #0009"><div style="font-size:19px;font-weight:800;margin-bottom:8px">Управление аккаунтом</div><p style="color:var(--muted);font-size:12px;line-height:1.7;margin:0 0 18px">Что ты хочешь сделать?</p><button id="accountLogout" class="primary" style="display:block;width:100%;margin:0 0 10px">Просто выйти из аккаунта</button><button id="accountDelete" style="display:block;width:100%;border:1px solid #a94b60;background:#492631;color:#ffd5dc;font-weight:800;padding:12px 16px;border-radius:11px">Удалить аккаунт без возможности восстановления</button><button id="accountCancel" style="display:block;width:100%;margin-top:10px;border:0;background:transparent;color:var(--muted);padding:10px">Отмена</button></div></div>
+<div class="robot-modal" id="robotModal" role="dialog" aria-modal="true"><div class="robot-modal-box"><div class="sectionhead"><span class="eyebrow">ИИ-ТРЕНЕР · ДЕМО</span><button class="iconbtn" id="robotModalClose" type="button">✕</button></div><div style="display:flex;gap:14px;align-items:center"><div class="robot-art" id="robotModalAvatar" style="width:76px;height:76px;border-radius:16px;font-size:42px">🤖</div><div><h2 id="robotModalTitle" style="font-size:19px;margin:0 0 5px"></h2><div class="muted" id="robotModalFocus"></div></div></div><p class="muted" id="robotModalDescription" style="line-height:1.7"></p><h3 style="font-size:13px">Упражнения</h3><div id="robotExerciseList"></div><div class="program-access-note" style="margin-top:12px">Выполняй движения без боли и выбирай комфортную нагрузку. Демоверсия не заменяет индивидуальную консультацию.</div><button class="primary" id="robotWorkoutStart">Начать демо-тренировку</button></div></div><div class="robot-modal" id="personalWorkoutModal" role="dialog" aria-modal="true" aria-labelledby="personalWorkoutTitle"><div class="robot-modal-box"><div class="sectionhead"><span class="eyebrow">UZINmove · ТРЕНИРОВКА</span><button class="iconbtn" id="personalWorkoutClose" type="button" aria-label="Закрыть">✕</button></div><h2 id="personalWorkoutTitle" style="font-size:20px;margin:8px 0"></h2><p id="personalWorkoutMeta" class="muted"></p><div id="personalWorkoutExercises"></div><div class="program-access-note" style="margin-top:12px">Отметь упражнения, которые выполнил. Если самочувствие ухудшается или появляется боль — остановись.</div><button class="primary" id="finishPersonalWorkout" type="button">Завершить и сохранить результат</button></div></div><div id="accountModal" style="display:none;position:fixed;inset:0;z-index:30;background:#020711d9;backdrop-filter:blur(8px);padding:20px;align-items:center;justify-content:center"><div style="width:min(100%,430px);background:#101a2b;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 25px 80px #0009"><div style="font-size:19px;font-weight:800;margin-bottom:8px">Управление аккаунтом</div><p style="color:var(--muted);font-size:12px;line-height:1.7;margin:0 0 18px">Что ты хочешь сделать?</p><button id="accountLogout" class="primary" style="display:block;width:100%;margin:0 0 10px">Просто выйти из аккаунта</button><button id="accountDelete" style="display:block;width:100%;border:1px solid #a94b60;background:#492631;color:#ffd5dc;font-weight:800;padding:12px 16px;border-radius:11px">Удалить аккаунт без возможности восстановления</button><button id="accountCancel" style="display:block;width:100%;margin-top:10px;border:0;background:transparent;color:var(--muted);padding:10px">Отмена</button></div></div>
 <nav class="mobilebar"><button class="active" data-page="overview"><span>⌂</span>Обзор</button><button data-page="program"><span>▤</span>Программа</button><button data-page="progress"><span>◉</span>Прогресс</button><button data-page="coach"><span>♙</span>Специалист</button><button data-page="profile"><span>⚙</span>Профиль</button></nav>
 <div class="toast" id="toast"></div><div class="payment-toast" id="paymentToast" role="status" aria-live="polite"><div class="payment-toast-line"><span class="payment-toast-check">✓</span><span>Мы сообщим когда оплаты станут доступными</span></div><div class="payment-toast-progress"><span></span></div></div>
 <script>
@@ -251,6 +274,74 @@ async function loadWorkoutHistory(){
   });
  }catch(error){target.textContent=error.message||"История пока недоступна.";}
 }
+const personalGoalLabels={strength:"Сила и мышечный тонус",endurance:"Выносливость и энергия",mobility:"Мобильность и движение",weight_management:"Активность и контроль веса"};
+let currentPersonalProgram=null, currentPersonalSession=null, currentPersonalSessionId=null;
+function setAiStatus(message,isError=false){const el=document.getElementById("aiProgramStatus");if(el){el.textContent=message;el.style.color=isError?"#ff9aab":"#9eb6cc";}}
+function fillAiProfile(profile){if(!profile)return;const map={aiGoal:profile.goal,aiLevel:profile.level,aiLocation:profile.training_location,aiDays:String(profile.days_per_week),aiMinutes:String(profile.session_minutes),aiLimitations:profile.limitations||""};Object.entries(map).forEach(([id,value])=>{const el=document.getElementById(id);if(el&&value!=null)el.value=value;});document.querySelectorAll(".ai-equipment input[type=checkbox]").forEach(input=>{if(!input.disabled)input.checked=Array.isArray(profile.equipment)&&profile.equipment.includes(input.value);});}
+function renderPersonalProgram(program){
+ currentPersonalProgram=program;const root=document.getElementById("personalProgramView");root.replaceChildren();
+ if(!program||!program.plan){root.innerHTML='<div class="program-access-note">Пока нет сохранённой персональной программы. Заполни параметры выше и нажми «Сформировать мою программу».</div>';return;}
+ const plan=program.plan,head=document.createElement("div");head.className="sectionhead";
+ const title=document.createElement("h2");title.textContent=program.title||"Персональная программа";const status=document.createElement("span");status.className="status";status.textContent="АКТИВНА";head.append(title,status);root.append(head);
+ const meta=document.createElement("p");meta.className="muted";meta.textContent="4 недели · "+plan.daysPerWeek+" занятий в неделю · "+plan.sessionMinutes+" минут на тренировку · "+(personalGoalLabels[program.goal]||"Индивидуальная цель");root.append(meta);
+ const note=document.createElement("div");note.className="program-access-note";note.textContent=plan.progressionNote||"Увеличивай нагрузку только при сохранении техники и хорошем самочувствии.";root.append(note);
+ (plan.weeks||[]).forEach(week=>{
+  const block=document.createElement("div");block.className="card";block.style.marginTop="12px";block.style.padding="15px";
+  const wh=document.createElement("div");wh.className="sectionhead";const wt=document.createElement("h3");wt.style.margin="0";wt.style.fontSize="14px";wt.textContent="Неделя "+week.number+" · "+week.focus;wh.append(wt);block.append(wh);
+  (week.sessions||[]).forEach(session=>{
+   const card=document.createElement("div");card.style.cssText="border:1px solid var(--line);border-radius:13px;padding:13px;margin-top:9px;background:#ffffff05";
+   const sh=document.createElement("div");sh.className="sectionhead";const st=document.createElement("b");st.textContent=session.title+" · "+session.day;const start=document.createElement("button");start.className="outline";start.type="button";start.textContent="Начать";start.addEventListener("click",()=>beginPersonalSession(program,week,session));sh.append(st,start);card.append(sh);
+   const warm=document.createElement("p");warm.className="muted";warm.textContent=session.warmup||"";card.append(warm);
+   (session.exercises||[]).forEach(ex=>{
+    const row=document.createElement("div");row.className="robot-exercise";
+    const visual=document.createElement("div");visual.className="exercise-visual";
+    const img=document.createElement("img");img.src=robotDemoGifs[ex.animationCategory]||robotDemoGifs.strength;img.alt="GIF-анимация: "+ex.name;img.loading="lazy";visual.append(img);
+    const info=document.createElement("div");const name=document.createElement("b");name.textContent=ex.name;const details=document.createElement("small");details.textContent=ex.sets+" подхода × "+ex.reps+" "+ex.unit+" · отдых "+ex.restSeconds+" сек.";const technique=document.createElement("small");technique.textContent=ex.technique;info.append(name,details,technique);row.append(visual,info);card.append(row);
+   });
+   block.append(card);
+  });
+  root.append(block);
+ });
+ const recovery=document.createElement("div");recovery.className="program-access-note";recovery.style.marginTop="12px";const rh=document.createElement("b");rh.textContent="Восстановление";const ul=document.createElement("ul");(plan.recovery||[]).forEach(t=>{const li=document.createElement("li");li.textContent=t;ul.append(li);});recovery.append(rh,ul);root.append(recovery);
+}
+async function loadPersonalProgram(){
+ try{const response=await fetch("/api/ai-program",{credentials:"same-origin",cache:"no-store"});const result=await response.json();if(!response.ok||!result.success)throw new Error(result.message||"Не удалось загрузить программу.");fillAiProfile(result.profile);renderPersonalProgram(result.program);}
+ catch(error){setAiStatus(error.message||"Программа пока недоступна.",true);}
+}
+document.getElementById("generateAiProgram").addEventListener("click",async()=>{
+ const button=document.getElementById("generateAiProgram");button.disabled=true;button.textContent="Формируем программу…";setAiStatus("Сохраняем параметры и рассчитываем нагрузку.");
+ try{
+  const equipment=[...document.querySelectorAll(".ai-equipment input:checked")].map(x=>x.value);
+  const payload={action:"generate",goal:document.getElementById("aiGoal").value,level:document.getElementById("aiLevel").value,location:document.getElementById("aiLocation").value,daysPerWeek:Number(document.getElementById("aiDays").value),sessionMinutes:Number(document.getElementById("aiMinutes").value),equipment,limitations:document.getElementById("aiLimitations").value};
+  const response=await fetch("/api/ai-program",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const result=await response.json();
+  if(!response.ok||!result.success)throw new Error(result.message||"Не удалось сформировать программу.");
+  renderPersonalProgram(result.program);setAiStatus(result.message||"Программа сохранена.");
+ }catch(error){setAiStatus(error.message||"Ошибка формирования программы.",true);}
+ finally{button.disabled=false;button.textContent="Сформировать мою программу →";}
+});
+async function beginPersonalSession(program,week,session){
+ if(currentPersonalSessionId){toast("Сначала заверши уже начатую тренировку.");return;}
+ const exercises=session.exercises||[];const payload={action:"workout_start",coachCode:"uzinmove_ai",coachName:program.title||"UZINmove AI",focus:personalGoalLabels[program.goal]||"Персональная тренировка",programId:program.id,exercises:exercises.map(x=>[x.name,"",x.sets+" × "+x.reps+" "+x.unit,x.technique])};
+ try{
+  const response=await fetch("/api/client-account",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const result=await response.json();if(!response.ok||!result.success)throw new Error(result.message||"Не удалось начать тренировку.");
+  currentPersonalSessionId=result.workout.id;currentPersonalSession={program,week,session,startedAt:Date.now()};
+  document.getElementById("personalWorkoutTitle").textContent=session.title+" · "+session.day;document.getElementById("personalWorkoutMeta").textContent="Неделя "+week.number+" · "+exercises.length+" упражнений";
+  const list=document.getElementById("personalWorkoutExercises");list.replaceChildren();
+  exercises.forEach((ex,index)=>{const row=document.createElement("label");row.className="activityitem";row.style.cursor="pointer";const check=document.createElement("input");check.type="checkbox";check.dataset.exerciseId=ex.id;check.style.width="18px";check.style.height="18px";const text=document.createElement("div");const name=document.createElement("b");name.textContent=(index+1)+". "+ex.name;const detail=document.createElement("small");detail.textContent=ex.sets+" × "+ex.reps+" "+ex.unit+" · "+ex.technique;text.append(name,detail);row.append(check,text);list.append(row);});
+  document.getElementById("personalWorkoutModal").classList.add("open");
+ }catch(error){toast(error.message||"Не удалось начать тренировку.");}
+}
+document.getElementById("personalWorkoutClose").addEventListener("click",()=>document.getElementById("personalWorkoutModal").classList.remove("open"));
+document.getElementById("personalWorkoutModal").addEventListener("click",e=>{if(e.target.id==="personalWorkoutModal")e.currentTarget.classList.remove("open");});
+document.getElementById("finishPersonalWorkout").addEventListener("click",async()=>{
+ const button=document.getElementById("finishPersonalWorkout");if(!currentPersonalSessionId||!currentPersonalSession)return;button.disabled=true;button.textContent="Сохраняем…";
+ try{
+  const exercises=currentPersonalSession.session.exercises||[];const performance=exercises.map(ex=>{const input=document.querySelector('#personalWorkoutExercises input[data-exercise-id="'+ex.id+'"]');return {exerciseId:ex.id,name:ex.name,completed:!!input?.checked,setsDone:input?.checked?ex.sets:0,repsDone:ex.reps};});
+  const response=await fetch("/api/client-account",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"workout_complete",sessionId:currentPersonalSessionId,performance})});const result=await response.json();if(!response.ok||!result.success)throw new Error(result.message||"Не удалось сохранить тренировку.");
+  const completed=performance.filter(x=>x.completed).length;currentPersonalSessionId=null;currentPersonalSession=null;document.getElementById("personalWorkoutModal").classList.remove("open");toast("Результат сохранён: "+completed+" из "+performance.length+" упражнений.");loadWorkoutHistory();
+ }catch(error){toast(error.message||"Не удалось сохранить результат.");}
+ finally{button.disabled=false;button.textContent="Завершить и сохранить результат";}
+});
 const robotDemoGifs={strength:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Squats_01.gif",cardio:"https://media.self.com/photos/57d8843650778cef321a440a/master/w_1600%2Cc_limit/SQUAT_JUMP.gif",mobility:"https://d3d2ynhodh9o1z.cloudfront.net/exercises/curtsey-squat.gif",wellness:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Squats_01.gif"};
 function renderRobots(){const code=window.uzinmovePlanCode||"",level=robotPlanLevel[code]||0,count=level===1?4:level===2?10:level===3?18:0;document.getElementById("programAccessNote").textContent=level?"Тариф "+robotPlanName[code]+": открыто "+count+" из 18 ИИ-тренеров. Остальные карточки размыты.":"У этого аккаунта нет доступа к ИИ-тренерам. Все карточки размыты.";const grid=document.getElementById("robotGrid");grid.innerHTML=robotCoaches.filter(r=>robotFilter==="all"||r[3]===robotFilter).map(r=>{const locked=r[4]>level;return '<button type="button" class="robot-card '+(locked?'locked':'')+'" data-robot-id="'+r[0]+'" style="--glow:'+({strength:"#4ca9bd",cardio:"#d17b55",mobility:"#58b89c",wellness:"#8a80ca"}[r[3]])+'"><div class="robot-art"><img src="'+robotDemoGifs[r[3]]+'" alt="Анимация упражнения: '+r[1]+'" loading="lazy" decoding="async"></div><div class="robot-info"><strong>'+r[1]+'</strong><small>'+r[2]+'</small><span class="robot-tier">'+(r[4]===1?"Лохмач":r[4]===2?"Ганзолята":"Прошаренные")+'</span></div>'+(locked?'<div class="lock-cover"><span>🔒</span>Доступно на другом тарифе</div>':'')+'</button>'}).join("");grid.querySelectorAll("[data-robot-id]").forEach(b=>b.addEventListener("click",()=>openRobot(b.dataset.robotId,level)));}
 function openRobot(id,level){const r=robotCoaches.find(x=>x[0]===id);if(!r)return;if(r[4]>level){toast("Этот ИИ-тренер доступен на более высоком тарифе.");return;}activeRobot=r;document.getElementById("robotModalAvatar").textContent=r[5];document.getElementById("robotModalTitle").textContent=r[1];document.getElementById("robotModalFocus").textContent=r[2];document.getElementById("robotModalDescription").textContent=r[6];document.getElementById("robotExerciseList").innerHTML=r[7].map((e,i)=>'<div class="robot-exercise"><div class="exercise-visual"><img src="'+robotDemoGifs[activeRobot[3]]+'" alt="Демонстрация упражнения: '+e[0]+'" loading="lazy"></div><div><b>'+(i+1)+'. '+e[0]+'</b><small>'+e[2]+'<br>'+e[3]+'</small></div></div>').join("");document.getElementById("robotModal").classList.add("open");}
@@ -283,6 +374,7 @@ async function startOrFinishRobotWorkout(){
 }
 document.getElementById("robotWorkoutStart").addEventListener("click",startOrFinishRobotWorkout);document.querySelectorAll("[data-robot-filter]").forEach(b=>b.addEventListener("click",()=>{robotFilter=b.dataset.robotFilter;document.querySelectorAll("[data-robot-filter]").forEach(x=>x.classList.toggle("active",x===b));renderRobots()}));renderRobots();
 loadWorkoutHistory();
+loadPersonalProgram();
 
 const balanceTrigger=document.getElementById('balanceTrigger');
 const balanceMenu=document.getElementById('balanceMenu');

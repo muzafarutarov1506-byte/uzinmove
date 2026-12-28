@@ -1,5 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
 import { consumeClientOtp, normalizePhone, sendClientOtp } from "../lib/client-otp.js";
+import { buildPlan } from "../lib/training-program.js";
 
 function json(res, status, body) {
   return res.status(status).json(body);
@@ -24,7 +25,7 @@ export default async function handler(req, res) {
     }
 
     const action = req.body?.action;
-    const allowedActions = ["logout", "delete", "avatar", "update_profile", "send_phone_code", "change_phone", "support", "workout_start", "workout_complete"];
+    const allowedActions = ["logout", "delete", "avatar", "update_profile", "send_phone_code", "change_phone", "support", "workout_start", "workout_complete", "program_generate"];
     if (req.method === "POST" && !allowedActions.includes(action)) return json(res, 400, { success: false, message: "Неизвестное действие" });
 
     const supabaseUrl = process.env.SUPABASE_URL;
@@ -73,13 +74,75 @@ export default async function handler(req, res) {
         order: "completed_at.desc",
         limit: "100"
       });
-      const historyResponse = await fetch(`${baseUrl}/rest/v1/client_workout_sessions?${historyQuery}`, { headers });
-      if (!historyResponse.ok) {
-        console.error("Workout history lookup failed:", historyResponse.status, await historyResponse.text());
-        return json(res, 500, { success: false, message: "Не удалось загрузить историю тренировок." });
+      const profileQuery = new URLSearchParams({ select: "*", client_id: `eq.${client.id}`, limit: "1" });
+      const programQuery = new URLSearchParams({ select: "*", client_id: `eq.${client.id}`, status: "eq.active", order: "created_at.desc", limit: "1" });
+      const [historyResponse, profileResponse, programResponse] = await Promise.all([
+        fetch(`${baseUrl}/rest/v1/client_workout_sessions?${historyQuery}`, { headers }),
+        fetch(`${baseUrl}/rest/v1/client_training_profiles?${profileQuery}`, { headers }),
+        fetch(`${baseUrl}/rest/v1/client_training_programs?${programQuery}`, { headers })
+      ]);
+      if (!historyResponse.ok || !profileResponse.ok || !programResponse.ok) {
+        console.error("Client training data lookup failed:", historyResponse.status, profileResponse.status, programResponse.status);
+        return json(res, 500, { success: false, message: "Не удалось загрузить данные тренировок." });
       }
-      const workouts = await historyResponse.json();
-      return json(res, 200, { success: true, workouts, totalCompleted: workouts.length });
+      const [workouts, profiles, programs] = await Promise.all([historyResponse.json(), profileResponse.json(), programResponse.json()]);
+      return json(res, 200, { success: true, workouts, totalCompleted: workouts.length, profile: profiles[0] || null, program: programs[0] || null });
+    }
+
+    if (action === "program_generate") {
+      const body = req.body || {};
+      const goal = body.goal;
+      const level = body.level;
+      const location = body.location;
+      const daysPerWeek = Number(body.daysPerWeek);
+      const sessionMinutes = Number(body.sessionMinutes);
+      const limitations = typeof body.limitations === "string" ? body.limitations.trim().slice(0, 500) : "";
+      const allowedGoals = new Set(["strength", "endurance", "mobility", "weight_management"]);
+      const allowedLevels = new Set(["beginner", "intermediate", "advanced"]);
+      const allowedEquipment = new Set(["bodyweight", "chair", "mat", "dumbbell", "resistance_band", "pullup_bar", "ab_wheel", "jump_rope"]);
+      const equipment = Array.isArray(body.equipment) ? [...new Set(body.equipment.filter(x => allowedEquipment.has(x)))] : [];
+      if (!allowedGoals.has(goal) || !allowedLevels.has(level) || !["home", "gym"].includes(location) ||
+          !Number.isInteger(daysPerWeek) || daysPerWeek < 2 || daysPerWeek > 5 ||
+          !Number.isInteger(sessionMinutes) || sessionMinutes < 15 || sessionMinutes > 60 ||
+          !Array.isArray(body.equipment) || body.equipment.length > 8) {
+        return json(res, 400, { success: false, message: "Проверь цель, уровень, место, инвентарь и частоту занятий." });
+      }
+      const redFlags = /(остр(ая|ые)? боль|боль\\s+(в|при|после)|болит|травм|операц|обморок|головокруж|необычн(ая|ые) одышк|врач запретил|ограничени[ея] врача)/i;
+      if (redFlags.test(limitations)) {
+        return json(res, 422, { success: false, safetyStop: true, message: "По указанным ограничениям сначала нужна оценка врача или квалифицированного специалиста. Сейчас программа не создана. Не тренируйся через боль или тревожные симптомы." });
+      }
+      if (client.birth_date) {
+        const age = Math.floor((Date.now() - new Date(client.birth_date).getTime()) / 31557600000);
+        if (age < 16) return json(res, 422, { success: false, safetyStop: true, message: "Для пользователей младше 16 лет программа должна быть составлена с участием родителя и квалифицированного специалиста." });
+      }
+      const profile = { goal, level, training_location: location, equipment, days_per_week: daysPerWeek, session_minutes: sessionMinutes, limitations };
+      const saveProfile = await fetch(`${baseUrl}/rest/v1/client_training_profiles?on_conflict=client_id`, {
+        method: "POST", headers: { ...headers, Prefer: "resolution=merge-duplicates,return=representation" },
+        body: JSON.stringify({ client_id: client.id, ...profile, updated_at: new Date().toISOString() })
+      });
+      if (!saveProfile.ok) {
+        console.error("Training profile save failed:", saveProfile.status, await saveProfile.text());
+        return json(res, 500, { success: false, message: "Не удалось сохранить параметры программы." });
+      }
+      const plan = buildPlan({ goal, level, location, equipment, days_per_week: daysPerWeek, session_minutes: sessionMinutes });
+      const title = ({ strength: "Сила и мышечный тонус", endurance: "Выносливость и энергия", mobility: "Мобильность и движение", weight_management: "Активность и контроль веса" })[goal];
+      const archive = await fetch(`${baseUrl}/rest/v1/client_training_programs?client_id=eq.${encodeURIComponent(client.id)}&status=eq.active`, {
+        method: "PATCH", headers: { ...headers, Prefer: "return=minimal" }, body: JSON.stringify({ status: "archived" })
+      });
+      if (!archive.ok) {
+        console.error("Previous program archive failed:", archive.status, await archive.text());
+        return json(res, 500, { success: false, message: "Не удалось обновить предыдущую программу." });
+      }
+      const create = await fetch(`${baseUrl}/rest/v1/client_training_programs`, {
+        method: "POST", headers: { ...headers, Prefer: "return=representation" },
+        body: JSON.stringify({ client_id: client.id, title, goal, level, status: "active", generation_method: "adaptive_rules_v1", profile_snapshot: profile, plan })
+      });
+      if (!create.ok) {
+        console.error("Training program creation failed:", create.status, await create.text());
+        return json(res, 500, { success: false, message: "Не удалось сохранить персональную программу." });
+      }
+      const program = (await create.json())[0];
+      return json(res, 201, { success: true, program, profile, engine: "adaptive_rules_v1", message: "Персональная программа на 4 недели создана и сохранена." });
     }
 
     if (action === "workout_start") {

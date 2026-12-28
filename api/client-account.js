@@ -47,7 +47,7 @@ export default async function handler(req, res) {
       "Content-Type": "application/json"
     };
     const lookupQuery = new URLSearchParams({
-      select: "id,full_name,phone,registration_status",
+      select: "id,full_name,phone,registration_status,birth_date",
       client_session_token_hash: `eq.${tokenHash}`,
       client_session_expires_at: `gt.${new Date().toISOString()}`,
       limit: "1"

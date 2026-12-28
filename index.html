@@ -299,10 +299,27 @@ footer{padding:35px 6%;border-top:1px solid #1b3152;color:#91a5c1;font-size:12px
   en:{login:'Log in',register:'Sign up',directions:'Directions',platform:'Platform',specialists:'Specialists',progress:'Progress',pricing:'Plans',loginTitle:'Log in to UZINmove',loginHint:'Enter the email address and password you used when registering.',phone:'Email address',password:'Password',heroStart:'Start your journey',heroExplore:'Explore the platform',registerTitle:'Create your account',registerHint:'Enter your basic information.',name:'Your name *',createPassword:'Create a password *',email:'Email address *',source:'How did you hear about us? *',send:'Submit registration',checking:'Checking...',checkingHint:'Checking your login details...'},
   uz:{login:'Kirish',register:'Ro‘yxatdan o‘tish',directions:'Yo‘nalishlar',platform:'Platforma',specialists:'Mutaxassislar',progress:'Natijalar',pricing:'Tariflar',loginTitle:'UZINmove tizimiga kirish',loginHint:'Ro‘yxatdan o‘tishda kiritgan elektron pochtangiz va parolingizni kiriting.',phone:'Elektron pochta',password:'Parol',heroStart:'Boshlash',heroExplore:'Platformani ko‘rish',registerTitle:'Mijoz ro‘yxatdan o‘tishi',registerHint:'Asosiy ma’lumotlaringizni kiriting.',name:'Ismingiz *',createPassword:'Parol yarating *',email:'Elektron pochta *',source:'Biz haqimizda qayerdan bildingiz? *',send:'Arizani yuborish',checking:'Tekshirilmoqda...',checkingHint:'Kirish ma’lumotlari tekshirilmoqda...'}
  };
+ function syncHeaderButtonSizes(){
+  const registerButton=document.getElementById('header-register');
+  const loginButton=document.getElementById('open-client-login');
+  const languageButton=document.getElementById('site-language');
+  if(!registerButton||!loginButton||!languageButton)return;
+  const width=registerButton.getBoundingClientRect().width;
+  const height=registerButton.getBoundingClientRect().height;
+  [loginButton,languageButton].forEach(function(button){
+   button.style.width=width+'px';
+   button.style.minWidth=width+'px';
+   button.style.height=height+'px';
+   button.style.minHeight=height+'px';
+   button.style.flex='0 0 '+width+'px';
+  });
+ }
+ window.addEventListener('resize',syncHeaderButtonSizes);
  function applyLanguage(lang){
   const t=translations[lang]||translations.ru;document.documentElement.lang=lang;languageSelect.value=lang;localStorage.setItem('uzinmove_language',lang);
   const nav=document.querySelectorAll('.nav-links a');[t.directions,t.platform,t.specialists,t.progress,t.pricing].forEach((v,i)=>{if(nav[i])nav[i].textContent=v;});
   document.getElementById('open-client-login').textContent=t.login;document.getElementById('header-register').textContent=t.register;
+  requestAnimationFrame(syncHeaderButtonSizes);
   document.getElementById('client-login-title').textContent=t.loginTitle;document.querySelector('#client-login > .ur-box > p').textContent=t.loginHint;
   loginForm.querySelector('label[for],label').textContent=t.phone;loginForm.querySelectorAll('label')[1].textContent=t.password;document.getElementById('client-login-submit').textContent=t.login;
   document.getElementById('ur-title').textContent=t.registerTitle;document.querySelector('#ur-step-one > p').textContent=t.registerHint;
@@ -312,6 +329,7 @@ footer{padding:35px 6%;border-top:1px solid #1b3152;color:#91a5c1;font-size:12px
  }
  languageSelect.addEventListener('change',()=>applyLanguage(languageSelect.value));
  applyLanguage(localStorage.getItem('uzinmove_language')||'ru');
+ requestAnimationFrame(syncHeaderButtonSizes);
 
  const savedLoginEmail=localStorage.getItem('uzinmove_login_email');
  if(savedLoginEmail) loginForm.elements.email.value=savedLoginEmail;

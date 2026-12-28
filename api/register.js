@@ -22,11 +22,13 @@ export default async function handler(req, res) {
     } = req.body || {};
 
     const normalizedPhone = typeof phone === "string" ? phone.replace(/[^0-9]/g, "") : "";
+    const normalizedEmail = typeof email === "string" ? email.trim().toLowerCase() : "";
     if (normalizedPhone.length < 7 || normalizedPhone.length > 15 ||
+        !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(normalizedEmail) || normalizedEmail.length > 254 ||
         typeof password !== "string" || password.length < 8 || password.length > 128) {
       return res.status(400).json({
         success: false,
-        message: "Укажите корректный номер телефона и пароль не короче 8 символов"
+        message: "Укажите корректный номер телефона, электронную почту и пароль не короче 8 символов"
       });
     }
 
@@ -47,6 +49,11 @@ export default async function handler(req, res) {
         message: "Заполните обязательные поля"
       });
     }
+
+    const emailCheck = new URLSearchParams({ select: "id", email: `ilike.${normalizedEmail}`, limit: "1" });
+    const emailExists = await fetch(`${normalizedUrl}/rest/v1/clients?${emailCheck}`, { headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}` } });
+    if (!emailExists.ok) return res.status(500).json({ success: false, message: "Не удалось проверить электронную почту." });
+    if ((await emailExists.json()).length) return res.status(409).json({ success: false, message: "Эта электронная почта уже используется. Войдите в существующий аккаунт." });
 
     // Проверяем тариф
     const plans = {
@@ -155,10 +162,7 @@ export default async function handler(req, res) {
           phone: `+${normalizedPhone}`,
           password_hash: passwordHash,
 
-          email:
-            typeof email === "string" && email.trim()
-              ? email.trim()
-              : null,
+          email: normalizedEmail,
 
           referral_source: source.trim(),
           plan_code: selectedPlan.code,

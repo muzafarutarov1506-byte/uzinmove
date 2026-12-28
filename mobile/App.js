@@ -1,62 +1,127 @@
-import React, { useState } from "react";
-import { SafeAreaView, View, Text, Pressable, ScrollView, StyleSheet, StatusBar } from "react-native";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { BackHandler, Linking, Platform, Pressable, SafeAreaView, StatusBar, StyleSheet, Text, View } from "react-native";
+import { WebView } from "react-native-webview";
 
-const copy = {
-  ru: { welcome: "ТВОЙ ПУТЬ К СИЛЕ", sub: "Фитнес и восстановление с персональным AI-тренером", start: "Начать", login: "Войти", program: "Моя программа", progress: "Прогресс", profile: "Профиль", today: "Сегодня — хороший день начать", soon: "Подключение аккаунта и синхронизация с сайтом — следующий этап." },
-  en: { welcome: "YOUR PATH TO STRENGTH", sub: "Fitness and recovery with your personal AI trainer", start: "Get started", login: "Log in", program: "My program", progress: "Progress", profile: "Profile", today: "Today is a good day to start", soon: "Account connection and website sync are coming in the next stage." },
-  uz: { welcome: "KUCH SARI YO‘LING", sub: "Shaxsiy AI murabbiy bilan fitnes va tiklanish", start: "Boshlash", login: "Kirish", program: "Mening dasturim", progress: "Natijalar", profile: "Profil", today: "Bugun boshlash uchun yaxshi kun", soon: "Hisob va sayt bilan sinxronlash keyingi bosqichda ulanadi." }
+const BASE = "https://uzinmove.vercel.app";
+const DASHBOARD = BASE + "/client-dashboard.html";
+const tabs = [
+  { id: "overview", ru: "Главная", en: "Home", uz: "Bosh sahifa", glyph: "⌂" },
+  { id: "program", ru: "Программа", en: "Program", uz: "Dastur", glyph: "▤" },
+  { id: "progress", ru: "Прогресс", en: "Progress", uz: "Natija", glyph: "◉" },
+  { id: "profile", ru: "Профиль", en: "Profile", uz: "Profil", glyph: "○" }
+];
+const words = {
+  ru: { loading: "Загружаем UZINmove…", retry: "Повторить", offline: "Не удалось открыть UZINmove. Проверь подключение к интернету.", back: "Назад" },
+  en: { loading: "Loading UZINmove…", retry: "Try again", offline: "UZINmove could not be opened. Check your internet connection.", back: "Back" },
+  uz: { loading: "UZINmove yuklanmoqda…", retry: "Qayta urinish", offline: "UZINmove ochilmadi. Internet aloqasini tekshiring.", back: "Orqaga" }
 };
 
 export default function App() {
+  const web = useRef(null);
   const [lang, setLang] = useState("ru");
-  const [tab, setTab] = useState("home");
-  const t = copy[lang];
+  const [tab, setTab] = useState("overview");
+  const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
+  const [canGoBack, setCanGoBack] = useState(false);
+  const [webReady, setWebReady] = useState(false);
+  const t = words[lang];
+
+  const goToTab = useCallback((id) => {
+    setTab(id);
+    if (id === "overview" && !webReady) {
+      web.current?.injectJavaScript("window.location.href = " + JSON.stringify(BASE) + "; true;");
+      return;
+    }
+    const js = `(function(){var b=document.querySelector('[data-page="${id}"]');if(b){b.click();}else if(location.pathname.indexOf('client-dashboard.html')<0){location.href=${JSON.stringify(DASHBOARD)};}})();true;`;
+    web.current?.injectJavaScript(js);
+  }, [webReady]);
+
+  useEffect(() => {
+    const sub = BackHandler.addEventListener("hardwareBackPress", () => {
+      if (canGoBack) { web.current?.goBack(); return true; }
+      if (tab !== "overview") { goToTab("overview"); return true; }
+      return false;
+    });
+    return () => sub.remove();
+  }, [canGoBack, tab, goToTab]);
+
+  const onNavigation = useCallback((request) => {
+    const url = request.url || "";
+    if (url.startsWith("https://uzinmove.vercel.app") || url.startsWith("http://uzinmove.vercel.app")) return true;
+    if (url.startsWith("about:blank") || url.startsWith("data:")) return true;
+    if (/^(tel:|mailto:|https:\/\/t\.me\/|https:\/\/wa\.me\/)/i.test(url)) {
+      Linking.openURL(url).catch(() => {});
+      return false;
+    }
+    if (/^https?:\/\//i.test(url)) {
+      Linking.openURL(url).catch(() => {});
+      return false;
+    }
+    return true;
+  }, []);
+
   return (
-    <SafeAreaView style={s.safe}>
-      <StatusBar barStyle="light-content" />
-      <ScrollView contentContainerStyle={s.page}>
-        <View style={s.top}>
-          <View style={s.logoMark}><Text style={s.logoGlyph}>U</Text></View>
-          <Text style={s.brand}>UZIN<Text style={s.brandAccent}>move</Text></Text>
-          <View style={s.langs}>{["ru","en","uz"].map(x => <Pressable key={x} onPress={() => setLang(x)} style={[s.lang, lang===x && s.langOn]}><Text style={[s.langText,lang===x&&s.langTextOn]}>{x.toUpperCase()}</Text></Pressable>)}</View>
-        </View>
-        <View style={s.hero}>
-          <Text style={s.eyebrow}>MOVE BETTER · LIVE STRONGER</Text>
-          <Text style={s.heading}>{t.welcome}</Text>
-          <Text style={s.sub}>{t.sub}</Text>
-          <View style={s.orbit}><View style={s.orbitInner}><Text style={s.orbitU}>U</Text></View><View style={s.dot}/></View>
-          <Pressable style={s.primary} onPress={() => setTab("profile")}><Text style={s.primaryText}>{t.start} ↗</Text></Pressable>
-          <Pressable style={s.secondary} onPress={() => setTab("profile")}><Text style={s.secondaryText}>{t.login}</Text></Pressable>
-        </View>
-        <View style={s.section}>
-          <Text style={s.eyebrow}>UZINMOVE</Text>
-          <Text style={s.sectionTitle}>{t.today}</Text>
-          <Text style={s.note}>{t.soon}</Text>
-        </View>
-        <View style={s.cards}>
-          {[["01",t.program],["02",t.progress],["03",t.profile]].map(([n,label]) => <Pressable key={n} onPress={() => setTab(n==="01"?"program":n==="02"?"progress":"profile")} style={s.card}><Text style={s.cardNum}>{n}</Text><Text style={s.cardLabel}>{label}</Text><Text style={s.arrow}>↗</Text></Pressable>)}
-        </View>
-        <View style={s.footer}><Text style={s.footerText}>UZINmove · MOVE WITH PURPOSE</Text></View>
-      </ScrollView>
-      <View style={s.nav}>{[["home","Главная"],["program",t.program],["progress",t.progress],["profile",t.profile]].map(([id,label])=><Pressable key={id} onPress={()=>setTab(id)} style={s.navItem}><View style={[s.navDot,tab===id&&s.navDotOn]}/><Text style={[s.navText,tab===id&&s.navTextOn]}>{label}</Text></Pressable>)}</View>
+    <SafeAreaView style={styles.safe}>
+      <StatusBar barStyle="light-content" backgroundColor="#0b1423" />
+      <View style={styles.topbar}>
+        <View style={styles.brandMark}><Text style={styles.brandU}>U</Text></View>
+        <Text style={styles.brand}>UZIN<Text style={styles.brandAccent}>move</Text></Text>
+        <View style={styles.spacer} />
+        {["ru","en","uz"].map(code => <Pressable key={code} onPress={() => {setLang(code);web.current?.injectJavaScript("try{localStorage.setItem('uzinmove_language'," + JSON.stringify(code) + ");location.reload();}catch(e){} true;");}} style={[styles.lang,lang===code&&styles.langActive]}><Text style={[styles.langText,lang===code&&styles.langTextActive]}>{code.toUpperCase()}</Text></Pressable>)}
+      </View>
+      <View style={styles.webArea}>
+        <WebView
+          ref={web}
+          source={{ uri: BASE }}
+          style={styles.web}
+          originWhitelist={["https://*"]}
+          javaScriptEnabled
+          domStorageEnabled
+          sharedCookiesEnabled
+          thirdPartyCookiesEnabled
+          cacheEnabled
+          setSupportMultipleWindows={false}
+          allowsBackForwardNavigationGestures
+          pullToRefreshEnabled
+          onLoadStart={() => {setLoading(true);setFailed(false);}}
+          onLoadEnd={() => {setLoading(false);setFailed(false);setWebReady(true);setCanGoBack(true);}}
+          onError={() => {setLoading(false);setFailed(true);}}
+          onHttpError={(e) => { if (e.nativeEvent.statusCode >= 500) setFailed(true); }}
+          onNavigationStateChange={(nav) => setCanGoBack(nav.canGoBack)}
+          onShouldStartLoadWithRequest={onNavigation}
+          renderLoading={() => null}
+          startInLoadingState
+          javaScriptCanOpenWindowsAutomatically={false}
+          mixedContentMode="never"
+          allowsInlineMediaPlayback
+          mediaPlaybackRequiresUserAction
+          applicationNameForUserAgent="UZINmoveApp/1.0"
+        />
+        {loading && <View style={styles.loading}><View style={styles.spinnerMark}><Text style={styles.spinnerU}>U</Text></View><Text style={styles.loadingText}>{t.loading}</Text></View>}
+        {failed && <View style={styles.error}><Text style={styles.errorTitle}>UZINmove</Text><Text style={styles.errorText}>{t.offline}</Text><Pressable style={styles.retry} onPress={() => web.current?.reload()}><Text style={styles.retryText}>{t.retry}</Text></Pressable></View>}
+      </View>
+      <View style={styles.bottom}>
+        {tabs.map(item => <Pressable key={item.id} onPress={() => goToTab(item.id)} style={styles.tab}>
+          <Text style={[styles.tabGlyph,tab===item.id&&styles.tabGlyphActive]}>{item.glyph}</Text>
+          <Text numberOfLines={1} style={[styles.tabText,tab===item.id&&styles.tabTextActive]}>{item[lang]}</Text>
+          {tab===item.id&&<View style={styles.activeLine}/>}
+        </Pressable>)}
+      </View>
     </SafeAreaView>
   );
 }
 
-const s = StyleSheet.create({
-  safe:{flex:1,backgroundColor:"#0b1423"},page:{paddingHorizontal:22,paddingBottom:32},
-  top:{height:68,flexDirection:"row",alignItems:"center",gap:9},
-  logoMark:{width:31,height:31,borderRadius:10,backgroundColor:"#c7f36b",alignItems:"center",justifyContent:"center"},
-  logoGlyph:{fontSize:21,fontWeight:"900",color:"#101b2d"},brand:{fontSize:19,fontWeight:"900",letterSpacing:1,color:"#fff"},brandAccent:{color:"#c7f36b"},
-  langs:{marginLeft:"auto",flexDirection:"row",gap:5},lang:{paddingVertical:7,paddingHorizontal:8,borderRadius:8,backgroundColor:"#17253a"},langOn:{backgroundColor:"#c7f36b"},langText:{fontSize:10,color:"#9eacc0",fontWeight:"800"},langTextOn:{color:"#101b2d"},
-  hero:{backgroundColor:"#14243a",borderRadius:25,padding:23,paddingTop:27,overflow:"hidden",minHeight:480},
-  eyebrow:{fontSize:10,fontWeight:"800",letterSpacing:2,color:"#c7f36b"},heading:{fontSize:34,lineHeight:39,fontWeight:"900",color:"#fff",marginTop:15,maxWidth:290},sub:{fontSize:14,lineHeight:21,color:"#b5c2d4",marginTop:12,maxWidth:280},
-  orbit:{alignSelf:"center",marginTop:24,width:155,height:155,borderRadius:100,borderWidth:1,borderColor:"#466078",alignItems:"center",justifyContent:"center"},
-  orbitInner:{width:112,height:112,borderRadius:100,backgroundColor:"#c7f36b",alignItems:"center",justifyContent:"center"},orbitU:{fontSize:74,fontWeight:"900",color:"#14243a",fontStyle:"italic"},dot:{position:"absolute",right:8,top:25,width:13,height:13,borderRadius:10,backgroundColor:"#c7f36b"},
-  primary:{marginTop:24,backgroundColor:"#c7f36b",borderRadius:13,padding:16,alignItems:"center"},primaryText:{fontWeight:"900",fontSize:15,color:"#101b2d"},
-  secondary:{marginTop:9,borderRadius:13,borderWidth:1,borderColor:"#52647a",padding:14,alignItems:"center"},secondaryText:{color:"#fff",fontWeight:"800"},
-  section:{marginTop:31},sectionTitle:{fontSize:22,fontWeight:"800",color:"#fff",marginTop:9},note:{fontSize:13,lineHeight:20,color:"#9eacc0",marginTop:8},
-  cards:{marginTop:18,gap:9},card:{backgroundColor:"#14243a",borderRadius:15,padding:17,flexDirection:"row",alignItems:"center"},cardNum:{fontSize:11,color:"#c7f36b",fontWeight:"900",width:35},cardLabel:{fontSize:14,color:"#fff",fontWeight:"700",flex:1},arrow:{fontSize:18,color:"#c7f36b"},
-  footer:{paddingVertical:28,alignItems:"center"},footerText:{fontSize:9,letterSpacing:2,color:"#60738c",fontWeight:"800"},
-  nav:{height:70,backgroundColor:"#101d30",borderTopWidth:1,borderTopColor:"#25364c",flexDirection:"row",justifyContent:"space-around",alignItems:"center"},navItem:{alignItems:"center",gap:6,flex:1},navDot:{width:5,height:5,borderRadius:5,backgroundColor:"#53677f"},navDotOn:{width:17,backgroundColor:"#c7f36b"},navText:{fontSize:9,color:"#8191a7",fontWeight:"700"},navTextOn:{color:"#fff"}
+const styles=StyleSheet.create({
+  safe:{flex:1,backgroundColor:"#0b1423"},
+  topbar:{height:54,backgroundColor:"#101d30",flexDirection:"row",alignItems:"center",paddingHorizontal:15,gap:8,borderBottomWidth:1,borderBottomColor:"#25364c"},
+  brandMark:{width:27,height:27,borderRadius:8,backgroundColor:"#c7f36b",alignItems:"center",justifyContent:"center"},
+  brandU:{fontSize:19,fontWeight:"900",color:"#101b2d"},brand:{fontSize:17,fontWeight:"900",letterSpacing:.5,color:"#fff"},brandAccent:{color:"#c7f36b"},
+  spacer:{flex:1},lang:{paddingHorizontal:7,paddingVertical:6,borderRadius:7,backgroundColor:"#1a2a40"},langActive:{backgroundColor:"#c7f36b"},langText:{fontSize:9,fontWeight:"900",color:"#aebbd0"},langTextActive:{color:"#101b2d"},
+  webArea:{flex:1,backgroundColor:"#0b1423"},web:{flex:1,backgroundColor:"#0b1423"},
+  loading:{...StyleSheet.absoluteFillObject,backgroundColor:"#0b1423",alignItems:"center",justifyContent:"center",gap:14},
+  spinnerMark:{width:64,height:64,borderRadius:20,backgroundColor:"#c7f36b",alignItems:"center",justifyContent:"center"},spinnerU:{fontSize:45,fontWeight:"900",color:"#101b2d"},
+  loadingText:{color:"#b9c6d8",fontSize:13,fontWeight:"700"},
+  error:{...StyleSheet.absoluteFillObject,backgroundColor:"#0b1423",alignItems:"center",justifyContent:"center",padding:30},errorTitle:{fontSize:25,fontWeight:"900",color:"#c7f36b"},errorText:{fontSize:14,lineHeight:22,color:"#c4cfdd",textAlign:"center",marginTop:12},retry:{marginTop:20,paddingHorizontal:28,paddingVertical:13,backgroundColor:"#c7f36b",borderRadius:12},retryText:{fontWeight:"900",color:"#101b2d"},
+  bottom:{height:66,backgroundColor:"#101d30",borderTopWidth:1,borderTopColor:"#25364c",flexDirection:"row",alignItems:"stretch",paddingBottom:Platform.OS==="ios"?3:0},
+  tab:{flex:1,alignItems:"center",justifyContent:"center",gap:3,position:"relative"},tabGlyph:{fontSize:19,color:"#7f91a9"},tabGlyphActive:{color:"#c7f36b"},tabText:{fontSize:9,fontWeight:"700",color:"#8191a7"},tabTextActive:{color:"#fff"},activeLine:{position:"absolute",top:0,width:25,height:2,backgroundColor:"#c7f36b",borderBottomLeftRadius:2,borderBottomRightRadius:2}
 });

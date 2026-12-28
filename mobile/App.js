@@ -74,12 +74,22 @@ export default function App() {
 
   const onNavigation = useCallback((request) => {
     const url = request.url || "";
-    if (url.startsWith(BASE) || url.startsWith("about:blank") || url.startsWith("data:")) return true;
+    if (url === "about:blank" || url.startsWith("data:")) return true;
+
+    // Keep only the exact UZINmove origin inside the WebView.
+    // A startsWith(BASE) check would also trust lookalike hosts such as
+    // https://uzinmove.vercel.app.attacker.example.
+    try {
+      if (new URL(url).origin === BASE) return true;
+    } catch {
+      return false;
+    }
+
     if (/^(tel:|mailto:|https:\/\/t\.me\/|https:\/\/wa\.me\/)/i.test(url) || /^https?:\/\//i.test(url)) {
       Linking.openURL(url).catch(() => {});
       return false;
     }
-    return true;
+    return false;
   }, []);
 
   return (

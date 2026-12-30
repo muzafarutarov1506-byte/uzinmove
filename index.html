@@ -342,8 +342,8 @@ footer{padding:35px 6%;border-top:1px solid #1b3152;color:#91a5c1;font-size:12px
  applyLanguage(localStorage.getItem('uzinmove_language')||'ru');
  requestAnimationFrame(syncHeaderButtonSizes);
 
- const savedLoginPhone=localStorage.getItem('uzinmove_login_phone');
- if(savedLoginPhone) loginForm.elements.email.value=savedLoginEmail;
+ const savedLoginEmail=localStorage.getItem('uzinmove_login_email');
+ if(savedLoginEmail) loginForm.elements.email.value=savedLoginEmail;
  document.getElementById('open-client-login').addEventListener('click',function(event){event.preventDefault();loginModal.style.display='block';document.body.style.overflow='hidden';});
  function closeLogin(){loginModal.style.display='none';document.body.style.overflow='';}
  document.getElementById('client-login-close').addEventListener('click',closeLogin);

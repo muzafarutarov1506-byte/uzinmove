@@ -32,7 +32,7 @@ export default async function handler(req, res) {
 
     const email = typeof req.body?.email === "string" ? req.body.email.trim().toLowerCase() : "";
     const password = req.body?.password;
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || email.length > 254 || typeof password !== "string" || password.length < 8 || password.length > 128) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 || typeof password !== "string" || password.length < 8 || password.length > 128) {
       return res.status(400).json({ success: false, message: "Введите корректную электронную почту и пароль (не менее 8 символов)" });
     }
 
@@ -43,7 +43,7 @@ export default async function handler(req, res) {
     const baseUrl = supabaseUrl.replace(/\/+$/, "");
     const query = new URLSearchParams({
       select: "id,password_hash,registration_status",
-      email: `ilike.${email}`,
+      email: `eq.${email}`,
       limit: "1"
     });
     const headers = { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}`, "Content-Type": "application/json" };

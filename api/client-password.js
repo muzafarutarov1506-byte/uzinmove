@@ -31,7 +31,7 @@ export default async function handler(req, res) {
     const supabaseKey = process.env.SUPABASE_SECRET_KEY;
     if (!supabaseUrl || !supabaseKey) return res.status(500).json({ success: false, message: "Сервер не настроен." });
 
-    const baseUrl = supabaseUrl.replace(/\\/+$/, "");
+    const baseUrl = supabaseUrl.replace(/\/+$/, "");
     const tokenHash = createHash("sha256").update(token).digest("hex");
     const headers = { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}`, "Content-Type": "application/json" };
     const query = new URLSearchParams({

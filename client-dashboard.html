@@ -135,23 +135,16 @@
 
 <div class="profile-section">
 <h3>Номер телефона</h3>
-<p class="muted">Текущий номер используется для входа. Для изменения нужно подтвердить новый номер кодом из SMS.</p>
+<p class="muted">Номер телефона сохранён для связи. Вход в UZINmove выполняется по электронной почте и паролю. Изменение номера временно отключено — SMS-подтверждение пока не используется.</p>
 <div class="profile-current-phone">Текущий номер: <strong id="profileCurrentPhone">—</strong></div>
-<div class="profile-form-grid">
-<div class="profile-field"><label for="profileNewPhone">Новый номер телефона</label><input id="profileNewPhone" type="tel" autocomplete="tel" placeholder="+998 90 123 45 67"></div>
-<div class="profile-field profile-field-align"><button class="outline" id="sendPhoneCode" type="button">Отправить SMS-код</button></div>
-<div class="profile-field profile-field-wide" id="phoneCodeGroup" style="display:none"><label for="profilePhoneCode">Код из SMS</label><div class="profile-inline"><input id="profilePhoneCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 цифр"><button class="primary" id="confirmPhoneChange" type="button">Подтвердить номер</button></div><div id="phoneChangeMessage" class="avatar-upload-message" role="status"></div></div>
-</div>
 </div>
 
 <div class="profile-section" id="clientPasswordSetup">
 <h3>Пароль</h3>
-<p class="muted">Для создания или смены пароля сначала подтверди текущий номер телефона одноразовым SMS-кодом.</p>
+<p class="muted">Создай или измени пароль без SMS-кода. Для сохранения изменений нужно быть авторизованным в своём аккаунте.</p>
 <form id="clientPasswordForm" class="profile-form-grid">
-<div class="profile-field profile-field-wide"><button class="outline" type="button" id="sendPasswordCode">Получить SMS-код на текущий номер</button></div>
-<div class="profile-field"><label for="clientPasswordCode">Код из SMS</label><input id="clientPasswordCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required placeholder="6 цифр"></div>
 <div class="profile-field"><label for="clientNewPassword">Новый пароль</label><input id="clientNewPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password" required placeholder="Не менее 8 символов"></div>
-<div class="profile-field profile-field-wide"><button class="primary" id="clientPasswordSave" type="submit">Подтвердить и сохранить пароль</button><div id="clientPasswordMessage" class="avatar-upload-message" role="status"></div></div>
+<div class="profile-field profile-field-wide"><button class="primary" id="clientPasswordSave" type="submit">Сохранить новый пароль</button><div id="clientPasswordMessage" class="avatar-upload-message" role="status"></div></div>
 </form>
 </div>
 
@@ -436,28 +429,6 @@ if(profileDetailsForm)profileDetailsForm.addEventListener('submit',async event=>
  }catch(error){message.textContent=error.message;}
  finally{button.disabled=false;button.textContent='Сохранить личные данные';}
 });
-const sendPhoneCode=document.getElementById('sendPhoneCode');
-if(sendPhoneCode)sendPhoneCode.addEventListener('click',async()=>{
- const message=document.getElementById('phoneChangeMessage');const phone=document.getElementById('profileNewPhone').value.trim();document.getElementById('phoneCodeGroup').style.display='block';
- sendPhoneCode.disabled=true;sendPhoneCode.textContent='Отправляем...';message.textContent='';
- try{const result=await accountPost({action:'send_phone_code',phone});document.getElementById('phoneCodeGroup').style.display='block';message.textContent=result.message+(result.testCode?' Тестовый код: '+result.testCode:'');}
- catch(error){message.textContent=error.message;}
- finally{sendPhoneCode.disabled=false;sendPhoneCode.textContent='Отправить SMS-код';}
-});
-const confirmPhoneChange=document.getElementById('confirmPhoneChange');
-if(confirmPhoneChange)confirmPhoneChange.addEventListener('click',async()=>{
- const message=document.getElementById('phoneChangeMessage');confirmPhoneChange.disabled=true;confirmPhoneChange.textContent='Проверяем...';
- try{const result=await accountPost({action:'change_phone',phone:document.getElementById('profileNewPhone').value.trim(),code:document.getElementById('profilePhoneCode').value.trim()});document.getElementById('profileCurrentPhone').textContent=result.phone;message.textContent=result.message;document.getElementById('profileNewPhone').value='';document.getElementById('profilePhoneCode').value='';document.getElementById('phoneCodeGroup').style.display='none';}
- catch(error){message.textContent=error.message;}
- finally{confirmPhoneChange.disabled=false;confirmPhoneChange.textContent='Подтвердить номер';}
-});
-const sendPasswordCode=document.getElementById('sendPasswordCode');
-if(sendPasswordCode)sendPasswordCode.addEventListener('click',async()=>{
- const message=document.getElementById('clientPasswordMessage');sendPasswordCode.disabled=true;sendPasswordCode.textContent='Отправляем...';message.textContent='';
- try{const response=await fetch('/api/client-password',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'send_code'})});const result=await response.json();if(!response.ok||!result.success)throw new Error(result.message||'Не удалось отправить код');message.textContent=result.message;}
- catch(error){message.textContent=error.message;}
- finally{sendPasswordCode.disabled=false;sendPasswordCode.textContent='Получить SMS-код на текущий номер';}
-});
 const copyReferral=document.getElementById('copyReferralLink');
 if(copyReferral)copyReferral.addEventListener('click',async()=>{
  const link=document.getElementById('referralLink').value;const message=document.getElementById('referralMessage');
@@ -477,16 +448,17 @@ if(supportForm)supportForm.addEventListener('submit',async event=>{
 const clientPasswordForm=document.getElementById('clientPasswordForm');
 if(clientPasswordForm)clientPasswordForm.addEventListener('submit',async event=>{
  event.preventDefault();
- const input=document.getElementById('clientNewPassword');const code=document.getElementById('clientPasswordCode');
- const button=document.getElementById('clientPasswordSave');const message=document.getElementById('clientPasswordMessage');
+ const input=document.getElementById('clientNewPassword');
+ const button=document.getElementById('clientPasswordSave');
+ const message=document.getElementById('clientPasswordMessage');
  if(!clientPasswordForm.reportValidity())return;
- button.disabled=true;button.textContent='Проверяем SMS...';message.textContent='';
+ button.disabled=true;button.textContent='Сохраняем...';message.textContent='';
  try{
-  const response=await fetch('/api/client-password',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'change_with_code',password:input.value,code:code.value.trim()})});
+  const response=await fetch('/api/client-password',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:input.value})});
   const data=await response.json();if(!response.ok||!data.success)throw new Error(data.message||'Не удалось сохранить пароль');
-  message.textContent=data.message+' Теперь используй новый пароль при входе.';input.value='';code.value='';
+  message.textContent=data.message+' Теперь используй новый пароль при входе.';input.value='';
  }catch(error){message.textContent=error.message;}
- finally{button.disabled=false;button.textContent='Подтвердить и сохранить пароль';}
+ finally{button.disabled=false;button.textContent='Сохранить новый пароль';}
 });
 const accountModal=document.getElementById('accountModal');
 function closeAccountModal(){accountModal.style.display='none'}
